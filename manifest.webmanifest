@@ -1,13 +1,1 @@
-{
-  "name": "شرف أكسنت | Sharaf Accent",
-  "short_name": "شرف أكسنت",
-  "description": "منصة متعددة اللغات للتعلّم من الصفر حتى الإتقان.",
-  "lang": "ar",
-  "dir": "rtl",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#090d2d",
-  "theme_color": "#090d2d",
-  "icons": [{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
-}
+{"name":"شرف الألسن | Sharaf Al-Alsun","short_name":"شرف الألسن","description":"منصة تعلّم اللغات الخمس","lang":"ar","dir":"rtl","start_url":"./","scope":"./","display":"standalone","background_color":"#080d27","theme_color":"#0b1030","icons":[{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
