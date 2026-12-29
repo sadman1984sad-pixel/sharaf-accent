@@ -1,0 +1,1 @@
+{"name":"sharaf-accent","version":"0.2.1","private":true,"description":"Lightweight illustrated multilingual learning PWA","scripts":{"start":"node server.mjs","dev":"node server.mjs","test":"node tests/smoke-test.mjs"}}
