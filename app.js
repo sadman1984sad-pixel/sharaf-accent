@@ -23,7 +23,19 @@ function card(w){return '<button class="word-card" data-word="'+w.id+'"><span cl
 function cards(id,arr){$(id).innerHTML=arr.map(card).join('')||'<div class="empty-state">لا توجد كلمات هنا بعد.</div>'}
 function renderWords(){let q=$('wordSearch').value.trim().toLowerCase();let arr=words.filter(w=>(category==='all'||w.cat===category)&&(!q||[w.ar,w.en,w.fr,w.tr,w.de].some(x=>x.toLowerCase().includes(q))));cards('allWords',arr);$('wordCount').textContent='الكلمات المعروضة '+arr.length+' من '+words.length}
 function renderFav(){cards('favoriteWords',words.filter(w=>saved().includes(w.id)))}
-function speak(t,l=target){if(!window.speechSynthesis){toast('النطق غير مدعوم على الجهاز');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=langs[l].voice;u.rate=.88;speechSynthesis.speak(u)}
+function speak(t,l=target){
+ const locale=langs[l]?.voice||'en-US';
+ if(window.AndroidTTS){
+   const run=()=>{let status='error';try{status=AndroidTTS.speak(String(t),locale)}catch(e){status='error'}
+     if(status==='initializing'){toast('جارٍ تجهيز محرك النطق…');setTimeout(run,650);return}
+     if(status==='ready'){toast('');return}
+     if(status==='language_missing'||status==='language_unsupported'){toast('صوت هذه اللغة غير مثبت. ثبّت بيانات الصوت من إعدادات تحويل النص إلى كلام في الهاتف.');return}
+     toast('تعذّر تشغيل النطق. تحقق من محرك تحويل النص إلى كلام في إعدادات الهاتف.');
+   };run();return;
+ }
+ if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){toast('النطق غير متاح في هذا المتصفح');return}
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t));u.lang=locale;u.rate=.88;u.onerror=()=>toast('تعذّر تشغيل الصوت. تحقق من أصوات اللغة المثبتة.');speechSynthesis.speak(u)}catch(e){toast('تعذّر تشغيل النطق على هذا الجهاز')}
+}
 function openWord(id){let w=words[id];if(!w)return;let fav=saved().includes(id);$('modalBody').innerHTML='<div class="modal-emoji">'+w.icon+'</div><span class="eyebrow">'+esc(cats[w.cat]||'مفردات')+'</span><h2>'+esc(w.ar)+'</h2><div class="translations">'+Object.entries(langs).map(([k,l])=>'<div class="translation"><small>'+l.name+'</small><b dir="auto">'+esc(w[k])+'</b></div>').join('')+'</div><div class="modal-actions"><button class="primary-btn" id="speakWord">🔊 استمع</button><button class="secondary-btn" id="saveWord">'+(fav?'★ محفوظة':'☆ احفظ الكلمة')+'</button></div>';$('wordModal').classList.remove('hidden');$('speakWord').onclick=()=>speak(w[target]);$('saveWord').onclick=()=>{let a=saved();a=a.includes(id)?a.filter(x=>x!==id):a.concat(id);localStorage.setItem('sharaf-favorites',JSON.stringify(a));$('saveWord').textContent=a.includes(id)?'★ محفوظة':'☆ احفظ الكلمة';toast(a.includes(id)?'تم حفظ الكلمة':'أزيلت من المحفوظات')}}
 $('categorySelect').innerHTML='<option value="all">كل المجموعات</option>'+Object.entries(cats).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
 $('wordSearch').oninput=renderWords;$('categorySelect').onchange=e=>{category=e.target.value;renderWords()};$('targetLang').onchange=e=>{target=e.target.value;renderWords();cards('homeWords',words.slice(0,5));renderFav()};
