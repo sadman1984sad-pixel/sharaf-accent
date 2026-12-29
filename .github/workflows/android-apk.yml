@@ -28,6 +28,19 @@ jobs:
           cp assets/icon.svg app/src/main/assets/www/assets/
       - name: Assemble Android test APK
         run: gradle --no-daemon assembleDebug
+      - name: Verify APK package and debug signature
+        run: |
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt | sort -V | tail -n 1)
+          test -n "$APKSIGNER"
+          test -n "$AAPT"
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
+          "$AAPT" dump badging "$APK" | tee /tmp/apk-badging.txt
+          grep -F "package: name='com.sharafaccent.app'" /tmp/apk-badging.txt
+          grep -F "sdkVersion:'23'" /tmp/apk-badging.txt
+          grep -F "targetSdkVersion:'34'" /tmp/apk-badging.txt
+          stat -c 'APK size: %s bytes' "$APK"
       - uses: actions/upload-artifact@v4
         with:
           name: Sharaf-Accent-0.1.0-debug-APK
