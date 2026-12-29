@@ -1,5 +1,25 @@
-plugins { id 'com.android.application' }
-android { namespace 'com.sharafaccent.app'; compileSdk 35
- defaultConfig { applicationId 'com.sharafaccent.app'; minSdk 23; targetSdk 34; versionCode 1; versionName '0.1.0' }
- buildTypes { debug { minifyEnabled false }; release { minifyEnabled false } }
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.sharafaccent.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.sharafaccent.app'
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName '0.1.0'
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+        }
+    }
 }
