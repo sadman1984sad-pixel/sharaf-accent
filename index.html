@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d2d" />
+  <meta name="description" content="شرف أكسنت — منصة تعليم اللغات من الصفر حتى الإتقان." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>شرف أكسنت | Sharaf Accent</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="شرف أكسنت - الرئيسية">
+        <img src="assets/icon.svg" alt="" class="brand-mark" />
+        <span><strong>شرف أكسنت</strong><small>SHARAF ACCENT</small></span>
+      </a>
+      <div class="side-caption">مساحة التعلّم</div>
+      <nav class="side-nav" aria-label="القائمة الرئيسية">
+        <button class="nav-link active" data-view="home"><span>⌂</span> الرئيسية</button>
+        <button class="nav-link" data-view="words"><span>▤</span> كلمات اليوم</button>
+        <button class="nav-link" data-view="conversations"><span>◌</span> المحادثات</button>
+        <button class="nav-link" data-view="grammar"><span>▣</span> قواعد اللغات</button>
+        <button class="nav-link" data-view="practice"><span>✎</span> اختبر نفسك</button>
+      </nav>
+      <div class="side-caption tools-caption">أدواتك الذكية</div>
+      <nav class="side-nav">
+        <button class="nav-link" data-view="camera"><span>▧</span> كاميرا التمارين <em>قريباً</em></button>
+        <button class="nav-link" data-view="topics"><span>✧</span> إنشاء موضوع <em>قريباً</em></button>
+        <button class="nav-link" data-view="tutor"><span>✳</span> المدرّس الذكي <em>قريباً</em></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-pill"><i></i> يعمل محلياً — دون تسجيل</div>
+        <div class="profile-mini"><div class="avatar">ش</div><div><b>متعلّم جديد</b><small>رحلتك تبدأ اليوم</small></div><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="فتح القائمة">☰</button>
+        <div class="breadcrumb"><span>مساحة التعلّم</span><b>/</b><strong id="pageName">الرئيسية</strong></div>
+        <div class="top-actions">
+          <button class="icon-btn" id="themeToggle" aria-label="تبديل المظهر" title="تبديل المظهر">☼</button>
+          <button class="top-language" id="topLanguage" title="لغة الواجهة">عربي <span>⌄</span></button>
+          <div class="top-avatar">ش</div>
+        </div>
+      </header>
+
+      <section class="content" id="view-home">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow"><span class="spark">✦</span> تعلّم كل يوم، وتقدّم بثقة</div>
+            <h1>أهلاً بك في <span>شرف أكسنت</span></h1>
+            <p class="muted">خطوة صغيرة اليوم، وطلاقة أكبر غداً.</p>
+          </div>
+          <div class="streak-card"><span class="flame">♨</span><div><b id="streakValue">1 يوم</b><small>سلسلة التعلّم</small></div></div>
+        </div>
+
+        <div class="learner-mode panel"><div><b>اختر مسار التعلّم</b><small id="learnerModeHint">مسار منظّم للمبتدئ والمتوسط والمتقدم.</small></div><div class="mode-switch"><button type="button" data-learner-mode="child">🧒 للأطفال</button><button type="button" data-learner-mode="adult" class="active">🎓 للكبار</button></div><p id="learnerWelcome">مرحباً بك! تعلّم بخطوات ثابتة تناسب هدفك.</p></div>
+        <section class="language-panel panel">
+          <div class="language-heading"><div><b>رحلتك اللغوية</b><small>اختر لغة الشرح واللغة التي تريد تعلّمها · English (US)</small></div><span class="status-dot">● جاهز للتعلّم</span></div>
+          <div class="language-pickers">
+            <label class="language-select"><span>أشرح لي باللغة</span><div class="select-wrap"><span class="flag" id="sourceFlag">🇸🇦</span><select id="sourceLanguage" aria-label="لغة الشرح"></select></div></label>
+            <button id="swapLanguages" class="swap-btn" aria-label="تبديل اللغتين">⇄</button>
+            <label class="language-select"><span>أريد تعلّم</span><div class="select-wrap"><span class="flag" id="targetFlag">🇬🇧</span><select id="targetLanguage" aria-label="اللغة المتعلّمة"></select></div></label>
+          </div>
+          <div class="language-note">اللغات الحالية: الإنجليزية الأمريكية والفرنسية والتركية والألمانية. والعربية متاحة للشرح والترجمة.</div>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="progress-card panel">
+            <div class="card-top"><div><small class="muted">مستواك الحالي</small><h2 id="levelTitle">A1 · مبتدئ</h2></div><div class="level-ring"><b>12%</b></div></div>
+            <p>ابدأ بالأساسيات وابنِ لغتك خطوة بخطوة.</p>
+            <div class="progress-track"><span style="width:12%"></span></div>
+            <div class="progress-footer"><span>تقدّمك في المستوى</span><b>3 من 25 درساً</b></div>
+            <button class="text-action" data-view="grammar">تابع مسارك التعليمي <span>←</span></button>
+          </section>
+          <section class="goal-card panel">
+            <div class="goal-icon">◷</div><div><small>هدفك اليومي</small><h2>10 دقائق</h2><p>خصص وقتاً قصيراً كل يوم لتثبيت ما تتعلمه.</p></div>
+            <div class="goal-progress"><div><b>3 / 10</b><small>دقائق اليوم</small></div><div class="mini-ring">30%</div></div>
+          </section>
+        </div>
+
+        <div class="section-heading"><div><h2>مفردات مصوّرة</h2><p>صور توضيحية وكلمات من الحياة اليومية للأطفال والكبار</p></div><button class="link-button" data-view="words">كل الكلمات <span>←</span></button></div>
+        <div class="word-grid" id="dailyWords"></div>
+
+        <div class="section-heading lesson-heading"><div><h2>درس اليوم</h2><p>تعلّم لغة تستخدمها في الحياة اليومية</p></div><span class="lesson-level">مناسب للمبتدئين · 8 دقائق</span></div>
+        <section class="featured-lesson panel">
+          <div class="lesson-art"><div class="art-glow"></div><span class="bubble bubble-one">Hello!</span><span class="bubble bubble-two">مرحباً</span><div class="cafe-cup">☕</div></div>
+          <div class="lesson-info"><div class="eyebrow">محادثة ومفردات</div><h2 id="dailyLessonTitle">في المقهى</h2><p id="dailyLessonDesc">تعلّم كيف تطلب مشروبك وتتحدث بأدب في المقهى.</p><div class="lesson-meta"><span>▤ 6 مفردات</span><span>◌ حوار قصير</span><span>◷ 8 دقائق</span></div><button class="primary-btn" data-view="conversations">ابدأ الدرس <span>←</span></button></div>
+        </section>
+
+        <div class="section-heading"><div><h2>مساراتك التعليمية</h2><p>اختر ما تريد التدرب عليه الآن</p></div></div>
+        <div class="feature-grid">
+          <button class="feature-card" data-view="words"><span class="feature-icon violet">▤</span><b>المفردات اليومية</b><small>كلمات جديدة ومراجعة ذكية</small><span class="card-arrow">←</span></button>
+          <button class="feature-card" data-view="conversations"><span class="feature-icon blue">◌</span><b>محادثات الحياة</b><small>تدرّب على مواقف واقعية</small><span class="card-arrow">←</span></button>
+          <button class="feature-card" data-view="grammar"><span class="feature-icon gold">▣</span><b>قواعد اللغات</b><small>من أول قاعدة حتى المتقدم</small><span class="card-arrow">←</span></button>
+          <button class="feature-card" data-view="practice"><span class="feature-icon pink">✎</span><b>اختبر معلوماتك</b><small>أسئلة قصيرة مع شرح الإجابة</small><span class="card-arrow">←</span></button>
+        </div>
+      </section>
+
+      <section class="content hidden" id="view-words">
+        <div class="page-intro"><div class="eyebrow">مفرداتك تكبر كل يوم</div><h1>كلمات اليوم</h1><p>تعلّم كلمات مفيدة، استمع إلى نطقها، واحفظ ما تريد مراجعته.</p></div>
+        <div class="toolbar panel"><label>ابحث عن كلمة<input id="wordSearch" placeholder="مثلاً: apple أو تفاحة أو pomme..." /></label><label>المجموعة<select id="wordCategory" aria-label="اختر مجموعة الكلمات"><option value="all">كل المجموعات</option></select></label><span class="toolbar-hint" id="wordCount">كلمات مصوّرة</span></div>
+        <div class="word-category-pills" id="wordCategoryPills" aria-label="تصنيفات الكلمات"></div>
+        <div class="word-grid large" id="allWords"></div>
+      </section>
+
+      <section class="content hidden" id="view-conversations">
+        <div class="page-intro"><div class="eyebrow">تحدّث بثقة في الحياة اليومية</div><h1>محادثات ومواقف</h1><p>حوارات قصيرة بين شخصين، مع الترجمة والنطق والمفردات المهمة.</p></div>
+        <div class="scenario-tabs" id="scenarioTabs"><button class="active" data-scenario="cafe">المقهى</button><button data-scenario="restaurant">المطعم</button><button data-scenario="street">الشارع</button><button data-scenario="clinic">المستوصف</button><button data-scenario="market">التسوّق</button></div>
+        <div class="dialogue-panel panel" id="dialoguePanel"></div>
+      </section>
+
+      <section class="content hidden" id="view-grammar">
+        <div class="page-intro"><div class="eyebrow">قواعد منظّمة حسب اللغة والمستوى</div><h1>قواعد اللغات</h1><p>كل قاعدة في درس مستقل، من البدايات إلى التراكيب المتقدمة.</p></div>
+        <div class="grammar-filters panel"><label>اللغة المتعلّمة<select id="grammarLanguage"></select></label><label>المستوى<select id="grammarLevel"><option>A1 · مبتدئ</option><option>A2 · أساسي</option><option>B1 · متوسط</option><option>B2 · فوق المتوسط</option><option>C1 · متقدم</option><option>C2 · إتقان</option></select></label></div>
+        <div class="grammar-layout"><div class="grammar-list" id="grammarList"></div><article class="grammar-detail panel" id="grammarDetail"><div class="empty-state">اختر قاعدة من القائمة لعرض شرحها وأمثلتها.</div></article></div>
+      </section>
+
+      <section class="content hidden" id="view-practice">
+        <div class="page-intro"><div class="eyebrow">تعلّم بالممارسة</div><h1>اختبر نفسك</h1><p>سؤال قصير يساعدك على تثبيت الكلمات التي تعلّمتها.</p></div>
+        <section class="quiz-card panel" id="quizCard"></section>
+      </section>
+
+      <section class="content hidden" id="view-camera">
+        <div class="page-intro"><div class="eyebrow">مساعدك الدراسي</div><h1>كاميرا التمارين</h1><p>التقط صورة للتمرين أو ارفعها من جهازك.</p></div>
+        <div class="coming-panel panel"><div class="coming-icon">▧</div><h2>مختبر قراءة التمارين</h2><p>هذه شاشة تأسيسية. رفع الصورة ومعاينتها متاحان في النموذج الأولي؛ قراءة النص وشرح الحل خطوة بخطوة ستُفعّل بعد دمج OCR ومحرك الذكاء الاصطناعي.</p><label class="upload-btn">اختر صورة التمرين<input id="exerciseImage" type="file" accept="image/*" capture="environment" /></label><div id="imagePreview" class="image-preview"></div></div>
+        <div class="roadmap-note">الخطة التالية: تحديد حدود الورقة، تصحيح الميلان، استخراج النص، ثم شرح الحل والقواعد وتوليد تمارين مشابهة.</div>
+      </section>
+
+      <section class="content hidden" id="view-topics"><div class="page-intro"><div class="eyebrow">التعبير والكتابة</div><h1>إنشاء موضوع</h1><p>أنشئ موضوعاً يناسب مستواك وعدد الكلمات المطلوب.</p></div><div class="coming-panel panel"><div class="coming-icon">✧</div><h2>من فكرتك إلى موضوع متكامل</h2><p>سيتيح لك هذا القسم اختيار اللغة والمستوى والطول والكلمات المطلوبة، مع ترجمة وشرح المفردات والقواعد.</p><span class="soon-tag">ضمن المرحلة التالية</span></div></section>
+      <section class="content hidden" id="view-tutor"><div class="page-intro"><div class="eyebrow">مدرّسك متاح عندما تحتاجه</div><h1>المدرّس الذكي</h1><p>محادثة نصية وصوتية، تصحيح أخطاء، تدريب نطق واستماع.</p></div><div class="coming-panel panel"><div class="coming-icon">✳</div><h2>مدرّس متعدد المحركات</h2><p>ستُربط خدمات الذكاء الاصطناعي عبر خادم آمن، مع اختيار المحرك المناسب للمهمة وحماية مفاتيح API.</p><span class="soon-tag">بانتظار ربط الخدمة</span></div></section>
+
+      <footer class="app-footer"><span>SHARAF ACCENT</span><span>تعلّم. تحدّث. أتقن.</span><span>النواة التعليمية · 0.2.1</span></footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="تنقل سريع"><button class="active" data-view="home">⌂<small>الرئيسية</small></button><button data-view="words">▤<small>الكلمات</small></button><button data-view="conversations">◌<small>المحادثات</small></button><button data-view="grammar">▣<small>القواعد</small></button><button data-view="practice">✎<small>اختبار</small></button></nav>
+  <div class="modal-backdrop hidden" id="wordModal" role="dialog" aria-modal="true" aria-labelledby="modalWord"><div class="word-modal panel"><button class="modal-close" id="closeModal" aria-label="إغلاق">×</button><div class="modal-kicker">بطاقة مفردة مصوّرة متعددة اللغات</div><div id="modalArt" class="modal-art"></div><h2 id="modalWord"></h2><p class="modal-meaning" id="modalMeaning"></p><button class="speak-btn" id="speakWord">◖ استمع إلى النطق</button><div class="translation-list" id="translationList"></div><div class="modal-actions"><button class="primary-btn" id="saveWord">＋ أضف إلى المراجعة</button><button class="secondary-btn" id="copyWord">نسخ الترجمة</button></div></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
