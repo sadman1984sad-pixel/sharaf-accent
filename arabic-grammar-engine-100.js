@@ -69,6 +69,7 @@ function nominalEnding(w,role,prev){
  if(DUAL_END.test(w))return /ين$/.test(w)?'الياء (نصب/جر المثنى)':'الألف (رفع المثنى)';
  if(SOUND_FEM.test(w))return role==='مضاف إليه'||role==='اسم مجرور'?'الكسرة':'الضمة رفعاً والكسرة نصباً/جراً في جمع المؤنث السالم';
  if(/ي$/.test(w))return 'تقديرية/قد تكون منقوصة؛ تحتاج إلى ضبط';
+ if(/ا$/.test(w)&&(role.includes('مفعول')||role.includes('اسم إن')||role.includes('خبر كان')))return 'الفتحة (وقد تكون الألف ألف تنوين النصب)';
  if(/ي$/.test(w)||/ا$/.test(w))return 'تعذر تعيين العلامة من الرسم غير المشكول';
  if(Diptotes.has(w))return role==='اسم مجرور'?'الفتحة نيابة عن الكسرة إذا خلا من أل والإضافة':'الضمة رفعاً والفتحة نصباً/جراً';
  return role.includes('اسم مجرور')||role.includes('مضاف إليه')?'الكسرة الأصلية غالباً':role.includes('مفعول به')||role.includes('اسم إن')||role.includes('خبر كان')?'الفتحة الأصلية غالباً':'الضمة الأصلية غالباً';
