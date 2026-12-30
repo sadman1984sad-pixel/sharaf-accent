@@ -50,3 +50,87 @@ body.light{--bg:#F7F6FA;--panel:#FFFFFF;--panel2:#F0EDF6;--text:#211832;--muted:
 .vocab-entry small{color:var(--muted)}
 .arabic-translation{font-size:14px}
 @media(max-width:560px){.vocab-list{grid-template-columns:1fr}.sentence-translations p{font-size:12px}}
+
+/* Professional Translation Academy */
+.translation-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 24px;margin-bottom:15px;background:linear-gradient(120deg,#19132d,#32224b);border-color:#62458b}
+.translation-hero h2{margin:5px 0;color:#fff;font-size:clamp(20px,3vw,28px)}
+.translation-hero p{margin:0;color:#d1c4e4}
+.translation-hero-mark{flex:0 0 82px;height:82px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(145deg,#a47ce0,#6334a0);font-size:25px;font-weight:900;color:#fff;box-shadow:0 12px 30px #0004}
+.translation-toolbar{margin-bottom:15px}
+.translation-lesson{padding:20px}
+.translation-source{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel2)}
+.translation-source h2{margin:8px 0;font-size:clamp(22px,4vw,30px)}
+.translation-source strong{display:block;color:var(--muted);font-size:15px}
+.translation-stage{margin-top:22px}
+.translation-stage h3{margin:0 0 10px;font-size:18px}
+.translation-word-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.translation-word{min-width:0;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--panel2)}
+.translation-word-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.translation-word-top b{font-size:19px;color:var(--text)}
+.translation-word-top span{font-size:12px;color:var(--muted)}
+.translation-word>small{display:block;color:var(--gold);font-weight:700;margin:6px 0}
+.translation-word p{font-size:13px;color:var(--muted);margin:5px 0 10px}
+.word-equivalent{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:3px}
+.word-equivalent span{font-size:11px;color:var(--muted)}
+.word-equivalent b{font-size:15px;color:var(--text)}
+.literal-box{padding:16px;border-radius:12px;background:var(--panel2);border:1px dashed var(--violet);font-weight:700;line-height:1.8}
+.assembly-list{display:flex;flex-direction:column;gap:9px}
+.assembly-step{display:flex;align-items:flex-start;gap:11px;padding:12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.assembly-step>span{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#6B35B5;color:#fff;font-weight:800}
+.assembly-step b{display:block;font-size:16px}
+.assembly-step p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.natural-translation{padding:18px;border-radius:15px;background:linear-gradient(135deg,#2f1d4b,#512987);color:#fff}
+.natural-translation small{color:#e2d1fb}
+.natural-translation h2{font-size:clamp(21px,4vw,28px);color:#fff;line-height:1.6}
+.natural-translation .muted{color:#e0d5ee}
+.natural-translation .primary-btn{background:#fff;color:#51218C;box-shadow:none}
+.alternatives{margin-top:12px;padding:13px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.alternatives p{padding:7px 0;margin:0;border-bottom:1px solid var(--line)}
+.alternatives p:last-child{border:0}
+.pronunciation-box{margin-top:12px;padding:13px;border-right:3px solid var(--violet);background:var(--panel2);border-radius:10px}
+.pronunciation-box p{font-size:18px;font-weight:700;margin:6px 0}
+.pronunciation-box small{display:block;color:var(--muted)}
+.translation-techniques{margin-top:25px}
+.technique-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.technique-card{padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+.technique-card summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}
+.technique-card summary::-webkit-details-marker{display:none}
+.technique-card summary span{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#6B35B5;color:#fff;font-size:12px;font-weight:800}
+.technique-card summary b{font-size:14px}
+.technique-card p{margin:12px 0 6px;color:var(--muted);font-size:13px}
+.technique-card>small{color:var(--gold)}
+.translation-practice{margin-top:22px;padding:19px}
+.translation-practice h2{margin:5px 0;font-size:22px}
+.translation-practice textarea{width:100%;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--panel2);color:var(--text);outline:none;margin-top:8px}
+.translation-practice textarea:focus{border-color:var(--violet);box-shadow:0 0 0 3px #8d69cf24}
+.practice-actions{display:flex;gap:9px;margin-top:10px;flex-wrap:wrap}
+.translation-feedback{margin-top:12px;padding:12px;border-radius:11px;background:var(--panel2);color:var(--text);font-size:13px}
+.translation-feedback:empty{display:none}
+.translation-feedback p{margin:7px 0 0;color:var(--muted)}
+.light .translation-hero{background:linear-gradient(120deg,#2c1c49,#503079);border-color:#6c4a98}
+.light .translation-source{background:#F5F1FA;border-color:#D9CDE8}
+.light .translation-source h2{color:#211832}
+.light .translation-source strong{color:#554D63}
+.light .translation-word{background:#FFFFFF;border-color:#D8D1E2}
+.light .translation-word-top b,.light .word-equivalent b{color:#211832}
+.light .translation-word>small{color:#6435A0}
+.light .literal-box{background:#F3EFF8;color:#35204E;border-color:#BDA7D6}
+.light .assembly-step{background:#F5F1FA;border-color:#E0D8EA}
+.light .assembly-step p{color:#554D63}
+.light .alternatives,.light .pronunciation-box,.light .translation-feedback{background:#F5F1FA;border-color:#DED5E9;color:#211832}
+.light .alternatives p{border-color:#DED5E9;color:#211832}
+.light .pronunciation-box small,.light .translation-feedback p{color:#554D63}
+.light .technique-card{background:#FFFFFF;border-color:#D8D1E2}
+.light .technique-card p{color:#554D63}
+.light .technique-card>small{color:#6435A0}
+.light .translation-practice textarea{background:#FFFFFF;color:#211832;border-color:#D8D1E2}
+@media(max-width:600px){
+ .translation-hero{padding:17px;gap:10px}
+ .translation-hero-mark{flex-basis:60px;height:60px;border-radius:18px;font-size:19px}
+ .translation-lesson{padding:13px}
+ .translation-word-list,.technique-grid{grid-template-columns:1fr}
+ .translation-word-top b{font-size:17px}
+ .translation-stage{margin-top:18px}
+ .translation-practice{padding:15px}
+ .bottom-nav button small{font-size:9px}
+}
