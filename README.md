@@ -1,4 +1,4 @@
-# شرف الألسن | Sharaf Al-Alsun 0.5.0
+# شرف الألسن | Sharaf Al-Alsun 0.7.0
 
 منصة عربية للتعلّم المتدرج للإنجليزية الأمريكية والفرنسية والتركية والألمانية، مع العربية لغةً للشرح والتحليل والمقارنة. الواجهة والبيانات التعليمية تعمل محلياً، ويعتمد النطق على محرك تحويل النص إلى كلام والأصوات المتاحة في الجهاز.
 
@@ -49,3 +49,16 @@
 - Cinema and television translation lab spanning classic and current films/series, including idiom, subtext, tone and subtitle adaptation practice. Dialogue examples are original teaching lines, not screenplay excerpts.
 - Detailed lesson pages, search and filters, favorites, previous/next navigation, saved in-app back stack, and slow/normal/fast device speech.
 - Offline-first packaging includes the new curriculum and stylesheets.
+
+
+## 0.7.0 — Story World & Five-Language Learning
+
+- Added **A Story for Every Word**: illustrated learning stories for 10 prepositions, 8 high-frequency verbs and 8 phrasal verbs, with meaning, usage, examples and pronunciation.
+- Added interactive children's stories with short and long formats, scenes, tappable objects, localized labels, narration and locally saved completion progress.
+- Added an English-through-time timeline covering Old, Middle, Early Modern and Modern English, plus British and American varieties.
+- Added language-specific podcast directories with official links, levels and learning focus for Arabic, English, French, German and Turkish.
+- Added a song-language explorer for search and user-provided short excerpts; it explains informal reductions, abbreviations, meaning and register without scraping or reproducing full copyrighted lyrics.
+- Added idiom learning, pronunciation comparisons, language detective quizzes, regional language comparisons and a local vocabulary/progress notebook.
+- Added a global learning-language selector for Arabic, English, French, Turkish and German; new learning sections and compatible existing learning controls follow the chosen language.
+- New story curriculum and interface are bundled in the Android WebView and cached for offline access. External podcast and song search sources require internet access.
+- Android metadata is versionCode 7 / versionName 0.7.0. The APK workflow produces a debug test APK, not a production-signed release.

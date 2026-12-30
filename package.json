@@ -1,11 +1,11 @@
 {
   "name": "sharaf-accent",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
-  "description": "Multilingual learning platform with American dialect, classic and modern music and cinema translation labs",
+  "description": "Five-language learning platform with interactive stories, grammar storytelling, pronunciation, song-language analysis and podcasts",
   "scripts": {
     "start": "node server.mjs",
     "dev": "node server.mjs",
-    "test": "node tests/smoke-test.mjs"
+    "test": "node tests/smoke-test.mjs && node tests/culture-test.mjs && node tests/story-world-test.mjs"
   }
 }
