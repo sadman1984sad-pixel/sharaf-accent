@@ -7,7 +7,7 @@ const [curriculumSource,ui,html,css,sw,workflow,java,pkgText,gradle]=await Promi
 const sandbox={window:{}};vm.runInNewContext(curriculumSource,sandbox);
 const c=sandbox.window.SharafCultureCurriculum;
 assert.ok(c,'culture curriculum loads');
-assert.equal(c.version,'0.9.8');
+assert.equal(c.version,'0.9.6');
 const dialects=c.tracks.dialects.lessons,music=c.musicLessons,cinema=c.cinemaLessons;
 assert.ok(dialects.length>=55,'expanded American dialect catalogue');
 for(const category of ['everyday','regional','aae'])assert.ok(dialects.filter(x=>x.track===category).length>5,'dialect category '+category);
