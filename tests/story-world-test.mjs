@@ -30,8 +30,8 @@ assert.ok(ui.includes('AndroidTTS')&&ui.includes('speechSynthesis')&&ui.includes
 assert.ok(ui.includes('data-story-object')&&ui.includes('data-scene-next')&&ui.includes('data-analyze-song'));
 assert.ok(css.length>5000&&css.includes('.sw-story-translations')&&css.includes('.sw-story-player')&&css.includes('@media(max-width:560px)'));
 assert.ok(sw.includes('story-library.svg')&&sw.includes('story-cloud.svg')&&sw.includes('story-garden.svg')&&sw.includes('story-science.svg'),'offline cache includes story illustrations');
-assert.ok(sw.includes('v0.9.5')&&sw.includes('story-world-curriculum.js')&&sw.includes('story-world-expansion-080.js')&&sw.includes('story-world.js')&&sw.includes('story-world.css'));
+assert.ok(sw.includes('v0.9.6')&&sw.includes('story-world-curriculum.js')&&sw.includes('story-world-expansion-080.js')&&sw.includes('story-world.js')&&sw.includes('story-world.css'));
 assert.ok(workflow.includes('assets/story-library.svg')&&workflow.includes('assets/story-science.svg'),'Android build must package story illustrations');
-assert.ok(workflow.includes('node --check story-world.js')&&workflow.includes('node tests/story-world-test.mjs')&&workflow.includes('story-world-curriculum.js')&&workflow.includes('story-world.js')&&workflow.includes('Sharaf-Al-Alsun-0.9.5-debug-APK'));
-assert.equal(JSON.parse(packageText).version,'0.9.5');assert.ok(gradle.includes('versionCode 14')&&gradle.includes("versionName '0.9.5'"));assert.ok(app.includes("version:'0.9.5'"));
+assert.ok(workflow.includes('node --check story-world.js')&&workflow.includes('node tests/story-world-test.mjs')&&workflow.includes('story-world-curriculum.js')&&workflow.includes('story-world.js')&&workflow.includes('Sharaf-Al-Alsun-0.9.6-debug-APK'));
+assert.equal(JSON.parse(packageText).version,'0.9.6');assert.ok(gradle.includes('versionCode 15')&&gradle.includes("versionName '0.9.6'"));assert.ok(app.includes("version:'0.9.6'"));
 console.log('Sharaf Al-Alsun 0.8.0 story world tests passed:',JSON.stringify({prepositions:d.prepositions.length,verbs:d.verbs.length,phrasal:d.phrasal.length,stories:d.stories.length,history:d.history.length,idioms:d.idioms.length,podcasts:Object.fromEntries(Object.entries(d.podcasts).map(([k,v])=>[k,v.length]))}));

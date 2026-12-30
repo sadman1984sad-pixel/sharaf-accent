@@ -1,4 +1,4 @@
-# شرف الألسن | Sharaf Al-Alsun 0.9.5
+# شرف الألسن | Sharaf Al-Alsun 0.9.6
 
 منصة عربية للتعلّم المتدرج للإنجليزية الأمريكية والفرنسية والتركية والألمانية، مع العربية لغةً للشرح والتحليل والمقارنة. الواجهة والبيانات التعليمية تعمل محلياً، ويعتمد النطق على محرك تحويل النص إلى كلام والأصوات المتاحة في الجهاز.
 
@@ -129,4 +129,14 @@ The Android workflow runs the previous curriculum checks plus the new Academy in
 - Added 10 Arabic-to-target-language translation exercises with English, French, Turkish and German model versions, phrase breakdowns and language-specific structure notes.
 - Translation comparison shows lexical overlap as a limited study aid only; it is not semantic grading and does not claim to judge every valid alternative translation.
 - Smart Teacher data, progress and exercises are stored locally. The new JavaScript and stylesheet are included in the Android WebView bundle and Service Worker offline cache.
-- Android metadata is versionCode 14 / versionName 0.9.5. The APK workflow produces a debug test APK, not a production-signed release.
+- Android metadata is versionCode 15 / versionName 0.9.6. The APK workflow produces a debug test APK, not a production-signed release.
+
+
+## 0.9.6 — Global Music & Native-Language Lab
+
+- Expanded the music learning catalogue with Arabic, French, Turkish, German, Spanish, Hindi, Japanese, Korean and Telugu works alongside the existing English-language selection.
+- Added language and cultural-origin metadata and a language filter for the music library.
+- Each new lesson uses an original teaching sentence in the work's language, Arabic meaning, vocabulary and grammar notes; no protected lyrics are reproduced.
+- Added external discovery links that search YouTube Music and Apple Music for the artist/title plus an official-audio query. These are search results, not verified direct streams; choose an official or authorized recording.
+- Speech playback now requests the lesson's source-language locale when that device voice is available. This is device text-to-speech, not the original singer's recording.
+- Android metadata is versionCode 15 / versionName 0.9.6. The APK workflow produces a test-signed Debug APK.
