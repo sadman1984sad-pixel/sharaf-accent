@@ -21,3 +21,6 @@
 
 /* Segment-level podcast transcript feedback */
 .radio-transcript-toggle{white-space:nowrap;min-width:104px}.radio-transcript-line{transition:background .18s,border-color .18s,box-shadow .18s}.radio-transcript-line.is-speaking{background:rgba(94,116,255,.12);border-color:rgba(114,139,255,.72);box-shadow:inset 3px 0 0 #8498ff}.radio-transcript-line.is-speaking>p{font-weight:750;color:var(--text,#f5f6ff)}.radio-transcript-line[aria-current=true]::after{content:'يُقرأ الآن';display:inline-flex;margin-top:6px;padding:3px 9px;border-radius:999px;background:rgba(114,139,255,.16);color:var(--accent,#9aaaff);font-size:.75rem}
+
+/* Keep the floating player controls reliably tappable in Android WebView. */
+.radio-dock button{touch-action:manipulation;pointer-events:auto;flex:0 0 35px;min-width:35px;min-height:35px}.radio-dock[hidden]{display:none!important;pointer-events:none!important}
