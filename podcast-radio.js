@@ -29,13 +29,13 @@ r.innerHTML='<div class="page-heading"><span class="eyebrow">SHARAF RADIO · IN-
 function say(text,append=false){
 radioStarted=true;
 if(window.speechSynthesis&&window.SpeechSynthesisUtterance){if(!append)speechSynthesis.cancel();utter=new SpeechSynthesisUtterance(text);utter.lang=VOICE[lang];utter.rate=rate;utter.onend=()=>{if(append)nextSegment()};speechSynthesis.speak(utter);playing=true;updateDock();return true}
-try{if(window.AndroidTTS){window.AndroidTTS.speak(text,VOICE[lang]);playing=true;updateDock();return true}}catch{}return false;
+try{if(window.AndroidTTS){window.AndroidTTS.speakWithRate(text,VOICE[lang],rate);playing=true;updateDock();return true}}catch{}return false;
 }
 let segmentAt=0,queue=[];
 function play(){const e=episode();if(!e)return;radioStarted=true;segmentAt=0;queue=e.segments||[];if(!queue.length)return;if(!(window.speechSynthesis&&window.SpeechSynthesisUtterance)){try{if(window.AndroidTTS){window.AndroidTTS.speak(queue.map(x=>x.text).join(' '),VOICE[lang]);playing=true;updateDock();return}}catch{}return}playSegment()}
 function playSegment(){if(segmentAt>=queue.length){playing=false;updateDock();return}say(queue[segmentAt].text);segmentAt++;if(utter)utter.onend=()=>{if(playing)playSegment()};}
 function nextSegment(){if(segmentAt<queue.length)playSegment();else{playing=false;updateDock()}}
-function stop(){if(window.speechSynthesis)speechSynthesis.cancel();playing=false;radioStarted=false;segmentAt=0;updateDock()}
+function stop(){if(window.speechSynthesis)speechSynthesis.cancel();try{if(window.AndroidTTS)window.AndroidTTS.stop()}catch{}playing=false;radioStarted=false;segmentAt=0;updateDock()}
 function updateDock(){const d=document.getElementById('radioDock');if(d)d.hidden=!radioStarted;const b=document.getElementById('radioDockPlay');if(b)b.textContent=playing?'Ⅱ':'▶';const t=document.getElementById('radioDockTitle');if(t)t.textContent=episode()?.title||'بودكاست شرف'}
 function dock(){let d=document.getElementById('radioDock');if(!d){d=document.createElement('aside');d.id='radioDock';d.className='radio-dock';d.hidden=true;d.innerHTML='<span>🎧</span><b id="radioDockTitle">بودكاست شرف</b><button id="radioDockPlay" aria-label="تشغيل أو إيقاف مؤقت">▶</button><button id="radioDockStop" aria-label="إيقاف">■</button>';document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target.id==='radioDockPlay'){if(playing){if(window.speechSynthesis){speechSynthesis.pause();playing=false;updateDock()}else stop()}else if(window.speechSynthesis&&speechSynthesis.paused){speechSynthesis.resume();playing=true;radioStarted=true;updateDock()}else play()}if(e.target.id==='radioDockStop')stop()})}}
 function setEpisode(i){stop();current=Math.max(0,Math.min(i,episodes().length-1));render();updateDock()}
@@ -51,5 +51,5 @@ const line=e.target.closest('[data-radio-say]');if(line){const s=episode().segme
 });
 document.addEventListener('change',e=>{if(e.target.id==='radioLang'){stop();lang=e.target.value;if(channel.startsWith('language-'))channel='language-'+lang;current=0;render()}if(e.target.id==='radioRate')rate=+e.target.value});
 dock();render();
-window.SharafRadio={render,stop,setLanguage(next){if(LANGS.includes(next)){lang=next;if(channel.startsWith('language-'))channel='language-'+lang;const sel=document.getElementById('radioLang');if(sel)sel.value=lang;}},getCounts:()=>({channels:channels.length,episodes:dialogueEpisodes().length+storyEpisodes().length+cultureEpisodes().length})};
+window.SharafRadio={render,stop,setLanguage(next){if(LANGS.includes(next)&&next!==lang){stop();lang=next;if(channel.startsWith('language-'))channel='language-'+lang;const sel=document.getElementById('radioLang');if(sel)sel.value=lang;}},getCounts:()=>({channels:channels.length,episodes:dialogueEpisodes().length+storyEpisodes().length+cultureEpisodes().length})};
 })();
