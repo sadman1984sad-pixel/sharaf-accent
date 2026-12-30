@@ -170,6 +170,8 @@ function analyze(sentence){
    if(t.role==='غير محسوم')put(i,'اسم/متمم محتمل','بحسب موقعه',''+nominalEnding(w,'غير محسوم',prev),'العامل النحوي غير محسوم','يحتاج إلى بيان علاقته بالفعل أو المبتدأ أو الناسخ أو الاسم السابق.',0.38,['مبتدأ أو خبر أو فاعل أو مفعول أو نعت أو مضاف إليه.']);
   }
  }
+ // Ensure every token has a safe fallback before case-marker inference.
+ words.forEach(t=>{if(!t.role)t.role='غير محسوم';if(!t.case)t.case='غير محسوم';if(!t.marker)t.marker='—';if(!t.factor)t.factor='غير محدد';if(!t.explain)t.explain='لم يحسم المحرك الوظيفة؛ يلزم فحص السياق.';});
  // Case markers inferred only from safe paradigms.
  words.forEach(t=>{
   if(t.case==='لا ينطبق/غير محسوم'||t.case==='بحسب الموقع'||t.case==='مرفوع أو في محل رفع'||t.case==='بحسب الزمن والأداة والفاعل')return;
