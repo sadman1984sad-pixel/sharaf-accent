@@ -22,7 +22,10 @@ for (const id of ['first-day-school','green-rooftop','lost-and-found','science-f
   assert.ok(story.scenes.length >= 3, 'story needs multiple scenes: ' + id);
   assert.ok(story.scenes.every(scene => scene.items?.length), 'story scene items missing: ' + id);
 }
+assert.ok(!radio.includes('window.location') && !radio.includes('<a href='), 'podcast channels must not navigate outside the app');
 assert.ok(radio.includes('language-en') && radio.includes('language-fr') && radio.includes('language-tr') && radio.includes('language-de') && radio.includes('language-ar'));
 assert.ok(radio.includes('{ar:1,en:2,fr:3,tr:4,de:5}'), 'podcast must use the correct five-language dialogue column order');
 assert.ok(radio.includes('setLanguage(next)'), 'podcast must sync with global language changes');
+assert.ok(radio.includes('window.AndroidTTS.stop()'), 'radio stop must stop native Android narration');
+assert.ok(radio.includes('speakWithRate'), 'Android narration must respect playback speed');
 console.log('0.9.2 extended dialogues, story world, and radio station checks passed');
