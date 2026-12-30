@@ -112,8 +112,8 @@ function makeSession(kind){
  if(mode==='kid')pool=pool.filter(q=>['A1','A2'].includes(q.lv));
  if(!pool.length)pool=BANK.filter(q=>mode!=='kid'||['A1','A2'].includes(q.lv));
  const weak=new Set(weakGroups().filter(x=>x.rate<0.75).map(x=>x.id));
- pool.sort((a,b)=>(weak.has(b.g)?1:0)-(weak.has(a.g)?1:0));
- session=pool.sort(()=>Math.random()-.5).slice(0,8);at=0;answered=false;score=0;renderQuestion();
+ const shuffle=list=>list.sort(()=>Math.random()-.5);const weakPool=shuffle(pool.filter(q=>weak.has(q.g)));const regularPool=shuffle(pool.filter(q=>!weak.has(q.g)));
+ session=weakPool.concat(regularPool).slice(0,8);at=0;answered=false;score=0;renderQuestion();
 }
 function renderQuestion(){
  const q=session[at];if(!q){renderResult();return;}
@@ -142,7 +142,7 @@ function checkTranslation(show){
  const l=$('stTranslationLang').value,expected=t.answers[l],input=$('stTranslationInput').value,analysis=analyzeTranslation(input,expected);
  const parts='<div class="st-translation-analysis"><h3>تحليل بناء الترجمة</h3><ol>'+t.parts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><h4>لماذا صيغت هكذا في '+LANGS[l]+'؟</h4><ul>'+t.analysis[l].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
  $('stTranslationFeedback').innerHTML='<div class="st-explain '+(analysis.exact?'good':'try-again')+'"><h3>'+(show?'النموذج المقترح':analysis.exact?'مطابقة حرفية للنموذج':'مقارنة أولية مع النموذج')+'</h3><p class="st-model" dir="auto">'+esc(expected)+'</p>'+(show?'':'<p>تقارب الكلمات: '+analysis.score+'% ('+analysis.matched+' من '+analysis.total+'). هذا مؤشر نصي أولي ولا يحكم على المعنى أو يقبل كل الصياغات الصحيحة البديلة.</p>')+parts+'</div>';
- state.attempts++;if(analysis.exact){state.correct++;state.xp+=10;}else state.xp+=2;save(); 
+ if(!show&&input.trim()){state.attempts++;if(analysis.exact){state.correct++;state.xp+=10;}else state.xp+=2;save();} 
 }
 function render(){
  if(tab==='home')renderHome();else if(tab==='translate')renderTranslation();else if(tab==='quiz')renderQuestion(); 
@@ -165,7 +165,7 @@ function init(){
   if(e.target.id==='teacherLevel'){level=e.target.value;renderHome();}
   if(e.target.id==='stTranslationLang')lang=e.target.value;
  });
- renderHome();
+ lang=currentLanguage();renderHome();
 }
 const API={version:'0.9.5',questionCount:BANK.length,translationCount:TRANSLATIONS.length,groupCount:GROUPS.length,groups:GROUPS.map(x=>({id:x[0],name:x[1]})),analyzeTranslation,questions:BANK.map(x=>({id:x.id,group:x.g,title:x.title,level:x.lv}))};
 window.SharafSmartTeacher=API;
