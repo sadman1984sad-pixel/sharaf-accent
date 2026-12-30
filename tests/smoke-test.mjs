@@ -4,4 +4,12 @@ for(const level of ['A1','A2','B1','B2','C1','C2'])assert.ok(js.includes(level),
 assert.ok(js.includes('استمع إلى الحوار كاملاً'),'full dialogue listening');
 assert.ok(js.includes('مفردات من الحوار'),'dialogue vocabulary');
 assert.ok(js.includes('تدرّب على الفهم'),'dialogue comprehension practice');
+assert.ok(js.includes('متى نستخدم القاعدة؟'),'detailed grammar usage');
+assert.ok(js.includes('طريقة التكوين'),'grammar formation');
+assert.ok(js.includes('أمثلة مشروحة'),'grammar examples');
+assert.ok(js.includes('عرض ترجمة الجملة بكل اللغات'),'all sentence translations');
+assert.ok(js.includes('Français:')&&js.includes('Türkçe:')&&js.includes('Deutsch:'),'multilingual vocabulary translations');
+for(const language of ['en','ar','fr','tr','de'])assert.ok(js.includes(language+':['),'grammar language '+language);
+assert.ok(css.includes('royal purple and silver light theme'),'purple silver light palette');
+assert.ok(css.includes('.light .dialogue-row.right'),'light conversation contrast');
 assert.ok(css.length>4000);for(const p of ['manifest.webmanifest','assets/icon.svg','sw.js','app/src/main/java/com/sharafaccent/app/MainActivity.java'])await stat(p);console.log('Sharaf Accent smoke tests passed.');
