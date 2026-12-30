@@ -293,6 +293,6 @@ const STORY_ILLUSTRATIONS_094={
 'green-rooftop':'assets/story-garden.svg',
 'science-fair':'assets/story-science.svg'
 };
-for(const [id,src] of Object.entries(STORY_ILLUSTRATIONS_094)){const story=W.stories.find(item=>item.id===id);if(story)for(const scene of story.scenes)scene.illustration=src;}
+for(const [id,src] of Object.entries(STORY_ILLUSTRATIONS_094)){const story=W.stories.find(item=>item.id===id);if(story){story.illustration=src;for(const scene of story.scenes)scene.illustration=src;}}
 
 })();
