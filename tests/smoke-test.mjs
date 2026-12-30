@@ -17,7 +17,7 @@ assert.ok(css.length>4000);assert.ok(html.indexOf('curriculum-080.js')<html.inde
 assert.ok(html.includes('translationGlossary'),'translation glossary UI');assert.ok(html.includes('quizType')&&html.includes('quizLanguage'),'multi-track quiz interface');
 assert.ok(js.includes("mode==='grammar'")&&js.includes("mode==='translation'"),'grammar and translation quiz modes');assert.ok(js.includes('quiz-progress'),'quiz progress integration');
 assert.ok(js.includes('dialogue-journey')&&js.includes('مختبر تمثيل الأدوار'),'multi-stage dialogue UI');assert.ok(js.includes('expanded?.grammar')&&js.includes('expanded?.translationExamples'),'expanded lesson integration');
-assert.ok(sw.includes('v0.9.0')&&sw.includes('curriculum-expanded.js'),'offline curriculum cache version');assert.ok(workflow.includes('node --check curriculum-expanded.js')&&workflow.includes('cp index.html app.js curriculum-expanded.js'),'Android package includes extension data');assert.ok(workflow.includes('Sharaf-Al-Alsun-0.9.1-debug-APK'),'versioned APK artifact');
+assert.ok(sw.includes('v0.9.1')&&sw.includes('curriculum-expanded.js'),'offline curriculum cache version');assert.ok(workflow.includes('node --check curriculum-expanded.js')&&workflow.includes('cp index.html app.js curriculum-expanded.js'),'Android package includes extension data');assert.ok(workflow.includes('Sharaf-Al-Alsun-0.9.1-debug-APK'),'versioned APK artifact');
 assert.ok(pkg.version==='0.9.1'&&gradle.includes("versionName '0.9.1'"),'consistent app version');
 assert.ok(curriculum.vocabulary.length>=160,'comprehensive vocabulary expansion');
 assert.deepEqual(Object.keys(curriculum.dialogueExtensions).sort(),['airport','cafe','clinic','hotel','market','restaurant','street']);
