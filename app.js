@@ -113,7 +113,7 @@ let dialogLines=[],dialogIndex=0;
 function renderDialog(){
  const k=$('dialogSelect').value,l=$('dialogLang').value,level=$('dialogLevel')?.value||'A1',d=dialogs[k];if(!d)return;
  const levelCounts={A1:4,A2:7,B1:10,B2:13,C1:16,C2:d.lines.length};
- dialogLines=d.lines.slice(0,Math.min(d.lines.length,levelCounts[level]||2));const ix={en:2,fr:3,tr:4,de:5}[l];
+ dialogLines=d.lines.slice(0,Math.min(d.lines.length,levelCounts[level]||2));const ix={ar:1,en:2,fr:3,tr:4,de:5}[l]||2;
  const names={en:'الإنجليزية',fr:'الفرنسية',tr:'التركية',de:'الألمانية'};
  $('dialogContent').innerHTML='<div class="dialog-heading"><h2>'+d.title+'</h2><span class="eyebrow">'+level+' · '+dialogLines.length+' مداخلات</span></div><div class="dialogue-journey">'+(d.stages||[]).map((stage,i)=>'<span><b>'+String(i+1).padStart(2,'0')+'</b>'+esc(stage)+'</span>').join('')+'</div><p class="muted">موقف متكامل متعدد المراحل. اقرأ الحوار، وافتح الترجمات، ثم نفّذ مهام تمثيل الأدوار.</p><div class="dialog-actions"><button class="primary-btn" id="playDialog">🔊 استمع إلى الحوار كاملاً</button><button class="secondary-btn" id="stopDialog">إيقاف الصوت</button></div>'+
  dialogLines.map((r,i)=>'<div class="dialogue-row '+(i%2?'right':'')+'"><b>'+esc(r[0])+'</b><strong>'+esc(r[ix])+'</strong><small class="arabic-translation">'+esc(r[1])+'</small><details class="sentence-translations"><summary>عرض ترجمة الجملة بكل اللغات</summary>'+['en','fr','tr','de'].map(code=>'<p><b>'+names[code]+' · </b><span dir="auto">'+esc(r[{en:2,fr:3,tr:4,de:5}[code]])+'</span></p>').join('')+'</details><button class="speak-btn" data-speech="'+esc(r[ix])+'" data-language="'+l+'">🔊 استمع للجملة</button></div>').join('')+
