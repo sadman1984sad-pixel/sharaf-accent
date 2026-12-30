@@ -20,7 +20,7 @@ assert.ok(js.includes('تحليل كل كلمة وحرف'),'word-by-word analysi
 assert.ok(js.includes('الترجمة الحرفية التجريبية'),'literal translation stage');
 assert.ok(js.includes('كيف نعيد تركيب الجملة؟'),'sentence assembly stage');
 assert.ok(js.includes('الترجمة الطبيعية الاحترافية'),'natural translation stage');
-assert.ok(js.includes('تقنيات الترجمة الاحترافية'),'professional techniques library');
+assert.ok(html.includes('تقنيات الترجمة الاحترافية'),'professional techniques library');
 assert.ok(js.includes('مؤشر تقارب الكلمات'),'practice comparison limitation');
 for(const language of ['en','fr','tr','de'])assert.ok(js.includes(language+':'),'translation language '+language);
 assert.ok(css.includes('.translation-word-list'),'translation word cards styling');
