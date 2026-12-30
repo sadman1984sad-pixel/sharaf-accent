@@ -96,6 +96,35 @@ library:{stages:['اختيار الكتاب','البحث في الفهرس','ا�
 };
 Object.assign(C.dialogueExtensions,D2);
 
+const COMMON_EXTRA_VOCAB=[
+['appointment','موعد','appointment','rendez-vous','randevu','Termin'],
+['request','طلب','request','demande','talep','Anfrage'],
+['form','استمارة','form','formulaire','form','Formular'],
+['document','وثيقة','document','document','belge','Dokument'],
+['confirmation','تأكيد','confirmation','confirmation','onay','Bestätigung'],
+['schedule','جدول','schedule','planning','takvim','Zeitplan'],
+['message','رسالة','message','message','mesaj','Nachricht'],
+['information','معلومات','information','information','bilgi','Informationen'],
+['service','خدمة','service','service','hizmet','Dienstleistung'],
+['fee','رسوم','fee','frais','ücret','Gebühr'],
+['available','متاح','available','disponible','mevcut','verfügbar'],
+['follow-up','متابعة','follow-up','suivi','takip','Nachverfolgung']
+];
+const ROLEPLAY_MORE=['اطلب توضيحاً إضافياً بطريقة مهذبة.','لخّص ما تم الاتفاق عليه في نهاية الحوار.','اسأل عن الخطوة التالية والوقت المتوقع.'];
+const QUESTIONS_MORE=['ما المعلومة الأساسية التي أكدها الطرف الآخر؟','ما الوثيقة أو البيانات التي ينبغي تجهيزها؟','ما الخطوة التالية المناسبة بعد انتهاء الحوار؟','أي تعبير يستخدم لطلب توضيح بأدب؟'];
+for(const key of ['bank','interview','university','neighbor','support','rental','delivery','school','conference','community','library']){
+ const x=C.dialogueExtensions[key];if(!x)continue;
+ x.vocab=[...(x.vocab||[]),...COMMON_EXTRA_VOCAB].slice(0,12);
+ x.roleplay=[...(x.roleplay||[]),...ROLEPLAY_MORE].slice(0,4);
+ x.questions=[...(x.questions||[]),...QUESTIONS_MORE].slice(0,4);
+}
+const INTERVIEW_EXTRA=[
+['المحاوِر','ما المهارة التي تعمل حالياً على تطويرها؟','What skill are you currently working to improve?','Quelle compétence cherchez-vous actuellement à améliorer ?','Şu anda hangi becerinizi geliştirmeye çalışıyorsunuz?','An welcher Fähigkeit arbeiten Sie derzeit?'],
+['المتقدم','أخصص وقتاً أسبوعياً للتعلم، وأطلب ملاحظات تساعدني على التحسن.','I set aside time each week to learn and ask for feedback that helps me improve.','Je réserve du temps chaque semaine à l’apprentissage et je demande des retours pour progresser.','Her hafta öğrenmeye zaman ayırıyor ve gelişmek için geri bildirim istiyorum.','Ich nehme mir jede Woche Zeit zum Lernen und bitte um hilfreiche Rückmeldungen.']
+];
+if(C.dialogueExtensions.interview?.lines?.length<8)C.dialogueExtensions.interview.lines.push(...INTERVIEW_EXTRA);
+
+
 const sharedVocab=[
 ['appointment','موعد','appointment','rendez-vous','randevu','Termin'],
 ['document','وثيقة','document','document','belge','Dokument'],
@@ -140,7 +169,7 @@ story('museum-mystery','🏛️','B2',14,L('لغز في المتحف','A Mystery
 ])
 );
 
-const storyScene=(art,text,items)=>({art,text,items});
+const storyScene=(art,text,items)=>({art,text,items:items.length>=2?items:[...items,{icon:'📖',word:L('مشهد','scene','scène','sahne','Szene'),detail:L('هذا جزء من تسلسل القصة، ويربط الحدث بما قبله وما بعده.','This scene links the event to what happens before and after it.','Cette scène relie l’événement à ce qui précède et à ce qui suit.','Bu sahne olayı öncesi ve sonrasıyla ilişkilendirir.','Diese Szene verbindet das Ereignis mit dem Davor und Danach.')}]});
 W.stories.push(
 story('first-day-school','🎒','A2',8,L('اليوم الأول في المدرسة الجديدة','The First Day at a New School','Le premier jour dans une nouvelle école','Yeni okulda ilk gün','Der erste Tag an einer neuen Schule'),L('يتعلم سامي أن السؤال والتعارف يجعلان البداية أسهل.','Sami learns that asking questions makes a new beginning easier.','Sami découvre que poser des questions facilite un nouveau départ.','Sami soru sormanın yeni başlangıcı kolaylaştırdığını öğrenir.','Sami lernt, dass Fragen den Anfang erleichtern.'),[
 storyScene(['🏫','🎒','🧑‍🎓','🚪'],L('وصل سامي إلى المدرسة الجديدة مبكراً. لم يعرف أين يقع الصف، فراجع الخريطة وسأل موظف الاستقبال عن الطريق.','Sami arrived early at his new school. He checked the map and asked the receptionist where his classroom was.','Sami est arrivé tôt. Il a consulté le plan et demandé son chemin à l’accueil.','Sami yeni okuluna erken geldi. Haritaya baktı ve danışmaya sordu.','Sami kam früh an. Er sah auf den Plan und fragte am Empfang.'),[{icon:'🎒',word:L('حقيبة','bag','sac','çanta','Tasche'),detail:L('يحمل سامي كتبه في الحقيبة.','Sami carries his books in the bag.','Sami porte ses livres dans son sac.','Sami kitaplarını çantasında taşır.','Sami trägt seine Bücher in der Tasche.')}]),
