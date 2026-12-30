@@ -13,7 +13,7 @@ const expected = ['rental','delivery','school','conference','community','library
 for (const key of expected) {
   const dialogue = curriculum.dialogueExtensions[key];
   assert.ok(dialogue, 'missing dialogue: ' + key);
-  assert.ok(dialogue.lines.length >= 6, 'dialogue is too short: ' + key);
+  assert.ok(dialogue.lines.length >= 12, 'dialogue is too short: ' + key);
   assert.ok(dialogue.lines.every(row => row.length === 6), 'dialogue must have five language columns: ' + key);
   assert.ok(dialogue.stages.length >= 3, 'dialogue stages missing: ' + key);
   assert.ok(dialogue.vocab.length >= 3, 'dialogue vocabulary missing: ' + key);
