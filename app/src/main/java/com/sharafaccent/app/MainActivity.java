@@ -12,6 +12,7 @@ import android.webkit.WebViewClient;
 import android.content.Intent;
 import android.net.Uri;
 import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
 import java.util.Locale;
 
 public class MainActivity extends Activity {
@@ -60,6 +61,26 @@ public class MainActivity extends Activity {
         @Override public void onInit(int result) {
             ready = result == TextToSpeech.SUCCESS;
             failed = !ready;
+            if (ready && engine != null) {
+                engine.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                    @Override public void onStart(String utteranceId) { }
+                    @Override public void onDone(String utteranceId) {
+                        if (utteranceId != null && utteranceId.startsWith("sharaf-radio:")) {
+                            try {
+                                final int index = Integer.parseInt(utteranceId.substring("sharaf-radio:".length()));
+                                if (webView != null) webView.post(() -> webView.evaluateJavascript(
+                                    "window.SharafRadioNativeDone && window.SharafRadioNativeDone(" + index + ");", null));
+                            } catch (Exception ignored) { }
+                        }
+                    }
+                    @Override public void onError(String utteranceId) {
+                        if (utteranceId != null && utteranceId.startsWith("sharaf-radio:") && webView != null) {
+                            webView.post(() -> webView.evaluateJavascript(
+                                "window.SharafRadioNativeError && window.SharafRadioNativeError();", null));
+                        }
+                    }
+                });
+            }
         }
 
         @JavascriptInterface public String speak(String text, String languageTag) {
@@ -87,6 +108,23 @@ public class MainActivity extends Activity {
                 float safeRate = Math.max(0.65f, Math.min(1.4f, speechRate));
                 engine.setSpeechRate(safeRate);
                 return speak(text, languageTag);
+            } catch (Exception ex) { return "error"; }
+        }
+
+        @JavascriptInterface public String speakRadioSegment(String text, String languageTag, float speechRate, int segmentIndex) {
+            if (failed || engine == null) return "error";
+            if (!ready) return "initializing";
+            Locale locale = Locale.forLanguageTag(languageTag == null ? "en-US" : languageTag);
+            try {
+                int availability = engine.isLanguageAvailable(locale);
+                if (availability == TextToSpeech.LANG_MISSING_DATA) return "language_missing";
+                if (availability == TextToSpeech.LANG_NOT_SUPPORTED) return "language_unsupported";
+                int languageResult = engine.setLanguage(locale);
+                if (languageResult == TextToSpeech.LANG_MISSING_DATA) return "language_missing";
+                if (languageResult == TextToSpeech.LANG_NOT_SUPPORTED) return "language_unsupported";
+                engine.setSpeechRate(Math.max(0.65f, Math.min(1.4f, speechRate)));
+                int queued = engine.speak(text == null ? "" : text, TextToSpeech.QUEUE_FLUSH, null, "sharaf-radio:" + segmentIndex);
+                return queued == TextToSpeech.SUCCESS ? "ready" : "error";
             } catch (Exception ex) { return "error"; }
         }
 

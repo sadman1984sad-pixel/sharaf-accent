@@ -26,16 +26,26 @@ jobs:
           node --check culture.js
           node --check story-world-curriculum.js
           node --check story-world-expansion-080.js
+          node --check content-expansion-092.js
+          node --check story-world-expansion-093.js
           node --check story-world.js
+          node --check podcast-radio.js
           node --check academy-090.js
           node tests/smoke-test.mjs
           node tests/culture-test.mjs
           node tests/story-world-test.mjs
           node tests/comprehensive-expansion-test.mjs
           node tests/academy-090-test.mjs
+          node tests/dialogue-radio-092-test.mjs
           mkdir -p app/src/main/assets/www/assets
-          cp index.html app.js curriculum-expanded.js curriculum-080.js culture-curriculum.js culture.js story-world-curriculum.js story-world-expansion-080.js story-world.js academy-090.js styles.css mobile-polish-090.css culture.css story-world.css academy-090.css manifest.webmanifest app/src/main/assets/www/
-          cp assets/icon.svg assets/sharaf-al-alsun-icon.webp app/src/main/assets/www/assets/
+          cp index.html app.js curriculum-expanded.js curriculum-080.js culture-curriculum.js culture.js story-world-curriculum.js story-world-expansion-080.js content-expansion-092.js story-world-expansion-093.js story-world.js podcast-radio.js academy-090.js styles.css mobile-polish-090.css culture.css story-world.css academy-090.css podcast-radio.css manifest.webmanifest app/src/main/assets/www/
+          cp assets/icon.svg assets/sharaf-al-alsun-icon.webp assets/story-library.svg assets/story-cloud.svg assets/story-garden.svg assets/story-science.svg app/src/main/assets/www/assets/
+      - name: Prepare approved Android launcher artwork
+        run: |
+          mkdir -p app/src/main/assets app/src/main/res/drawable-nodpi
+          mv app/src/main/res/drawable-nodpi/launcher_logo.webp.b64 app/src/main/assets/launcher_logo.webp.b64
+          base64 --decode app/src/main/assets/launcher_logo.webp.b64 > app/src/main/res/drawable-nodpi/launcher_logo.webp
+          file app/src/main/res/drawable-nodpi/launcher_logo.webp
       - name: Assemble Android test APK
         run: gradle --no-daemon assembleDebug
       - name: Verify APK package and debug signature
@@ -50,12 +60,12 @@ jobs:
           grep -F "package: name='com.sharafaccent.app'" /tmp/apk-badging.txt
           grep -F "sdkVersion:'23'" /tmp/apk-badging.txt
           grep -F "targetSdkVersion:'34'" /tmp/apk-badging.txt
-          grep -F "versionCode='10'" /tmp/apk-badging.txt
-          grep -F "versionName='0.9.1'" /tmp/apk-badging.txt
+          grep -F "versionCode='13'" /tmp/apk-badging.txt
+          grep -F "versionName='0.9.4'" /tmp/apk-badging.txt
           stat -c 'APK size: %s bytes' "$APK"
       - uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-Al-Alsun-0.9.1-debug-APK
+          name: Sharaf-Al-Alsun-0.9.4-debug-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14

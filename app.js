@@ -107,13 +107,13 @@ airport:{title:'✈️ المطار',vocab:[['boarding pass','بطاقة الص�
 ['موظف المطار','سأتحقق من بطاقة الأمتعة. إذا كانت الوجهة النهائية مطبوعة عليها، فستُنقل عادةً تلقائياً.','I’ll check the baggage tag. If the final destination is printed on it, it will usually be transferred automatically.','Je vais vérifier l’étiquette du bagage. Si la destination finale y figure, le transfert se fait généralement automatiquement.','Bagaj etiketini kontrol edeceğim. Son varış noktası üzerinde yazıyorsa genellikle otomatik aktarılır.','Ich überprüfe den Gepäckanhänger. Wenn das Endziel darauf steht, wird das Gepäck normalerweise automatisch weitergeleitet.']]}}
 ;
 const expanded=window.SharafExpandedCurriculum;
-if(expanded?.dialogueExtensions)Object.entries(expanded.dialogueExtensions).forEach(([key,extra])=>{const d=dialogs[key];if(!d)return;d.lines.push(...extra.lines);d.vocab.push(...extra.vocab);d.stages=extra.stages;d.roleplay=extra.roleplay;d.questions=extra.questions;});
+if(expanded?.dialogueExtensions)Object.entries(expanded.dialogueExtensions).forEach(([key,extra])=>{let d=dialogs[key];if(!d){d=dialogs[key]={title:({bank:'🏦 البنك',interview:'💼 مقابلة عمل',university:'🎓 الجامعة',neighbor:'🏘️ الجيران',support:'🛠️ الدعم الفني'})[key]||key,vocab:[],lines:[],stages:[],roleplay:[],questions:[]}};d.lines.push(...extra.lines);d.vocab.push(...extra.vocab);d.stages=extra.stages;d.roleplay=extra.roleplay;d.questions=extra.questions;});
 const levelCounts={A1:4,A2:7,B1:10,B2:13,C1:16,C2:18};
 let dialogLines=[],dialogIndex=0;
 function renderDialog(){
  const k=$('dialogSelect').value,l=$('dialogLang').value,level=$('dialogLevel')?.value||'A1',d=dialogs[k];if(!d)return;
  const levelCounts={A1:4,A2:7,B1:10,B2:13,C1:16,C2:d.lines.length};
- dialogLines=d.lines.slice(0,Math.min(d.lines.length,levelCounts[level]||2));const ix={en:2,fr:3,tr:4,de:5}[l];
+ dialogLines=d.lines.slice(0,Math.min(d.lines.length,levelCounts[level]||2));const ix={ar:1,en:2,fr:3,tr:4,de:5}[l]||2;
  const names={en:'الإنجليزية',fr:'الفرنسية',tr:'التركية',de:'الألمانية'};
  $('dialogContent').innerHTML='<div class="dialog-heading"><h2>'+d.title+'</h2><span class="eyebrow">'+level+' · '+dialogLines.length+' مداخلات</span></div><div class="dialogue-journey">'+(d.stages||[]).map((stage,i)=>'<span><b>'+String(i+1).padStart(2,'0')+'</b>'+esc(stage)+'</span>').join('')+'</div><p class="muted">موقف متكامل متعدد المراحل. اقرأ الحوار، وافتح الترجمات، ثم نفّذ مهام تمثيل الأدوار.</p><div class="dialog-actions"><button class="primary-btn" id="playDialog">🔊 استمع إلى الحوار كاملاً</button><button class="secondary-btn" id="stopDialog">إيقاف الصوت</button></div>'+
  dialogLines.map((r,i)=>'<div class="dialogue-row '+(i%2?'right':'')+'"><b>'+esc(r[0])+'</b><strong>'+esc(r[ix])+'</strong><small class="arabic-translation">'+esc(r[1])+'</small><details class="sentence-translations"><summary>عرض ترجمة الجملة بكل اللغات</summary>'+['en','fr','tr','de'].map(code=>'<p><b>'+names[code]+' · </b><span dir="auto">'+esc(r[{en:2,fr:3,tr:4,de:5}[code]])+'</span></p>').join('')+'</details><button class="speak-btn" data-speech="'+esc(r[ix])+'" data-language="'+l+'">🔊 استمع للجملة</button></div>').join('')+
@@ -177,7 +177,31 @@ de:[
 if(expanded?.grammar)Object.entries(expanded.grammar).forEach(([language,rows])=>{if(grammar[language])grammar[language].push(...rows);});
 let selectedRule=0,visibleRules=[];
 function renderGrammar(){let l=$('grammarLang').value,lev=$('grammarLevel').value.slice(0,2),all=grammar[l]||[];visibleRules=all.filter(x=>x[1]===lev);if(!visibleRules.length)visibleRules=all;$('grammarList').innerHTML=visibleRules.map((x,i)=>'<button class="grammar-item '+(i===0?'active':'')+'" data-rule="'+i+'">'+esc(x[0])+' <small>'+x[1]+'</small></button>').join('')||'<div class="empty-state">ستضاف دروس هذه اللغة في تحديث لاحق.</div>';if(visibleRules.length)showRule(0);else $('grammarDetail').innerHTML='<p class="muted">هذه المجموعة قيد الإعداد.</p>'}
-function showRule(i){selectedRule=i;let x=visibleRules[i];if(!x)return;document.querySelectorAll('[data-rule]').forEach((b,j)=>b.classList.toggle('active',j===i));$('grammarDetail').innerHTML='<span class="eyebrow">'+esc(langs[$('grammarLang').value].name)+' · '+x[1]+'</span><h2>'+esc(x[0])+'</h2><p class="grammar-intro">'+esc(x[2])+'</p><h3>الصيغة الأساسية</h3><div class="formula">'+esc(x[3])+'</div><h3>أمثلة مشروحة</h3><div class="example">'+esc(x[4])+'</div><div class="example">'+esc(x[5])+'</div><h3>متى نستخدم القاعدة؟</h3><p>'+esc(x[6])+'</p><h3>طريقة التكوين</h3><p>'+esc(x[7])+'</p><h3>ملاحظات مهمة</h3><p>'+esc(x[8])+'</p><h3>خطأ شائع وتصحيحه</h3><p class="grammar-error">'+esc(x[9])+'</p><h3>كلمات دالة</h3><p class="muted">'+esc(x[10])+'</p><button class="primary-btn" id="rulePractice">تدرّب على القاعدة</button><p id="ruleFeedback" class="muted"></p>';$('rulePractice').onclick=()=>$('ruleFeedback').textContent='اكتب ثلاث جمل من إنشائك: جملة مثبتة، وجملة منفية، وسؤالاً إن أمكن. ثم قارنها بالصيغة والأمثلة أعلاه.'}
+function showRule(i){
+ selectedRule=i;let x=visibleRules[i];if(!x)return;
+ document.querySelectorAll('[data-rule]').forEach((b,j)=>b.classList.toggle('active',j===i));
+ const uses=String(x[6]||'').split(/[؛;]/).map(v=>v.trim()).filter(Boolean);
+ const examples=[...String(x[4]||'').split('|'),...String(x[5]||'').split('|')].map(v=>v.trim()).filter(Boolean);
+ const keywords=String(x[10]||'').split(/[,،]/).map(v=>v.trim()).filter(Boolean);
+ const useCards=uses.map((u,j)=>'<article class="grammar-use-card"><b>الاستخدام '+(j+1)+'</b><p>'+esc(u)+'</p>'+(examples[j]?'<div class="example">'+esc(examples[j])+'</div>':'<p class="muted">أنشئ مثالاً من حياتك اليومية لهذا الاستخدام.</p>')+'</article>').join('');
+ const lang=$('grammarLang').value;
+ const sample=examples.slice(0,2);
+ const story=sample.length?sample.join(' ثم ')+' هذه الجمل توضح كيف تعمل قاعدة «'+esc(x[0])+'» في سياق متصل. أعد قراءة الأمثلة وحدد سبب اختيار الصيغة في كل جملة.':'اقرأ شرح «'+esc(x[0])+'»، ثم اكتب موقفاً قصيراً من حياتك يوظف القاعدة في سياق طبيعي.';
+ const article='تظهر قاعدة «'+esc(x[0])+'» في التواصل اليومي عندما نحتاج إلى التعبير بدقة عن المعنى المقصود. ابدأ بتحديد السياق، ثم اختر الصيغة المناسبة، وانتبه إلى ترتيب الكلمات والكلمات الدلالية. استخدم أمثلة الدرس لبناء فقرة مترابطة، وراجع كل جملة للتأكد من صحة التركيب.';
+ const helper=lang==='en'?'Auxiliary verbs and signal words':'الأفعال المساعدة والكلمات الدلالية';
+ $('grammarDetail').innerHTML='<span class="eyebrow">'+esc(langs[lang].name)+' · '+x[1]+'</span><h2>'+esc(x[0])+'</h2><p class="grammar-intro">'+esc(x[2])+'</p>'+
+ '<h3>متى نستخدم القاعدة؟</h3><p>'+esc(x[6]||x[2])+'</p>'+
+ '<h3>الصيغ الكاملة: الإثبات والنفي والسؤال</h3><div class="formula">'+esc(x[3])+'</div>'+
+ '<h3>كل استخدام مع مثال مستقل</h3><div class="grammar-use-grid">'+useCards+'</div>'+
+ '<h3>أمثلة مشروحة</h3>'+examples.map((v,j)=>'<div class="example"><b>مثال '+(j+1)+': </b>'+esc(v)+'</div>').join('')+
+ '<h3>طريقة التكوين خطوة بخطوة</h3><p>'+esc(x[7]||'حدد الفاعل، ثم اختر الصيغة المناسبة، وانتبه إلى الفعل المساعد وتصريف الفعل وترتيب الكلمات.')+'</p>'+
+ '<h3>الكلمات الدلالية والأفعال المساعدة</h3><div class="grammar-keywords">'+keywords.map(k=>'<span>'+esc(k)+'</span>').join('')+'</div><p>لا تعتمد على الكلمة الدلالية وحدها؛ افهم معنى الجملة والسياق، ثم تحقق من الفعل المساعد وترتيب الكلمات.</p>'+
+ '<h3>الفروق والملاحظات المهمة</h3><p>'+esc(x[8]||'قارن المعنى بالسياق قبل اختيار هذه القاعدة، ولا تعتمد على ترجمة حرفية من العربية.')+'</p>'+
+ '<h3>الأخطاء الشائعة وتصحيحها</h3><p class="grammar-error">'+esc(x[9]||'راجع ترتيب الكلمات وتصريف الفعل والفعل المساعد قبل اعتماد الجملة.')+'</p>'+
+ '<section class="grammar-writing-task"><h3>قصة تطبيقية قصيرة</h3><p>'+esc(story)+'</p><h3>موضوع / مقالة تطبيقية</h3><p>'+esc(article)+'</p><h3>مهمتك الكتابية</h3><p>اكتب قصة من 8 إلى 12 جملة ومقالة من 120 إلى 150 كلمة مستخدماً القاعدة في أكثر من سياق. ضع خطاً تحت الكلمات الدلالية، واشرح سبب اختيار الصيغة.</p></section>'+
+ '<button class="primary-btn" id="rulePractice">تدرّب على القاعدة</button><p id="ruleFeedback" class="muted"></p>';
+ $('rulePractice').onclick=()=>$('ruleFeedback').textContent='أنشئ ثلاث جمل مثبتة وثلاثاً منفية وثلاثة أسئلة، ثم اكتب قصة ومقالة. راجع كل استخدام والكلمات الدلالية والفعل المساعد.';
+}
 $('grammarLang').onchange=renderGrammar;$('grammarLevel').onchange=renderGrammar;
 const translationExamples=[
 {id:'expect',type:'فصحى',title:'لم أكن أتوقع أن أراك هنا.',source:'لم أكن أتوقع أن أراك هنا.',dialect:'ما كنت متوقع أشوفك هون.',translations:{en:"I wasn't expecting to see you here.",fr:"Je ne m'attendais pas à te voir ici.",tr:"Seni burada göreceğimi beklemiyordum.",de:"Ich hatte nicht erwartet, dich hier zu sehen."},literal:{en:'Not + I be (past) + expect + that + see-you + here.',fr:'Ne…pas + je + attendre + que + voir-toi + ici.',tr:'Seni + burada + göreceğimi + beklemiyor + dum.',de:'Nicht + ich + erwartet + dich + hier + zu sehen.'},pronunciation:{en:'آي وازَنت إكسبِكتِنغ تُ سي يُو هير',fr:'ژُ نُ ماتانديه پا تُ فوار إيسي',tr:'سَني بورادا غورَجَيمي بَكلَمييوردوم',de:'إش هاتِ نيشت إرفارتِت، ديش هير تسو زِين'},tokens:[
@@ -324,5 +348,5 @@ $('quizType').onchange=newQuiz;$('quizLanguage').onchange=newQuiz;
 $('themeToggle').onclick=()=>{document.body.classList.toggle('light');localStorage.setItem('sharaf-theme',document.body.classList.contains('light')?'light':'dark')};if(localStorage.getItem('sharaf-theme')==='light')document.body.classList.add('light');
 $('modeToggle').onclick=()=>{mode=mode==='adult'?'child':'adult';$('modeName').textContent=mode==='adult'?'الكبار':'الأطفال';toast(mode==='adult'?'تم تفعيل مسار الكبار':'تم تفعيل مسار الأطفال')};$('modeToggle').addEventListener('click',()=>document.body.classList.toggle('child-mode'));
 cards('homeWords',words.slice(0,5));renderWords();renderDialog();renderGrammar();newQuiz();
-window.SharafAccent={version:'0.9.1',wordCount:words.length,languageCount:Object.keys(langs).length};
+window.SharafAccent={version:'0.9.4',wordCount:words.length,languageCount:Object.keys(langs).length};
 })();

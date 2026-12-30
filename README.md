@@ -1,4 +1,4 @@
-# شرف الألسن | Sharaf Al-Alsun 0.9.1
+# شرف الألسن | Sharaf Al-Alsun 0.9.2
 
 منصة عربية للتعلّم المتدرج للإنجليزية الأمريكية والفرنسية والتركية والألمانية، مع العربية لغةً للشرح والتحليل والمقارنة. الواجهة والبيانات التعليمية تعمل محلياً، ويعتمد النطق على محرك تحويل النص إلى كلام والأصوات المتاحة في الجهاز.
 
@@ -94,3 +94,27 @@ The Android workflow runs the previous curriculum checks plus the new Academy in
 - Replaced the launcher raster foreground with a native vector mark for sharper rendering across Android launcher densities and adaptive icon masks.
 - Reworked the narrow-screen header into separate brand and controls rows so language, learning mode and theme controls remain visible without horizontal overlap.
 - Improved compact-screen spacing and bottom safe-area handling. Android metadata is versionCode 10 / versionName 0.9.1.
+
+
+## 0.9.2 — Expanded dialogues, stories and in-app radio
+
+- Added six complete multilingual dialogue scenarios: banking, job interviews, university, neighbors and technical support (plus existing daily-life scenes).
+- Added five multilingual illustrated story journeys with three scenes each.
+- Replaced outbound podcast source links with an in-app radio experience: three channels, episode lists, built-in narration, transcript/Arabic translation, playback controls and a persistent mini-player.
+
+
+## Additional 0.9.2 content and radio polish
+
+- Added six complete multilingual dialogue paths: apartment rental, parcel delivery, parent–teacher meeting, professional conference, community event, and library visit.
+- Added four illustrated, three-scene multilingual stories covering a new school, rooftop garden, lost property, and science fair.
+- Added five language-specific radio stations alongside dialogue, story, and culture channels. Episode language mapping now follows the exact five-language dialogue column order, and radio rendering remains in-app when the global language changes.
+- The persistent mini-player appears only after playback starts; new dialogue and radio assets remain in the offline cache.
+
+
+## 0.9.3 — Approved launcher identity, story translations and radio dock
+
+- Android adaptive launcher icon now uses the approved Sharaf Al-Alsun artwork instead of the temporary three-stroke vector mark.
+- Children's story scenes expose Arabic and French translations alongside the selected learning language.
+- Expanded the team-project story from three to seven scenes with additional plot development, child-friendly vocabulary and interactive objects in five languages.
+- The in-app radio mini-player now has an explicit hide control, can be dragged around the screen, and starts above the bottom navigation area.
+- Android metadata is versionCode 12 / versionName 0.9.3. The build remains a test-signed Debug APK.
