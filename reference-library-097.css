@@ -13,7 +13,7 @@
 .hack-detail h2{margin:6px 0 14px;font-size:22px;line-height:1.5}
 .hack-detail h3{font-size:15px;margin:18px 0 6px;color:var(--gold)}
 .hack-detail p{margin:7px 0;line-height:1.9;overflow-wrap:anywhere}
-.hack-detail p:nth-of-type(1){direction:ltr;text-align:left;background:var(--panel2);border-radius:10px;padding:11px}
+.hack-detail p{direction:rtl;text-align:start;unicode-bidi:plaintext}.hack-detail p.hack-formula,.hack-detail p.hack-example{direction:ltr;text-align:left;background:var(--panel2);border-radius:10px;padding:11px}.mixed-bidi{direction:rtl;unicode-bidi:plaintext;display:block}.mixed-bidi bdi[dir="ltr"]{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%;text-align:left}.hack-item b,.hack-item small,.hack-detail h2{unicode-bidi:plaintext}
 .hack-actions{display:flex;justify-content:space-between;gap:9px;margin-top:18px}
 .hack-method{padding:16px;margin:16px 0}
 .hack-method li{margin:7px 0;line-height:1.8}
