@@ -286,4 +286,13 @@ const STORY_DEPTH_094={
 ]};
 for(const [id,scenes] of Object.entries(STORY_DEPTH_094)){const story=W.stories.find(item=>item.id===id);if(story){story.scenes.push(...scenes);story.length='long';story.minutes={ 'first-day-school':13,'green-rooftop':15,'lost-and-found':14,'science-fair':18 }[id]||story.minutes;}}
 
+const STORY_ILLUSTRATIONS_094={
+'secret-library':'assets/story-library.svg',
+'little-cloud':'assets/story-cloud.svg',
+'team-project':'assets/story-garden.svg',
+'green-rooftop':'assets/story-garden.svg',
+'science-fair':'assets/story-science.svg'
+};
+for(const [id,src] of Object.entries(STORY_ILLUSTRATIONS_094)){const story=W.stories.find(item=>item.id===id);if(story)for(const scene of story.scenes)scene.illustration=src;}
+
 })();
