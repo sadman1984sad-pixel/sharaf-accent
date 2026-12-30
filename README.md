@@ -101,3 +101,11 @@ The Android workflow runs the previous curriculum checks plus the new Academy in
 - Added six complete multilingual dialogue scenarios: banking, job interviews, university, neighbors and technical support (plus existing daily-life scenes).
 - Added five multilingual illustrated story journeys with three scenes each.
 - Replaced outbound podcast source links with an in-app radio experience: three channels, episode lists, built-in narration, transcript/Arabic translation, playback controls and a persistent mini-player.
+
+
+## Additional 0.9.2 content and radio polish
+
+- Added six complete multilingual dialogue paths: apartment rental, parcel delivery, parent–teacher meeting, professional conference, community event, and library visit.
+- Added four illustrated, three-scene multilingual stories covering a new school, rooftop garden, lost property, and science fair.
+- Added five language-specific radio stations alongside dialogue, story, and culture channels. Episode language mapping now follows the exact five-language dialogue column order, and radio rendering remains in-app when the global language changes.
+- The persistent mini-player appears only after playback starts; new dialogue and radio assets remain in the offline cache.
