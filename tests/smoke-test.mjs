@@ -10,6 +10,6 @@ assert.ok(js.includes('أمثلة مشروحة'),'grammar examples');
 assert.ok(js.includes('عرض ترجمة الجملة بكل اللغات'),'all sentence translations');
 assert.ok(js.includes('Français:')&&js.includes('Türkçe:')&&js.includes('Deutsch:'),'multilingual vocabulary translations');
 for(const language of ['en','ar','fr','tr','de'])assert.ok(js.includes(language+':['),'grammar language '+language);
-assert.ok(css.includes('royal purple and silver light theme'),'purple silver light palette');
+assert.ok(css.includes('body.light{--bg:#F7F6FA'),'purple silver light palette');
 assert.ok(css.includes('.light .dialogue-row.right'),'light conversation contrast');
 assert.ok(css.length>4000);for(const p of ['manifest.webmanifest','assets/icon.svg','sw.js','app/src/main/java/com/sharafaccent/app/MainActivity.java'])await stat(p);console.log('Sharaf Accent smoke tests passed.');
