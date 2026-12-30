@@ -82,3 +82,5 @@
 .light .culture-quiz-options button.incorrect{background:#fbe9ec;color:#8a2336}
 @media(max-width:850px){.culture-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.culture-tools{grid-template-columns:1fr 1fr}.culture-tools label:first-child{grid-column:1/-1}}
 @media(max-width:560px){.culture-grid{grid-template-columns:1fr}.culture-tools{grid-template-columns:1fr}.culture-tools label:first-child{grid-column:auto}.culture-heading{padding:17px}.culture-detail{padding:11px}.culture-detail-top{align-items:flex-start;flex-direction:column}.culture-quiz-options{grid-template-columns:1fr}.culture-audio{align-items:flex-start;flex-direction:column}.culture-original,.culture-work{padding:15px}.culture-example{font-size:17px}}
+
+.culture-back-list{margin-bottom:10px}
