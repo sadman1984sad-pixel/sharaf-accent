@@ -1,4 +1,4 @@
-# شرف الألسن | Sharaf Al-Alsun 0.9.8
+# شرف الألسن | Sharaf Al-Alsun 1.0.0
 
 منصة عربية للتعلّم المتدرج للإنجليزية الأمريكية والفرنسية والتركية والألمانية، مع العربية لغةً للشرح والتحليل والمقارنة. الواجهة والبيانات التعليمية تعمل محلياً، ويعتمد النطق على محرك تحويل النص إلى كلام والأصوات المتاحة في الجهاز.
 
@@ -167,3 +167,11 @@ The Android workflow runs the previous curriculum checks plus the new Academy in
 - Added **محيط الشعر العربي وبحوره**, introducing the sixteen classical meters, common metrical feet, scansion workflow, and cautions about permitted variants (zihaf and ʿilla). Meter patterns are teaching templates, not claims that every line uses an unvaried form.
 - Expanded the learning home with a puzzle and quiz arena: Arabic language and grammar questions, instant feedback, score and fresh rounds.
 - Added offline assets and automated tests. Android versionCode 18 / versionName 0.9.9.
+
+
+## الإصدار 1.0.0 — محرك الإعراب العربي
+
+- محرك صرفي ونحوي تعليمي محلي يعمل دون اتصال، مع تحليل كلمة بكلمة وعرض نوع الكلمة ووظيفتها والعامل والعلامة الإعرابية وشرح مختصر لكل حكم.
+- تغطية تعليمية لأنماط الجملة الاسمية والفعلية، والنواسخ، وحروف الجر، والنفي والنصب والجزم، والنداء والشرط، والضمائر وأسماء الإشارة والموصولات، والإضافة والنعت والعطف، وبعض صيغ المثنى والجمع والأسماء الخمسة.
+- إظهار درجة ثقة تقريبية واحتمالات بديلة وتنبيهات عند غياب التشكيل أو عدم حسم الكلمة. المحرك قاعدة قواعدية ومعجم صرفي مصغر، وليس محللاً شاملاً لكل تركيب أو بديلاً عن المراجعة المتخصصة.
+- يستمر قسم مهارات الإعراب وميدان الألغاز والمسابقات ومحيط البحور الستة عشر، مع الاختبارات الآلية.
