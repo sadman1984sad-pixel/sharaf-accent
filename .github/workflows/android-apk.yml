@@ -34,6 +34,7 @@ jobs:
           node --check smart-teacher-095.js
           node --check reference-library-097.js
           node --check language-wonders-098.js
+          node --check arabic-lab-099.js
           node tests/smoke-test.mjs
           node tests/culture-test.mjs
           node tests/story-world-test.mjs
@@ -43,8 +44,9 @@ jobs:
           node tests/dialogue-radio-092-test.mjs
           node tests/reference-library-097-test.mjs
           node tests/language-wonders-098-test.mjs
+          node tests/arabic-lab-099-test.mjs
           mkdir -p app/src/main/assets/www/assets
-          cp index.html app.js curriculum-expanded.js curriculum-080.js culture-curriculum.js culture.js story-world-curriculum.js story-world-expansion-080.js content-expansion-092.js story-world-expansion-093.js story-world.js podcast-radio.js academy-090.js smart-teacher-095.js reference-library-097.js language-wonders-098.js styles.css mobile-polish-090.css culture.css story-world.css academy-090.css smart-teacher-095.css podcast-radio.css reference-library-097.css language-wonders-098.css manifest.webmanifest app/src/main/assets/www/
+          cp index.html app.js curriculum-expanded.js curriculum-080.js culture-curriculum.js culture.js story-world-curriculum.js story-world-expansion-080.js content-expansion-092.js story-world-expansion-093.js story-world.js podcast-radio.js academy-090.js smart-teacher-095.js reference-library-097.js language-wonders-098.js arabic-lab-099.js styles.css mobile-polish-090.css culture.css story-world.css academy-090.css smart-teacher-095.css podcast-radio.css reference-library-097.css language-wonders-098.css arabic-lab-099.css manifest.webmanifest app/src/main/assets/www/
           cp assets/icon.svg assets/sharaf-al-alsun-icon.webp assets/story-library.svg assets/story-cloud.svg assets/story-garden.svg assets/story-science.svg app/src/main/assets/www/assets/
       - name: Prepare approved Android launcher artwork
         run: |
@@ -66,12 +68,12 @@ jobs:
           grep -F "package: name='com.sharafaccent.app'" /tmp/apk-badging.txt
           grep -F "sdkVersion:'23'" /tmp/apk-badging.txt
           grep -F "targetSdkVersion:'34'" /tmp/apk-badging.txt
-          grep -F "versionCode='17'" /tmp/apk-badging.txt
-          grep -F "versionName='0.9.8'" /tmp/apk-badging.txt
+          grep -F "versionCode='18'" /tmp/apk-badging.txt
+          grep -F "versionName='0.9.9'" /tmp/apk-badging.txt
           stat -c 'APK size: %s bytes' "$APK"
       - uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-Al-Alsun-0.9.8-debug-APK
+          name: Sharaf-Al-Alsun-0.9.9-debug-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
