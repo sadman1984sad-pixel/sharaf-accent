@@ -107,7 +107,7 @@ airport:{title:'✈️ المطار',vocab:[['boarding pass','بطاقة الص�
 ['موظف المطار','سأتحقق من بطاقة الأمتعة. إذا كانت الوجهة النهائية مطبوعة عليها، فستُنقل عادةً تلقائياً.','I’ll check the baggage tag. If the final destination is printed on it, it will usually be transferred automatically.','Je vais vérifier l’étiquette du bagage. Si la destination finale y figure, le transfert se fait généralement automatiquement.','Bagaj etiketini kontrol edeceğim. Son varış noktası üzerinde yazıyorsa genellikle otomatik aktarılır.','Ich überprüfe den Gepäckanhänger. Wenn das Endziel darauf steht, wird das Gepäck normalerweise automatisch weitergeleitet.']]}}
 ;
 const expanded=window.SharafExpandedCurriculum;
-if(expanded?.dialogueExtensions)Object.entries(expanded.dialogueExtensions).forEach(([key,extra])=>{const d=dialogs[key];if(!d)return;d.lines.push(...extra.lines);d.vocab.push(...extra.vocab);d.stages=extra.stages;d.roleplay=extra.roleplay;d.questions=extra.questions;});
+if(expanded?.dialogueExtensions)Object.entries(expanded.dialogueExtensions).forEach(([key,extra])=>{let d=dialogs[key];if(!d){d=dialogs[key]={title:({bank:'🏦 البنك',interview:'💼 مقابلة عمل',university:'🎓 الجامعة',neighbor:'🏘️ الجيران',support:'🛠️ الدعم الفني'})[key]||key,vocab:[],lines:[],stages:[],roleplay:[],questions:[]}};d.lines.push(...extra.lines);d.vocab.push(...extra.vocab);d.stages=extra.stages;d.roleplay=extra.roleplay;d.questions=extra.questions;});
 const levelCounts={A1:4,A2:7,B1:10,B2:13,C1:16,C2:18};
 let dialogLines=[],dialogIndex=0;
 function renderDialog(){
@@ -324,5 +324,5 @@ $('quizType').onchange=newQuiz;$('quizLanguage').onchange=newQuiz;
 $('themeToggle').onclick=()=>{document.body.classList.toggle('light');localStorage.setItem('sharaf-theme',document.body.classList.contains('light')?'light':'dark')};if(localStorage.getItem('sharaf-theme')==='light')document.body.classList.add('light');
 $('modeToggle').onclick=()=>{mode=mode==='adult'?'child':'adult';$('modeName').textContent=mode==='adult'?'الكبار':'الأطفال';toast(mode==='adult'?'تم تفعيل مسار الكبار':'تم تفعيل مسار الأطفال')};$('modeToggle').addEventListener('click',()=>document.body.classList.toggle('child-mode'));
 cards('homeWords',words.slice(0,5));renderWords();renderDialog();renderGrammar();newQuiz();
-window.SharafAccent={version:'0.9.0',wordCount:words.length,languageCount:Object.keys(langs).length};
+window.SharafAccent={version:'0.9.2',wordCount:words.length,languageCount:Object.keys(langs).length};
 })();
