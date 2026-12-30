@@ -54,6 +54,7 @@ function morphology(token){
  if(DEMOn(w))return {kind:'اسم إشارة',detail:'اسم معرفة مبني غالباً',form:w,parts:c.parts};
  if(RELATIVES.has(w))return {kind:'اسم موصول أو أداة',detail:'يحتاج إلى صلة موصول أو تعيين نوعه بالسياق',form:w,parts:c.parts};
  if(PREP.has(w)||PARTICLES[w])return {kind:'حرف/أداة',detail:PARTICLES[w]?.[0]||'أداة نحوية',form:w,parts:c.parts};
+ if(NOUNS.has(c.original)||(c.parts.includes('ال')&&(NOUNS.has(w)||NOUNS.has('ال'+w))))return {kind:'اسم معروف',detail:'اسم معجمي/معرّف بأل؛ يحدد موقعه العامل والسياق',form:w,parts:c.parts};
  const vb=detectVerb(w);if(vb)return {kind:vb.type,detail:vb.root,form:w,parts:c.parts};
  if(NUMBERS.has(w))return {kind:'اسم عدد',detail:'إعراب العدد وتمييزه يتغير بحسب العدد والمعدود',form:w,parts:c.parts};
  if(ADVERBS.has(w))return {kind:'مصدر/حال/ظرف محتمل',detail:'يتحدد الموقع بالسياق',form:w,parts:c.parts};
