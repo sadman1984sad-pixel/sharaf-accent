@@ -258,7 +258,7 @@ $('translationTarget').onchange=renderTranslation;
 $('checkTranslation').onclick=()=>{
  const item=translationExamples.find(x=>x.id===$('translationExample').value);if(!item)return;
  const answer=$('translationAnswer').value.trim();if(!answer){$('translationFeedback').textContent='اكتب ترجمتك أولاً ثم قارنها بالنموذج.';return}
- const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}\s']/gu,' ').replace(/\s+/g,' ').trim();
+ const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9\u0600-\u06FF\s']/g,' ').replace(/\s+/g,' ').trim();
  const actual=normalize(answer).split(' ').filter(Boolean),expected=normalize(item.translations[translationTarget()]).split(' ').filter(Boolean);
  const unique=[...new Set(expected)],matched=unique.filter(w=>actual.includes(w)).length,ratio=Math.round(matched/Math.max(unique.length,1)*100);
  $('translationFeedback').innerHTML='<b>مؤشر تقارب الكلمات: '+ratio+'%</b><p>هذا المؤشر يقارن الكلمات الظاهرة فقط. قد تختلف ترجمتك الصحيحة بسبب المرادفات أو اختلاف الصياغة، لذلك لا يُعد حكماً نهائياً على الدقة أو المعنى.</p><p><b>النموذج المقترح:</b> <span dir="auto">'+esc(item.translations[translationTarget()])+'</span></p>';
