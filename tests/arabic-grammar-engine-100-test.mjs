@@ -27,6 +27,13 @@ for(const [sentence,kind,needles] of cases){
 const t=engine.analyze('في بيت الطالب');
 assert.equal(t.tokens[0].role,'حرف جر');
 assert.ok(t.tokens[1].role.includes('اسم مجرور'));
+const prepSentence=engine.analyze('في بيت الطالب');
+assert.equal(prepSentence.tokens[0].role,'حرف جر');
+assert.ok(prepSentence.tokens[1].role.includes('اسم مجرور'));
+const kanaResult=engine.analyze('كان الجو جميلا');
+assert.ok(kanaResult.tokens[2].marker.includes('الفتحة'),'kana predicate accusative marker');
+const innaResult=engine.analyze('إن الطالب مجتهد');
+assert.ok(innaResult.tokens[1].marker.includes('الفتحة'),'inna noun accusative marker');
 const morphology=engine.morphology('يكتب');
 assert.ok(morphology.kind.includes('فعل'));
 assert.ok(engine.analyze('الطالب مجتهد').warnings.some(x=>x.includes('غير مشكول')));
