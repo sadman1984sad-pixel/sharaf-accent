@@ -15,7 +15,7 @@ for(const x of dialects){for(const k of ['form','standard','ar','context','examp
 assert.ok(music.length>=20,'classic and modern song catalogue');
 assert.ok(music.filter(x=>x.year<2000).length>=7,'classic songs represented');
 assert.ok(music.filter(x=>x.year>=2016).length>=8,'modern songs represented');
-for(const x of music){for(const k of ['title','artist','year','era','genre','context','example','literal','natural','grammar','culture','sourceNote'])assert.ok(String(x[k]||'').trim().length>3,x.id+' '+k);assert.ok(x.terms.length>=3,x.id+' word analysis');assert.match(x.sourceNote,/original/i,x.id+' original teaching sentence');assert.ok(x.alternatives.length>=2,x.id+' alternatives');}
+for(const x of music){for(const k of ['title','artist','year','era','genre','context','example','literal','natural','grammar','culture','sourceNote'])assert.ok(String(x[k]||'').trim().length>3,x.id+' '+k);assert.ok(x.terms.length>=3,x.id+' word analysis');assert.match(x.sourceNote,/أصلية|original/i,x.id+' original teaching sentence');assert.ok(x.alternatives.length>=2,x.id+' alternatives');}
 assert.ok(cinema.length>=35,'classic and modern film/TV catalogue');
 assert.ok(cinema.filter(x=>x.year<2000).length>=8,'classic films represented');
 assert.ok(cinema.filter(x=>x.year>=2016).length>=10,'modern films represented');
