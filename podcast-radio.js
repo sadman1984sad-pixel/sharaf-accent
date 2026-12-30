@@ -51,5 +51,5 @@ const line=e.target.closest('[data-radio-say]');if(line){const s=episode().segme
 });
 document.addEventListener('change',e=>{if(e.target.id==='radioLang'){stop();lang=e.target.value;if(channel.startsWith('language-'))channel='language-'+lang;current=0;render()}if(e.target.id==='radioRate')rate=+e.target.value});
 dock();render();
-window.SharafRadio={render,stop,setLanguage(next){if(LANGS.includes(next)){lang=next;if(channel.startsWith('language-'))channel='language-'+lang;const sel=document.getElementById('radioLang');if(sel)sel.value=lang;}},getCounts:()=>({channels:channels.length,episodes:channels.reduce((n,c)=>n+(c.id==='dialogues'?Object.keys(C.dialogueExtensions).length:c.id==='stories'?W.stories.length:W.history.length),0)})};
+window.SharafRadio={render,stop,setLanguage(next){if(LANGS.includes(next)){lang=next;if(channel.startsWith('language-'))channel='language-'+lang;const sel=document.getElementById('radioLang');if(sel)sel.value=lang;}},getCounts:()=>({channels:channels.length,episodes:dialogueEpisodes().length+storyEpisodes().length+cultureEpisodes().length})};
 })();
