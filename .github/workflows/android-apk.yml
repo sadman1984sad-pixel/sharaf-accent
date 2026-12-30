@@ -35,6 +35,7 @@ jobs:
           node tests/story-world-test.mjs
           node tests/comprehensive-expansion-test.mjs
           node tests/academy-090-test.mjs
+          node tests/dialogue-radio-092-test.mjs
           mkdir -p app/src/main/assets/www/assets
           cp index.html app.js curriculum-expanded.js curriculum-080.js culture-curriculum.js culture.js story-world-curriculum.js story-world-expansion-080.js content-expansion-092.js story-world.js podcast-radio.js academy-090.js styles.css mobile-polish-090.css culture.css story-world.css academy-090.css podcast-radio.css manifest.webmanifest app/src/main/assets/www/
           cp assets/icon.svg assets/sharaf-al-alsun-icon.webp app/src/main/assets/www/assets/
