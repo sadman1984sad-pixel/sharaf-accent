@@ -1,4 +1,4 @@
-# شرف الألسن | Sharaf Al-Alsun 0.8.0
+# شرف الألسن | Sharaf Al-Alsun 0.9.0
 
 منصة عربية للتعلّم المتدرج للإنجليزية الأمريكية والفرنسية والتركية والألمانية، مع العربية لغةً للشرح والتحليل والمقارنة. الواجهة والبيانات التعليمية تعمل محلياً، ويعتمد النطق على محرك تحويل النص إلى كلام والأصوات المتاحة في الجهاز.
 
@@ -74,3 +74,16 @@
 - Updated offline caching and Android packaging. Android metadata is versionCode 8 / versionName 0.8.0.
 
 The Android workflow runs the existing curriculum suites and the new comprehensive expansion checks before building and verifying a Debug APK. This remains a test-signed Debug build, not a production-signed release.
+
+
+## 0.9.0 — Interactive Language Academy
+
+- Added an integrated academy dashboard linking practical dialogues, role-play, professional translation, pronunciation/listening drills, multilingual stories, travel phrases, spaced-repetition notebook, placement checks, daily goals, XP, streaks and achievements.
+- Extended practical conversation paths to eight complete contexts, including workplace meetings and negotiation, reusing the five-language dialogue curriculum.
+- Added a travel phrasebook for airport, hotel, transport, payment, medical help and urgent situations, with audio playback and personal saving.
+- Added an offline-first personal notebook with review intervals, saved progress, daily tasks and local achievements.
+- Added practice feedback and speech dictation where supported by the device/browser. Text-similarity feedback is a study aid, not semantic grading; speech transcription availability depends on platform support. No open-ended remote AI conversation is claimed.
+- Approved premium purple/silver icon is used by the PWA manifest, browser tab, and Android adaptive/legacy launcher resources.
+- Android metadata is versionCode 9 / versionName 0.9.0.
+
+The Android workflow runs the previous curriculum checks plus the new Academy integration test before assembling and verifying a Debug APK. This remains a test-signed Debug build, not a production-signed release.
