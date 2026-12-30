@@ -1,4 +1,5 @@
-import {readFile,stat} from 'node:fs/promises';import assert from 'node:assert/strict';const html=await readFile('index.html','utf8'),js=await readFile('app.js','utf8'),css=await readFile('styles.css','utf8');for(const id of ['view-home','view-words','view-dialogs','view-grammar','view-quiz','view-favorites','view-translation'])assert.ok(html.includes(id),id);for(const v of ['en-US','fr-FR','tr-TR','de-DE'])assert.ok(js.includes(v),v);assert.ok(js.includes('speechSynthesis'));assert.ok(js.includes('localStorage'));assert.ok((js.match(/\['/g)||[]).length>=45,'vocabulary data');assert.ok(js.includes('dialogLevel'),'graded dialogue level selector logic');
+import {readFile,stat} from 'node:fs/promises';import assert from 'node:assert/strict';import vm from 'node:vm';const html=await readFile('index.html','utf8'),js=await readFile('app.js','utf8'),css=await readFile('styles.css','utf8'),expandedSource=await readFile('curriculum-expanded.js','utf8'),sw=await readFile('sw.js','utf8'),workflow=await readFile('.github/workflows/android-apk.yml','utf8');
+const sandbox={window:{}};vm.runInNewContext(expandedSource,sandbox);const curriculum=sandbox.window.SharafExpandedCurriculum;assert.ok(curriculum,'expanded curriculum loads');for(const id of ['view-home','view-words','view-dialogs','view-grammar','view-quiz','view-favorites','view-translation'])assert.ok(html.includes(id),id);for(const v of ['en-US','fr-FR','tr-TR','de-DE'])assert.ok(js.includes(v),v);assert.ok(js.includes('speechSynthesis'));assert.ok(js.includes('localStorage'));assert.ok((js.match(/\['/g)||[]).length>=45,'vocabulary data');assert.ok(js.includes('dialogLevel'),'graded dialogue level selector logic');
 for(const scenario of ['cafe','restaurant','street','clinic','market','hotel','airport'])assert.ok(js.includes(scenario+':{title:'),'dialogue scenario '+scenario);
 for(const level of ['A1','A2','B1','B2','C1','C2'])assert.ok(js.includes(level),'CEFR dialogue level '+level);
 assert.ok(js.includes('استمع إلى الحوار كاملاً'),'full dialogue listening');
@@ -18,7 +19,7 @@ assert.ok(html.includes('translationTechniques'),'translation techniques area');
 assert.ok(js.includes('const translationExamples=['),'translation examples data');
 assert.ok(js.includes('const translationSpokenForms='),'separate spoken phrasing examples');
 assert.ok(js.includes('كما تُقال في الحديث اليومي'),'spoken translation section');
-assert.ok(js.includes('0.3.0'),'in-app version metadata');
+assert.ok(js.includes("version:'0.4.0'"),'in-app version metadata');
 assert.ok(js.includes('تحليل كل كلمة وحرف'),'word-by-word analysis heading');
 assert.ok(js.includes('الترجمة الحرفية التجريبية'),'literal translation stage');
 assert.ok(js.includes('كيف نعيد تركيب الجملة؟'),'sentence assembly stage');
@@ -28,4 +29,19 @@ assert.ok(js.includes('مؤشر تقارب الكلمات'),'practice comparison
 for(const language of ['en','fr','tr','de'])assert.ok(js.includes(language+':'),'translation language '+language);
 assert.ok(css.includes('.translation-word-list'),'translation word cards styling');
 assert.ok(css.includes('.light .translation-word'),'light mode translation contrast');
-assert.ok(css.length>4000);for(const p of ['manifest.webmanifest','assets/icon.svg','sw.js','app/src/main/java/com/sharafaccent/app/MainActivity.java'])await stat(p);console.log('Sharaf Accent smoke tests passed.');
+assert.ok(css.length>4000);assert.ok(html.indexOf('curriculum-expanded.js')<html.indexOf('app.js'),'curriculum loads before application');
+assert.ok(html.includes('translationGlossary'),'translation glossary UI');
+assert.ok(js.includes('dialogue-journey')&&js.includes('مختبر تمثيل الأدوار'),'multi-stage dialogue UI');
+assert.ok(js.includes('expanded?.grammar')&&js.includes('expanded?.translationExamples'),'expanded lesson integration');
+assert.ok(sw.includes('v0.4.0')&&sw.includes('curriculum-expanded.js'),'offline curriculum cache version');
+assert.ok(workflow.includes('node --check curriculum-expanded.js')&&workflow.includes('cp index.html app.js curriculum-expanded.js'),'Android package includes extension data');
+assert.ok(curriculum.vocabulary.length>=100,'expanded vocabulary data');
+assert.deepEqual(Object.keys(curriculum.dialogueExtensions).sort(),['airport','cafe','clinic','hotel','market','restaurant','street']);
+for(const [scenario,data] of Object.entries(curriculum.dialogueExtensions)){assert.ok(data.lines.length>=10,scenario+' extended dialogue turns');assert.ok(data.vocab.length>=8,scenario+' extended dialogue vocabulary');for(const line of data.lines)assert.equal(line.length,6,scenario+' six-language dialogue row');assert.ok(data.stages.length>=4&&data.roleplay.length>=4&&data.questions.length>=4,scenario+' learning tasks');}
+for(const lang of ['en','ar','fr','tr','de'])assert.ok(curriculum.grammar[lang].length>=8,lang+' expanded grammar');
+for(const [lang,lessons] of Object.entries(curriculum.grammar))for(const lesson of lessons){assert.equal(lesson.length,11,lang+' grammar schema');assert.ok(['A1','A2','B1','B2','C1','C2'].includes(lesson[1]),lang+' CEFR level');}
+assert.ok(curriculum.translationExamples.length>=6,'expanded translation lessons');
+for(const x of curriculum.translationExamples){for(const lang of ['en','fr','tr','de']){assert.ok(x.translations[lang]&&x.literal[lang]&&x.pronunciation[lang],x.id+' translation language '+lang);assert.ok(x.steps[lang]?.length,x.id+' assembly steps '+lang);}assert.ok(x.tokens.length>=4,x.id+' word analysis');}
+assert.ok(curriculum.translationTechniques.length>=15,'professional translation techniques');
+assert.ok(curriculum.translationGlossary.length>=8,'translation terminology glossary');
+for(const p of ['manifest.webmanifest','assets/icon.svg','sw.js','curriculum-expanded.js','app/src/main/java/com/sharafaccent/app/MainActivity.java'])await stat(p);console.log('Sharaf Al-Alsun 0.4.0 smoke tests passed.');
