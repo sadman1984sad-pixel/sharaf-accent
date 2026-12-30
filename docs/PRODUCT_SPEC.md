@@ -1,4 +1,4 @@
-# Sharaf Accent — Product Specification 0.2.1
+# Sharaf Accent — Product Specification 0.3.0
 
 ## Product goal
 A lightweight Arabic-guided language-learning PWA for children and adults, with future language expansion.
