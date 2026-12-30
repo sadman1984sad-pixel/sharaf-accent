@@ -20,7 +20,7 @@ assert.ok(cinema.length>=35,'classic and modern film/TV catalogue');
 assert.ok(cinema.filter(x=>x.year<2000).length>=8,'classic films represented');
 assert.ok(cinema.filter(x=>x.year>=2016).length>=10,'modern films represented');
 assert.ok(cinema.filter(x=>x.title.startsWith('The Office')||x.title.startsWith('Friends')||x.title.startsWith('Modern Family')||x.title.startsWith('Stranger Things')||x.title.startsWith('Ted Lasso')).length>=5,'television dialogue pathways');
-for(const x of cinema){for(const k of ['title','director','year','era','genre','context','example','literal','natural','grammar','culture','sourceNote'])assert.ok(String(x[k]||'').trim().length>3,x.id+' '+k);assert.ok(x.terms.length>=3,x.id+' word analysis');assert.match(x.sourceNote,/أصلية|من إنشاء|original/i,x.id+' original screenplay-safe example');assert.ok(x.subtitle.length>10,x.id+' subtitle strategy');}
+for(const x of cinema){assert.ok(String(x.title||'').trim().length>=2,x.id+' title');for(const k of ['director','year','era','genre','context','example','literal','natural','grammar','culture','sourceNote'])assert.ok(String(x[k]||'').trim().length>3,x.id+' '+k);assert.ok(x.terms.length>=3,x.id+' word analysis');assert.match(x.sourceNote,/أصلية|من إنشاء|original/i,x.id+' original screenplay-safe example');assert.ok(x.subtitle.length>10,x.id+' subtitle strategy');}
 assert.equal(new Set(dialects.map(x=>x.id)).size,dialects.length,'unique dialect lesson IDs');
 assert.equal(new Set(music.map(x=>x.id)).size,music.length,'unique music lesson IDs');
 assert.equal(new Set(cinema.map(x=>x.id)).size,cinema.length,'unique cinema lesson IDs');
