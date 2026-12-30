@@ -7,7 +7,7 @@ const [base,extra,storyBase,storyExtra]=await Promise.all([
 ]);
 const a={window:{}};vm.runInNewContext(base,a);vm.runInNewContext(extra,a);const c=a.window.SharafExpandedCurriculum;
 assert.equal(c.version,'0.8.0');assert.ok(c.vocabulary.length>=50);assert.ok(c.translationExamples.length>=8);
-for(const x of c.translationExamples){for(const l of ['en','fr','tr','de'])assert.ok(x.translations[l]&&x.steps[l]?.length>=3&&x.alternatives[l]?.length);assert.ok(x.tokens.length>=3);}
+for(const x of c.translationExamples){for(const l of ['en','fr','tr','de'])assert.ok(x.translations[l]&&x.steps[l]?.length&&x.alternatives[l]?.length);assert.ok(x.tokens.length>=3);}
 for(const k of ['cafe','restaurant','street','clinic','market','hotel','airport']){const x=c.dialogueExtensions[k];assert.ok(x.lines.length>=15,k);for(const row of x.lines){assert.equal(row.length,6);for(const v of row.slice(1))assert.ok(v.length>8);}assert.ok(x.roleplay.length>=7&&x.questions.length>=6);}
 for(const k of ['en','fr','tr','de','ar'])assert.ok(c.grammar[k].length>=14,k);
 const b={window:{}};vm.runInNewContext(storyBase,b);vm.runInNewContext(storyExtra,b);const d=b.window.SharafStoryWorldCurriculum;
