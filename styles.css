@@ -159,3 +159,5 @@ body.light{--bg:#F7F6FA;--panel:#FFFFFF;--panel2:#F0EDF6;--text:#211832;--muted:
 .glossary-entry strong{margin-top:3px}
 .glossary-entry p{margin:5px 0 0;color:var(--muted);font-size:12px}
 @media(max-width:600px){.dialogue-journey{grid-template-columns:repeat(2,minmax(0,1fr))}.dialog-roleplay,.dialog-questions{padding:12px}}
+
+.quiz-progress{height:7px;background:var(--panel2);border-radius:8px;overflow:hidden;margin:14px 0 18px}.quiz-progress span{display:block;height:100%;background:linear-gradient(90deg,#9277f9,#5d82d9);border-radius:8px;transition:width .2s}
