@@ -77,7 +77,7 @@ function nominalEnding(w,role,prev){
 function analyze(sentence){
  const original=String(sentence||'').trim(),raw=splitWords(original).filter(x=>!/[،؛:,.!?؟]/.test(x)),words=raw.map((w,i)=>({word:w,index:i,normal:stripMarks(w),m:morphology(w),role:'غير محسوم',case:'لا ينطبق/غير محسوم',marker:'—',factor:'غير محدد',explain:'يحتاج إلى تحليل السياق.',confidence:0.2,alternatives:[]}));
  if(!words.length)return {sentence:original,kind:'فارغة',tokens:[],summary:'أدخل جملة عربية.',warnings:[]};
- const n=words.length,first=words[0].normal,hasVerb=i=>i>=0&&i<n&&/فعل/.test(words[i].m.kind),isPrep=i=>i>=0&&i<n&&PREP.has(words[i].m.form),isNoun=i=>i>=0&&i<n&&(/اسم|صفة|عدد|ضمير/.test(words[i].m.kind));
+ const n=words.length,first=words[0].normal,hasVerb=i=>i>=0&&i<n&&/فعل/.test(words[i].m.kind),isPrep=i=>i>=0&&i<n&&PREP.has(words[i].m.form),isNoun=i=>i>=0&&i<n&&(/اسم|صفة|عدد|ضمير/.test(words[i].m.kind)||words[i].m.kind==='كلمة غير محسومة');
  const put=(i,role,cas,marker,factor,explain,confidence,alts)=>{if(i<0||i>=n)return;Object.assign(words[i],{role,case:cas,marker,factor,explain,confidence:confidence||0.72,alternatives:alts||[]})};
  let kind='جملة اسمية محتملة',warnings=[],start=0,mainVerb=-1,nominalSubject=-1,predStart=-1;
  // Attach conjunctions and preposition prefixes in explanation, without losing original token.
@@ -120,7 +120,7 @@ function analyze(sentence){
    const isImper=/^(اكتب|اقرا|ادرس|تعلم|اذهب|تعال|خذ|قل|كن|افعل|اسمع|انظر|اشرح|ساعد|احفظ)/.test(v.form);
    put(0,isImper?'فعل أمر':v.type,/^ي/.test(v.form)||/^[تنأ]/.test(v.form)?'مضارع مرفوع أو منصوب أو مجزوم':'مبني للماضي/الأمر','—','صيغة الفعل وعامله السابق','تعيين الزمن والبناء أو الرفع والنصب والجزم يتطلب ضبط آخر الفعل وفحص الأدوات السابقة.',0.7);
    let subj=-1;
-   for(let i=1;i<n;i++){if(isPrep(i)||['و','ف','ثم'].includes(words[i].normal))continue;if(isNoun(i)||isVerb(i)){subj=i;break}}
+   for(let i=1;i<n;i++){if(isPrep(i)||['و','ف','ثم'].includes(words[i].normal))continue;if(isNoun(i)||hasVerb(i)){subj=i;break}}
    if(subj>0){
     const subjIsVerb=hasVerb(subj);
     if(subjIsVerb){put(subj,'جملة فعلية/فعل تابع','بحسب العامل','—','العطف أو الاستئناف','قد تكون جملة جديدة أو معطوفة؛ لا تعين فاعلاً قبلها.',0.42)}
@@ -201,7 +201,7 @@ function render(){
  const result=root.SharafGrammarEngine.analyze(input.value);
  if(!result.tokens.length){out.textContent=result.summary;return}
  const rows=result.tokens.map(t=>'<article class="grammar-token-card"><div class="grammar-token-head"><b>'+esc(t.word)+'</b><span>'+esc(t.m.kind)+'</span><small>'+Math.round(t.confidence*100)+'%</small></div><div><strong>الموقع الإعرابي:</strong> '+esc(t.role)+'</div><div><strong>الحكم:</strong> '+esc(t.case)+'</div><div><strong>العلامة:</strong> '+esc(t.marker)+'</div><div><strong>العامل:</strong> '+esc(t.factor)+'</div><p>'+esc(t.explain)+'</p>'+(t.alternatives.length?'<details><summary>احتمالات أخرى</summary>'+t.alternatives.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':'')+'</article>').join('');
- out.innerHTML='<div class="grammar-engine-summary"><b>'+esc(result.kind)+'</b><p>'+esc(result.summary)+'</p><div class="grammar-confidence"><span>مؤشر الثقة التعليمي</span><b>'+result.confidence+'%</b></div></div><div class="grammar-engine-grid">'+rows+'</div>'+(result.warnings.length?'<div class="grammar-engine-warning"><b>تنبيهات مهمة</b>'+result.warnings.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>':'')+'<details class="grammar-method"><summary>كيف وصل المحرك إلى النتيجة؟</summary>'+result.notes.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>';
+ out.innerHTML='<div class="grammar-engine-summary"><b>الجملة المدخلة</b><p class="grammar-input-sentence" dir="rtl">'+esc(result.sentence)+'</p><b>'+esc(result.kind)+'</b><p>'+esc(result.summary)+'</p><div class="grammar-confidence"><span>مؤشر الثقة التعليمي</span><b>'+result.confidence+'%</b></div></div><div class="grammar-engine-grid">'+rows+'</div>'+(result.warnings.length?'<div class="grammar-engine-warning"><b>تنبيهات مهمة</b>'+result.warnings.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>':'')+'<details class="grammar-method"><summary>كيف وصل المحرك إلى النتيجة؟</summary>'+result.notes.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>';
 }
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='parse'){e.preventDefault();e.stopImmediatePropagation();render()}},true);
 document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='sentence'&&e.ctrlKey&&e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();render()}},true);
