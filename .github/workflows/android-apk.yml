@@ -60,12 +60,12 @@ jobs:
           grep -F "package: name='com.sharafaccent.app'" /tmp/apk-badging.txt
           grep -F "sdkVersion:'23'" /tmp/apk-badging.txt
           grep -F "targetSdkVersion:'34'" /tmp/apk-badging.txt
-          grep -F "versionCode='12'" /tmp/apk-badging.txt
-          grep -F "versionName='0.9.3'" /tmp/apk-badging.txt
+          grep -F "versionCode='13'" /tmp/apk-badging.txt
+          grep -F "versionName='0.9.4'" /tmp/apk-badging.txt
           stat -c 'APK size: %s bytes' "$APK"
       - uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-Al-Alsun-0.9.3-debug-APK
+          name: Sharaf-Al-Alsun-0.9.4-debug-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
