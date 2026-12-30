@@ -11,7 +11,7 @@ An Arabic-guided, offline-first language-learning application for English (US), 
 - Grammar library in all five language selections with rules, formation, examples, usage notes, common errors and signal words.
 - Professional Translation Academy with Modern Standard Arabic and Levantine Arabic examples, token-level function and morphology notes, cross-language equivalents, literal analysis, sentence reconstruction, natural translations, alternatives, spoken forms and pronunciation.
 - Translation techniques library and bilingual terminology glossary.
-- Local favorites and vocabulary quiz.
+- Local favorites and separate vocabulary, grammar and translation multiple-choice quizzes.
 
 ## Languages and speech
 - English (United States): en-US.
