@@ -302,7 +302,8 @@ function buildQuizPool(){
   let language=$('quizLanguage')?.value||'en';if(language==='ar')language='en';
   return translationExamples.map(item=>makeQuestion('ترجم إلى '+translationLanguageNames[language]+': «'+item.source+'»',item.translations[language],translationExamples.filter(x=>x!==item).map(x=>x.translations[language]),'راجع تحليل الكلمات وخطوات إعادة البناء. '+item.steps[language].map(x=>x[0]).join(' → ')));
  }
- return words.map(w=>makeQuestion('ما ترجمة «'+w.ar+'» إلى '+langs[target].name+'؟',w[target],words.filter(x=>x.id!==w.id).map(x=>x[target]),'المفردة: '+w.ar+' · '+w.en+' · '+w.fr+' · '+w.tr+' · '+w.de));
+ let language=$('quizLanguage')?.value||target;if(language==='ar')language='en';
+ return words.map(w=>makeQuestion('ما ترجمة «'+w.ar+'» إلى '+langs[language].name+'؟',w[language],words.filter(x=>x.id!==w.id).map(x=>x[language]),'المفردة: '+w.ar+' · '+w.en+' · '+w.fr+' · '+w.tr+' · '+w.de));
 }
 function newQuiz(){qs=shuffled(buildQuizPool()).slice(0,5);qi=0;score=0;renderQuiz()}
 function renderQuiz(){
