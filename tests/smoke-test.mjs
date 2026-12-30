@@ -1,4 +1,4 @@
-import {readFile,stat} from 'node:fs/promises';import assert from 'node:assert/strict';const html=await readFile('index.html','utf8'),js=await readFile('app.js','utf8'),css=await readFile('styles.css','utf8');for(const id of ['view-home','view-words','view-dialogs','view-grammar','view-quiz','view-favorites'])assert.ok(html.includes(id),id);for(const v of ['en-US','fr-FR','tr-TR','de-DE'])assert.ok(js.includes(v),v);assert.ok(js.includes('speechSynthesis'));assert.ok(js.includes('localStorage'));assert.ok((js.match(/\['/g)||[]).length>=45,'vocabulary data');assert.ok(js.includes('dialogLevel'),'graded dialogue level selector logic');
+import {readFile,stat} from 'node:fs/promises';import assert from 'node:assert/strict';const html=await readFile('index.html','utf8'),js=await readFile('app.js','utf8'),css=await readFile('styles.css','utf8');for(const id of ['view-home','view-words','view-dialogs','view-grammar','view-quiz','view-favorites','view-translation'])assert.ok(html.includes(id),id);for(const v of ['en-US','fr-FR','tr-TR','de-DE'])assert.ok(js.includes(v),v);assert.ok(js.includes('speechSynthesis'));assert.ok(js.includes('localStorage'));assert.ok((js.match(/\['/g)||[]).length>=45,'vocabulary data');assert.ok(js.includes('dialogLevel'),'graded dialogue level selector logic');
 for(const scenario of ['cafe','restaurant','street','clinic','market','hotel','airport'])assert.ok(js.includes(scenario+':{title:'),'dialogue scenario '+scenario);
 for(const level of ['A1','A2','B1','B2','C1','C2'])assert.ok(js.includes(level),'CEFR dialogue level '+level);
 assert.ok(js.includes('استمع إلى الحوار كاملاً'),'full dialogue listening');
@@ -12,4 +12,17 @@ assert.ok(js.includes('Français:')&&js.includes('Türkçe:')&&js.includes('Deut
 for(const language of ['en','ar','fr','tr','de'])assert.ok(js.includes(language+':['),'grammar language '+language);
 assert.ok(css.includes('body.light{--bg:#F7F6FA'),'purple silver light palette');
 assert.ok(css.includes('.light .dialogue-row.right'),'light conversation contrast');
+assert.ok(html.includes('translationExample'),'translation example selector');
+assert.ok(html.includes('translationTarget'),'translation target selector');
+assert.ok(html.includes('translationTechniques'),'translation techniques area');
+assert.ok(js.includes('const translationExamples=['),'translation examples data');
+assert.ok(js.includes('تحليل كل كلمة وحرف'),'word-by-word analysis heading');
+assert.ok(js.includes('الترجمة الحرفية التجريبية'),'literal translation stage');
+assert.ok(js.includes('كيف نعيد تركيب الجملة؟'),'sentence assembly stage');
+assert.ok(js.includes('الترجمة الطبيعية الاحترافية'),'natural translation stage');
+assert.ok(js.includes('تقنيات الترجمة الاحترافية'),'professional techniques library');
+assert.ok(js.includes('مؤشر تقارب الكلمات'),'practice comparison limitation');
+for(const language of ['en','fr','tr','de'])assert.ok(js.includes(language+':'),'translation language '+language);
+assert.ok(css.includes('.translation-word-list'),'translation word cards styling');
+assert.ok(css.includes('.light .translation-word'),'light mode translation contrast');
 assert.ok(css.length>4000);for(const p of ['manifest.webmanifest','assets/icon.svg','sw.js','app/src/main/java/com/sharafaccent/app/MainActivity.java'])await stat(p);console.log('Sharaf Accent smoke tests passed.');
