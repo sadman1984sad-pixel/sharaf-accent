@@ -80,6 +80,16 @@ public class MainActivity extends Activity {
             } catch (Exception ex) { return "error"; }
         }
 
+        @JavascriptInterface public String speakWithRate(String text, String languageTag, float speechRate) {
+            if (failed || engine == null) return "error";
+            if (!ready) return "initializing";
+            try {
+                float safeRate = Math.max(0.65f, Math.min(1.4f, speechRate));
+                engine.setSpeechRate(safeRate);
+                return speak(text, languageTag);
+            } catch (Exception ex) { return "error"; }
+        }
+
         @JavascriptInterface public void stop() {
             if (engine != null) try { engine.stop(); } catch (Exception ignored) {}
         }

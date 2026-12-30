@@ -40,3 +40,12 @@
 - 65 درس قواعد موزعة على خمسة مسارات لغوية (13 لكل مسار، و15 للعربية).
 - 19 درساً تطبيقياً في أكاديمية الترجمة، مع 26 تقنية و22 مدخلاً في مسرد المصطلحات.
 - جميع المحادثات موسومة بخمس خانات لغوية: العربية والإنجليزية والفرنسية والتركية والألمانية.
+
+
+## 0.6.0 — American English, music and cinema labs
+
+- Dedicated American English learning path: everyday reductions, regional vocabulary and grammar features of African American English, with usage context and register notes.
+- Music translation lab covering classic and contemporary songs across multiple decades and genres. Each lesson uses original teaching examples rather than reproducing protected lyrics.
+- Cinema and television translation lab spanning classic and current films/series, including idiom, subtext, tone and subtitle adaptation practice. Dialogue examples are original teaching lines, not screenplay excerpts.
+- Detailed lesson pages, search and filters, favorites, previous/next navigation, saved in-app back stack, and slow/normal/fast device speech.
+- Offline-first packaging includes the new curriculum and stylesheets.
