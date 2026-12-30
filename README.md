@@ -1,4 +1,4 @@
-# شرف الألسن | Sharaf Al-Alsun 0.9.7
+# شرف الألسن | Sharaf Al-Alsun 0.9.8
 
 منصة عربية للتعلّم المتدرج للإنجليزية الأمريكية والفرنسية والتركية والألمانية، مع العربية لغةً للشرح والتحليل والمقارنة. الواجهة والبيانات التعليمية تعمل محلياً، ويعتمد النطق على محرك تحويل النص إلى كلام والأصوات المتاحة في الجهاز.
 
@@ -149,3 +149,12 @@ The Android workflow runs the previous curriculum checks plus the new Academy in
 - Each skill includes a usable pattern, correct examples, a frequent error or exception, and a practical solving clue. Search and category filters make the reference easier to navigate.
 - Added dedicated layout styling, offline service-worker caching, and an automated content-coverage test.
 - Android metadata: versionCode 16 / versionName 0.9.7. The CI output remains a test-signed Debug APK.
+
+
+## 0.9.8 — Language Wonders Museum
+
+- Added a dedicated interactive **Language Wonders & Curiosities** section covering English, Arabic, French, German, Turkish and cross-language discoveries.
+- The first collection includes long and unusual words, unusual grammatical sentences, pangrams, palindromes, spelling and pronunciation puzzles, Arabic morphology and script, French liaison and silent h patterns, German compounds and false friends, and Turkish suffixation and vowel harmony.
+- Search, language and topic filters, random discovery, device speech for examples, copyable examples, and source links are available. Claims about longest words are qualified by their counting standard; playful or disputed examples are labelled accordingly.
+- Added responsive styling, offline service-worker caching, automated coverage tests, and Android packaging.
+- Android metadata: versionCode 17 / versionName 0.9.8. CI produces a test-signed Debug APK.
