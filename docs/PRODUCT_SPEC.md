@@ -1,46 +1,33 @@
-# Sharaf Accent — Product Specification 0.3.0
+# Sharaf Al-Alsun — Product Specification 0.4.0
 
 ## Product goal
-A lightweight Arabic-guided language-learning PWA for children and adults, with future language expansion.
+An Arabic-guided, offline-first language-learning application for English (US), French, Turkish and German. Arabic is the explanation and source language. The interface supports child and adult presentation modes.
 
-## Initial language scope
-- English (United States): en-US pronunciation and locale.
+## Learning areas
+- Illustrated multilingual vocabulary, searchable in all five language fields, categorized and locally favorited.
+- Seven practical dialogue scenarios: cafe, restaurant, street and public transport, clinic, shopping, hotel, and airport.
+- Each scenario contains a multi-stage interaction, extended turn sequence, vocabulary, sentence-by-sentence translations, individual and full-dialogue speech playback, role-play tasks and comprehension prompts.
+- Six CEFR selection levels (A1–C2) progressively reveal more of the dialogue.
+- Grammar library in all five language selections with rules, formation, examples, usage notes, common errors and signal words.
+- Professional Translation Academy with Modern Standard Arabic and Levantine Arabic examples, token-level function and morphology notes, cross-language equivalents, literal analysis, sentence reconstruction, natural translations, alternatives, spoken forms and pronunciation.
+- Translation techniques library and bilingual terminology glossary.
+- Local favorites and vocabulary quiz.
+
+## Languages and speech
+- English (United States): en-US.
 - French: fr-FR.
 - Turkish: tr-TR.
 - German: de-DE.
-- Arabic is available as a source/explanation language and translation.
+- Arabic: source and explanation language.
+- Speech playback uses the Android-native TTS bridge in the Android wrapper when available; the PWA fallback uses browser Speech Synthesis. Voice quality and installed languages depend on the device.
 
-## Learning modes
-The child mode uses larger cards, more visible illustrations and simpler navigation. Adult mode uses the compact learning dashboard. Mode selection is local and does not collect age or identity information. Young learners should use the app with adult supervision.
+## Offline architecture
+curriculum-expanded.js contains structured content and is loaded before app.js. Both files are included in the service-worker core cache and copied into Android's local WebView asset directory. The cache version must be bumped when offline content changes.
 
-## Vocabulary
-130 illustrated words across 20 everyday categories. Each word includes Arabic, English, French, German and Turkish forms plus a short Arabic explanation. Search indexes all translations. Speech uses the device speech synthesis engine; voice availability depends on the operating system.
+## Learning quality and limitations
+The translation practice indicator compares visible word overlap only. It is not a semantic quality score and does not claim AI evaluation. The app does not currently claim speech recognition, pronunciation scoring, generative AI tutoring or cloud synchronization. Do not expose these as working capabilities until implemented and tested.
 
-## Learning surfaces
-- Daily vocabulary and personal review list.
-- Five-scenario practical dialogues.
-- Grammar lessons by target language and proficiency level.
-- Five-question vocabulary practice.
-- Exercise photo preview as a UI foundation only.
-
-## Lightweight principles
-No frontend framework, remote font, analytics SDK, advertising SDK, image CDN, or exposed API key. Local SVG assets and PWA cache enable offline use after the first successful visit.
-
-## Not yet active
-AI tutoring, OCR, AI exercise solving, speech scoring, cloud sync, user accounts and downloadable course packs require follow-up implementation and secure services. Their screens are marked as upcoming; no fake AI responses are presented.
-
-## Roadmap
-1. Validate the PWA on mobile and improve the complete A1–C2 curricula for the four target languages.
-2. Expand structured vocabulary and child-friendly learning activities.
-3. Add camera capture, OCR and step-by-step explanations.
-4. Add secure AI tutor and pronunciation assessment.
-5. Add optional accounts/cloud sync only if needed.
-
-
-## Professional Translation Academy
-- A dedicated in-app section for translation learning, not only one-click text conversion.
-- Practice source examples in Modern Standard Arabic and Levantine colloquial Arabic, translated into English, French, Turkish and German.
-- Explain each Arabic token, attached pronouns and particles by grammatical role, context and target-language equivalent.
-- Show literal analytical rendering as a learning aid, sentence assembly steps, natural target-language phrasing, alternatives and device speech playback.
-- Provide a technique library covering context, grammar, particles, word order, idioms, spoken tone and editing.
-- Include a practice field that compares visible word overlap only; it is explicitly not presented as a semantic or AI translation-quality evaluation.
+## Quality gates
+- JavaScript syntax checks for the application and curriculum data.
+- Smoke tests for section wiring, seven scenario datasets, dialogue row schema, vocabulary size, language coverage, CEFR grammar records, translation examples and offline packaging.
+- Android Debug APK assembly, APK signature verification and package metadata checks through GitHub Actions.
