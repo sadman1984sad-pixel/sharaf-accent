@@ -1,0 +1,50 @@
+/* Sharaf Al-Alsun 0.9.2 — in-app radio-style podcast library */
+(()=>{'use strict';
+const root=()=>document.getElementById('podcastContent'), W=window.SharafStoryWorldCurriculum, C=window.SharafExpandedCurriculum;
+if(!W||!C)return;
+const LANGS=['en','fr','tr','de','ar'],N={en:'الإنجليزية',fr:'الفرنسية',tr:'التركية',de:'الألمانية',ar:'العربية'},VOICE={en:'en-US',fr:'fr-FR',tr:'tr-TR',de:'de-DE',ar:'ar'};
+let lang=document.getElementById('learningLanguage')?.value||'en',channel='dialogues',current=0,playing=false,utter=null,rate=1;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=x=>typeof x==='string'?x:(x?.[lang]||x?.en||x?.ar||'');
+const channels=[
+{id:'dialogues',icon:'💬',name:'حوارات على الهواء',desc:'مواقف الحياة والعمل والسفر'},
+{id:'stories',icon:'📖',name:'إذاعة القصص',desc:'قصص قصيرة ومغامرات مسموعة'},
+{id:'culture',icon:'🌍',name:'نافذة ثقافية',desc:'لغة وثقافة ومفردات في سياق'}
+];
+function episodes(){
+if(channel==='dialogues')return Object.entries(C.dialogueExtensions||{}).map(([id,x])=>({id,title:({cafe:'يوم في المقهى',restaurant:'حوار في المطعم',street:'التنقل في المدينة',clinic:'موعد في العيادة',market:'التسوق الذكي',hotel:'الإقامة في الفندق',airport:'رحلة عبر المطار',bank:'في البنك',interview:'مقابلة عمل',university:'في الجامعة',neighbor:'جار جديد',support:'التواصل مع الدعم'})[id]||id,level:x.lines?.length>8?'B1–B2':'A2–B1',duration:Math.max(3,Math.round((x.lines?.length||6)*.45)),segments:(x.lines||[]).map(r=>({speaker:r[0],text:r[LANGS.indexOf(lang)+1]||r[2],ar:r[1]}))}));
+if(channel==='stories')return (W.stories||[]).map(s=>({id:s.id,title:get(s.title),level:s.level||'A2',duration:s.minutes||5,segments:(s.scenes||[]).map((z,i)=>({speaker:'المشهد '+(i+1),text:get(z.text),ar:get(z.text?.ar||z.text)}))}));
+return (W.history||[]).map((s,i)=>({id:'culture-'+i,title:get(s.title),level:'B1–C1',duration:6,segments:[{speaker:'مقدمة الحلقة',text:get(s.summary),ar:get(s.summary?.ar||s.summary)},{speaker:'معلومة لغوية',text:get(s.note),ar:get(s.note?.ar||s.note)},{speaker:'حقيقة تاريخية',text:get(s.fact),ar:get(s.fact?.ar||s.fact)}]}));
+}
+function episode(){return episodes()[current]||episodes()[0]}
+function transcript(e){return (e?.segments||[]).map((s,i)=>'<article class="radio-transcript-line"><small>'+esc(s.speaker||('الفقرة '+(i+1)))+'</small><p lang="'+lang+'" dir="auto">'+esc(s.text)+'</p><details><summary>النص والترجمة العربية</summary><p dir="rtl">'+esc(s.ar||s.text)+'</p></details><button data-radio-say="'+i+'" class="radio-text-play">🔊 استمع إلى هذه الفقرة</button></article>').join('')}
+function render(){
+const r=root();if(!r)return;const list=episodes(),e=episode();
+r.innerHTML='<div class="page-heading"><span class="eyebrow">SHARAF RADIO · IN-APP PODCAST</span><h1>بودكاست شرف — إذاعتك التعليمية</h1><p>قنوات وحلقات تعليمية تعمل داخل التطبيق، مع النص والترجمة أثناء الاستماع.</p></div><div class="radio-language"><label>لغة البث <select id="radioLang">'+LANGS.map(k=>'<option value="'+k+'" '+(k===lang?'selected':'')+'>'+N[k]+'</option>').join('')+'</select></label><span class="radio-live">● بث تعليمي داخلي</span></div><div class="radio-channels">'+channels.map(x=>'<button data-radio-channel="'+x.id+'" class="'+(x.id===channel?'active':'')+'"><span>'+x.icon+'</span><b>'+x.name+'</b><small>'+x.desc+'</small></button>').join('')+'</div><div class="radio-layout"><section class="radio-episodes panel"><div class="radio-section-head"><h2>قائمة الحلقات</h2><span>'+list.length+' حلقة</span></div>'+list.map((x,i)=>'<button class="radio-episode '+(i===current?'active':'')+'" data-radio-episode="'+i+'"><span class="radio-episode-icon">🎧</span><span><b>'+esc(x.title)+'</b><small>'+esc(x.level)+' · '+x.duration+' دقائق · '+x.segments.length+' فقرات</small></span><span>▶</span></button>').join('')+'</section><section class="radio-now panel"><div class="radio-cover"><span>🎙️</span><small>SHARAF RADIO</small><b>'+esc(e?.title||'اختر حلقة')+'</b></div><div class="radio-meta"><span>'+esc(e?.level||'')+'</span><span>'+((e?.duration)||0)+' دقائق تقريباً</span><span>'+((e?.segments)||[]).length+' فقرات</span></div><div class="radio-controls"><button data-radio-prev aria-label="السابق">⏮</button><button class="radio-main-play" data-radio-play>'+(playing?'Ⅱ':'▶')+'</button><button data-radio-next aria-label="التالي">⏭</button><button data-radio-stop aria-label="إيقاف">■</button></div><label class="radio-speed">سرعة القراءة <select id="radioRate"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label><p class="radio-hint">يُقرأ المحتوى بصوت الجهاز؛ لا يتم فتح مواقع أو تطبيقات خارجية.</p></section></div><section class="radio-transcript panel"><div class="radio-section-head"><h2>نص الحلقة والتعلّم أثناء الاستماع</h2><span>اللغة: '+N[lang]+'</span></div>'+transcript(e)+'</section>';
+}
+function say(text,append=false){
+if(window.speechSynthesis&&window.SpeechSynthesisUtterance){if(!append)speechSynthesis.cancel();utter=new SpeechSynthesisUtterance(text);utter.lang=VOICE[lang];utter.rate=rate;utter.onend=()=>{if(append)nextSegment()};speechSynthesis.speak(utter);playing=true;updateDock();return true}
+try{if(window.AndroidTTS){window.AndroidTTS.speak(text,VOICE[lang]);playing=true;updateDock();return true}}catch{}return false;
+}
+let segmentAt=0,queue=[];
+function play(){const e=episode();if(!e)return;segmentAt=0;queue=e.segments||[];if(!queue.length)return;playSegment()}
+function playSegment(){if(segmentAt>=queue.length){playing=false;updateDock();return}say(queue[segmentAt].text);segmentAt++;if(utter)utter.onend=()=>{if(playing)playSegment()};}
+function nextSegment(){if(segmentAt<queue.length)playSegment();else{playing=false;updateDock()}}
+function stop(){if(window.speechSynthesis)speechSynthesis.cancel();playing=false;segmentAt=0;updateDock()}
+function updateDock(){const b=document.getElementById('radioDockPlay');if(b)b.textContent=playing?'Ⅱ':'▶';const t=document.getElementById('radioDockTitle');if(t)t.textContent=episode()?.title||'بودكاست شرف'}
+function dock(){let d=document.getElementById('radioDock');if(!d){d=document.createElement('aside');d.id='radioDock';d.className='radio-dock';d.innerHTML='<span>🎧</span><b id="radioDockTitle">بودكاست شرف</b><button id="radioDockPlay" aria-label="تشغيل أو إيقاف مؤقت">▶</button><button id="radioDockStop" aria-label="إيقاف">■</button>';document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target.id==='radioDockPlay'){if(playing&&window.speechSynthesis){speechSynthesis.pause();playing=false;updateDock()}else if(window.speechSynthesis&&speechSynthesis.paused){speechSynthesis.resume();playing=true;updateDock()}else play()}if(e.target.id==='radioDockStop')stop()})}}
+function setEpisode(i){stop();current=Math.max(0,Math.min(i,episodes().length-1));render();updateDock()}
+document.addEventListener('click',e=>{
+const nav=e.target.closest('[data-nav="podcast"]');if(nav)setTimeout(()=>{current=0;render();dock()},40);
+const ch=e.target.closest('[data-radio-channel]');if(ch){stop();channel=ch.dataset.radioChannel;current=0;render()}
+const ep=e.target.closest('[data-radio-episode]');if(ep)setEpisode(+ep.dataset.radioEpisode);
+if(e.target.closest('[data-radio-play]')){if(playing&&window.speechSynthesis){speechSynthesis.pause();playing=false;updateDock()}else if(window.speechSynthesis&&speechSynthesis.paused){speechSynthesis.resume();playing=true;updateDock()}else play()}
+if(e.target.closest('[data-radio-stop]'))stop();
+if(e.target.closest('[data-radio-next]'))setEpisode((current+1)%episodes().length);
+if(e.target.closest('[data-radio-prev]'))setEpisode((current-1+episodes().length)%episodes().length);
+const line=e.target.closest('[data-radio-say]');if(line){const s=episode().segments[+line.dataset.radioSay];stop();say(s.text)}
+});
+document.addEventListener('change',e=>{if(e.target.id==='radioLang'){stop();lang=e.target.value;current=0;render()}if(e.target.id==='radioRate')rate=+e.target.value});
+dock();render();
+window.SharafRadio={render,stop,getCounts:()=>({channels:channels.length,episodes:channels.reduce((n,c)=>n+(c.id==='dialogues'?Object.keys(C.dialogueExtensions).length:c.id==='stories'?W.stories.length:W.history.length),0)})};
+})();
