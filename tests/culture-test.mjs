@@ -34,7 +34,7 @@ assert.ok(ui.includes('sharaf-culture-favorites'),'offline favorites');
 assert.ok(css.length>7000&&css.includes('.culture-grid')&&css.includes('@media(max-width:560px)')&&css.includes('.light .culture-card'),'responsive culture styling');
 assert.ok(sw.includes('v0.8.0')&&sw.includes('culture-curriculum.js')&&sw.includes('culture.js')&&sw.includes('culture.css'),'offline service worker cache');
 assert.ok(workflow.includes('node tests/culture-test.mjs'),'CI runs culture curriculum tests');
-assert.ok(workflow.includes('cp index.html app.js curriculum-expanded.js culture-curriculum.js culture.js story-world-curriculum.js story-world.js styles.css culture.css story-world.css'),'Android packages all culture assets');
+assert.ok(workflow.includes('cp index.html app.js curriculum-expanded.js curriculum-080.js culture-curriculum.js culture.js story-world-curriculum.js story-world-expansion-080.js story-world.js styles.css culture.css story-world.css'),'Android packages all culture assets');
 assert.ok(java.includes('speakWithRate')&&java.includes('setSpeechRate'),'Android variable speech rate bridge');
 assert.equal(JSON.parse(pkgText).version,'0.8.0');
 assert.ok(gradle.includes('versionCode 8')&&gradle.includes("versionName '0.8.0'"),'Android version metadata');
