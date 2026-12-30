@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
-    android:src="@drawable/sharaf_al_alsun_icon"
-    android:gravity="center"
-    android:filter="true" />
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/launcher_background"/>
+    <item android:drawable="@drawable/ic_launcher_foreground"
+        android:insetLeft="13dp" android:insetTop="13dp"
+        android:insetRight="13dp" android:insetBottom="13dp"/>
+</layer-list>
