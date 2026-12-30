@@ -7,7 +7,7 @@ const [curriculumSource,ui,html,css,sw,workflow,java,pkgText,gradle]=await Promi
 const sandbox={window:{}};vm.runInNewContext(curriculumSource,sandbox);
 const c=sandbox.window.SharafCultureCurriculum;
 assert.ok(c,'culture curriculum loads');
-assert.equal(c.version,'0.9.6');
+assert.equal(c.version,'0.9.8');
 const dialects=c.tracks.dialects.lessons,music=c.musicLessons,cinema=c.cinemaLessons;
 assert.ok(dialects.length>=55,'expanded American dialect catalogue');
 for(const category of ['everyday','regional','aae'])assert.ok(dialects.filter(x=>x.track===category).length>5,'dialect category '+category);
@@ -41,6 +41,6 @@ assert.ok(sw.includes('v0.9.8')&&sw.includes('culture-curriculum.js')&&sw.includ
 assert.ok(workflow.includes('node tests/culture-test.mjs'),'CI runs culture curriculum tests');
 assert.ok(workflow.includes('cp index.html')&&['culture-curriculum.js','culture.js','culture.css'].every(name=>workflow.includes(name)),'Android packages all culture assets');
 assert.ok(java.includes('speakWithRate')&&java.includes('setSpeechRate'),'Android variable speech rate bridge');
-assert.equal(JSON.parse(pkgText).version,'0.9.6');
-assert.ok(gradle.includes('versionCode 15')&&gradle.includes("versionName '0.9.6'"),'Android version metadata');
+assert.equal(JSON.parse(pkgText).version,'0.9.8');
+assert.ok(gradle.includes('versionCode 17')&&gradle.includes("versionName '0.9.8'"),'Android version metadata');
 console.log('Sharaf Al-Alsun 0.8.0 culture tests passed:',JSON.stringify({dialects:dialects.length,everyday:dialects.filter(x=>x.track==='everyday').length,regional:dialects.filter(x=>x.track==='regional').length,aae:dialects.filter(x=>x.track==='aae').length,music:music.length,musicClassic:music.filter(x=>x.year<2000).length,musicModern:music.filter(x=>x.year>=2016).length,cinema:cinema.length,cinemaClassic:cinema.filter(x=>x.year<2000).length,cinemaModern:cinema.filter(x=>x.year>=2016).length}));
