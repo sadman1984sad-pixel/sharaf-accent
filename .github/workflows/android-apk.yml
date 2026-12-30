@@ -20,9 +20,10 @@ jobs:
       - name: Validate web app and package assets
         run: |
           node --check app.js
+          node --check curriculum-expanded.js
           node tests/smoke-test.mjs
           mkdir -p app/src/main/assets/www/assets
-          cp index.html app.js styles.css manifest.webmanifest app/src/main/assets/www/
+          cp index.html app.js curriculum-expanded.js styles.css manifest.webmanifest app/src/main/assets/www/
           cp assets/icon.svg app/src/main/assets/www/assets/
       - name: Assemble Android test APK
         run: gradle --no-daemon assembleDebug
@@ -41,7 +42,7 @@ jobs:
           stat -c 'APK size: %s bytes' "$APK"
       - uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-Al-Alsun-0.3.0-debug-APK
+          name: Sharaf-Al-Alsun-0.4.0-debug-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
