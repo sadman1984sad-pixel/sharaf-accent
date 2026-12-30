@@ -10,11 +10,11 @@ const window = {addEventListener(){}}, localStorage = {getItem(){return null;},s
 const context = {window,document,localStorage,Date,Math,JSON,Set,String,Array,Number,RegExp};
 for (const source of sources) vm.runInNewContext(source,context);
 const api = window.SharafAcademy;
-assert.equal(api.version,'0.9.0');
-assert.ok(api.dialogueCount>=8);
-assert.ok(api.dialogueLines>=60);
+assert.equal(api.version,'0.9.2');
+assert.ok(api.dialogueCount>=13);
+assert.ok(api.dialogueLines>=90);
 assert.ok(api.translationCount>=16);
-assert.ok(api.storyCount>=3);
+assert.ok(api.storyCount>=8);
 assert.ok(api.travelPhrases>=12);
 assert.ok(fake('academyPanel').innerHTML.includes('خطة اليوم المقترحة'));
 console.log('0.9.0 Academy integration passed',JSON.stringify(api));
