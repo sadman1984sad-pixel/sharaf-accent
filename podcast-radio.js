@@ -27,7 +27,7 @@ if(window.speechSynthesis&&window.SpeechSynthesisUtterance){if(!append)speechSyn
 try{if(window.AndroidTTS){window.AndroidTTS.speak(text,VOICE[lang]);playing=true;updateDock();return true}}catch{}return false;
 }
 let segmentAt=0,queue=[];
-function play(){const e=episode();if(!e)return;segmentAt=0;queue=e.segments||[];if(!queue.length)return;playSegment()}
+function play(){const e=episode();if(!e)return;segmentAt=0;queue=e.segments||[];if(!queue.length)return;if(!(window.speechSynthesis&&window.SpeechSynthesisUtterance)){try{if(window.AndroidTTS){window.AndroidTTS.speak(queue.map(x=>x.text).join(' '),VOICE[lang]);playing=true;updateDock();return}}catch{}return}playSegment()}
 function playSegment(){if(segmentAt>=queue.length){playing=false;updateDock();return}say(queue[segmentAt].text);segmentAt++;if(utter)utter.onend=()=>{if(playing)playSegment()};}
 function nextSegment(){if(segmentAt<queue.length)playSegment();else{playing=false;updateDock()}}
 function stop(){if(window.speechSynthesis)speechSynthesis.cancel();playing=false;segmentAt=0;updateDock()}
