@@ -7,12 +7,15 @@ const [curriculumSource,ui,html,css,sw,workflow,java,pkgText,gradle]=await Promi
 const sandbox={window:{}};vm.runInNewContext(curriculumSource,sandbox);
 const c=sandbox.window.SharafCultureCurriculum;
 assert.ok(c,'culture curriculum loads');
-assert.equal(c.version,'0.6.0');
+assert.equal(c.version,'0.9.6');
 const dialects=c.tracks.dialects.lessons,music=c.musicLessons,cinema=c.cinemaLessons;
 assert.ok(dialects.length>=55,'expanded American dialect catalogue');
 for(const category of ['everyday','regional','aae'])assert.ok(dialects.filter(x=>x.track===category).length>5,'dialect category '+category);
 for(const x of dialects){assert.ok(String(x.form||'').trim().length>=2,x.id+' form');assert.ok(String(x.standard||'').trim().length>=2,x.id+' standard');for(const k of ['ar','context','example','exampleAr','grammar','usage','pronunciation','caution'])assert.ok(String(x[k]||'').trim().length>4,x.id+' '+k);assert.ok(x.alternatives.length>=2,x.id+' alternatives');}
-assert.ok(music.length>=20,'classic and modern song catalogue');
+assert.ok(music.length>=30,'expanded classic, modern and global song catalogue');
+const globalLanguages=['ar-SA','fr-FR','tr-TR','de-DE','es-ES','hi-IN','ja-JP','ko-KR','te-IN'];
+for(const code of globalLanguages){const item=music.find(x=>x.languageCode===code);assert.ok(item,'global music language '+code);assert.ok(item.languageName&&item.origin,'language and origin metadata '+code);assert.ok(item.recordingSearchUrl.includes('music.youtube.com/search'),'original recording search link '+code);assert.ok(item.appleMusicSearchUrl.includes('music.apple.com'),'Apple Music search link '+code);}
+assert.ok(music.filter(x=>x.languageCode!=='en-US').length>=10,'multilingual music catalogue');
 assert.ok(music.filter(x=>x.year<2000).length>=7,'classic songs represented');
 assert.ok(music.filter(x=>x.year>=2016).length>=8,'modern songs represented');
 for(const x of music){for(const k of ['title','artist','year','era','genre','context','example','literal','natural','grammar','culture','sourceNote'])assert.ok(String(x[k]||'').trim().length>3,x.id+' '+k);assert.ok(x.terms.length>=3,x.id+' word analysis');assert.match(x.sourceNote,/أصلية|من إنشاء|original/i,x.id+' original teaching sentence');assert.ok(x.alternatives.length>=2,x.id+' alternatives');}
@@ -28,14 +31,16 @@ assert.ok(c.copyrightPolicy.includes('لا يتضمن'),'copyright policy');
 for(const id of ['view-dialects','view-music','view-cinema'])assert.ok(html.includes(id),'dedicated view '+id);
 for(const name of ['culture-curriculum.js','culture.js','culture.css'])assert.ok(html.includes(name),'HTML includes '+name);
 assert.ok(ui.includes('data-culture-speak')&&ui.includes('0.72')&&ui.includes('1.18'),'adjustable speech UI');
+assert.ok(ui.includes("item.languageCode||'en-US'"),'speech follows the song language');
+assert.ok(ui.includes('YouTube Music')&&ui.includes('Apple Music'),'official recording discovery links');
 assert.ok(ui.includes('data-culture-back')&&ui.includes('الدرس السابق')&&ui.includes('الدرس التالي'),'lesson navigation UI');
 assert.ok(ui.includes('history.pushState')&&ui.includes("addEventListener('popstate'"),'browser and Android history');
 assert.ok(ui.includes('sharaf-culture-favorites'),'offline favorites');
 assert.ok(css.length>7000&&css.includes('.culture-grid')&&css.includes('@media(max-width:560px)')&&css.includes('.light .culture-card'),'responsive culture styling');
-assert.ok(sw.includes('v0.9.5')&&sw.includes('culture-curriculum.js')&&sw.includes('culture.js')&&sw.includes('culture.css'),'offline service worker cache');
+assert.ok(sw.includes('v0.9.6')&&sw.includes('culture-curriculum.js')&&sw.includes('culture.js')&&sw.includes('culture.css'),'offline service worker cache');
 assert.ok(workflow.includes('node tests/culture-test.mjs'),'CI runs culture curriculum tests');
 assert.ok(workflow.includes('cp index.html')&&['culture-curriculum.js','culture.js','culture.css'].every(name=>workflow.includes(name)),'Android packages all culture assets');
 assert.ok(java.includes('speakWithRate')&&java.includes('setSpeechRate'),'Android variable speech rate bridge');
-assert.equal(JSON.parse(pkgText).version,'0.9.5');
-assert.ok(gradle.includes('versionCode 14')&&gradle.includes("versionName '0.9.5'"),'Android version metadata');
+assert.equal(JSON.parse(pkgText).version,'0.9.6');
+assert.ok(gradle.includes('versionCode 15')&&gradle.includes("versionName '0.9.6'"),'Android version metadata');
 console.log('Sharaf Al-Alsun 0.8.0 culture tests passed:',JSON.stringify({dialects:dialects.length,everyday:dialects.filter(x=>x.track==='everyday').length,regional:dialects.filter(x=>x.track==='regional').length,aae:dialects.filter(x=>x.track==='aae').length,music:music.length,musicClassic:music.filter(x=>x.year<2000).length,musicModern:music.filter(x=>x.year>=2016).length,cinema:cinema.length,cinemaClassic:cinema.filter(x=>x.year<2000).length,cinemaModern:cinema.filter(x=>x.year>=2016).length}));
