@@ -14,8 +14,8 @@ const snapshot=()=>{const view=document.querySelector('.view.active')?.id?.repla
 function persistHistory(){saveStack()}
 function pushStateSnapshot(){stack.push(snapshot());if(stack.length>40)stack.shift();persistHistory();try{history.pushState({sharafCulture:true},'',location.pathname+location.search+'#'+(stack.at(-1)?.view||'home'))}catch{}}
 function activate(view){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+view));document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===view));window.scrollTo(0,0);if(tracks[view])renderTrack(view); }
-function restore(s){if(!s)return;activate(s.view);if(tracks[s.view]&&s.detail)openLesson(s.view,s.detail,false);requestAnimationFrame(()=>window.scrollTo(0,s.scroll||0))}
-function goBack(){if(stack.length){try{history.back()}catch{const s=stack.pop();restore(s)}}else if(document.querySelector('.view.active')?.id!=='view-home'){activate('home')}else{showToast('أنت في الصفحة الرئيسية الآن')}}
+function restore(s){if(!s)return;activate(s.view);if(tracks[s.view]){const root=$(tracks[s.view].root);root.dataset.openLesson='';$(tracks[s.view].root.replace('Page','Browser')).classList.remove('hidden');$(tracks[s.view].root.replace('Page','Detail')).classList.add('hidden');if(s.detail)openLesson(s.view,s.detail,false)}requestAnimationFrame(()=>window.scrollTo(0,s.scroll||0))}
+function goBack(){if(stack.length){if(history.state?.sharafCulture){history.back()}else{const s=stack.pop();persistHistory();restore(s)}}else if(document.querySelector('.view.active')?.id!=='view-home'){activate('home')}else{showToast('أنت في الصفحة الرئيسية الآن')}}
 function showToast(message){let t=$('toast');if(t){t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700)}}
 function renderShell(track){
 const t=tracks[track],root=$(t.root);if(root.dataset.ready==='1')return;
@@ -95,7 +95,7 @@ const fav=e.target.closest('[data-culture-favorite]');if(fav){const key=fav.data
 const answer=e.target.closest('[data-culture-answer]');if(answer){const item=getTrack(answer.dataset.track).find(x=>x.id===answer.dataset.id);const correct=answer.dataset.cultureAnswer==='natural';const box=$('cultureFeedback');box.textContent=correct?'إجابة موفقة. الترجمة الطبيعية تنقل المقصود مع مراعاة السياق.':'راجع الفرق بين المعنى الحرفي والمعنى المقصود، ثم اختر الصياغة التي تؤدي وظيفة الجملة في السياق.';answer.classList.add(correct?'correct':'incorrect');return}
 const neighbor=e.target.closest('[data-culture-neighbor]');if(neighbor){const list=getTrack(neighbor.dataset.track),i=list.findIndex(x=>x.id===neighbor.dataset.id),next=list[i+(+neighbor.dataset.cultureNeighbor)];if(next)openLesson(neighbor.dataset.track,next.id);else showToast('وصلت إلى نهاية هذا المسار');return}
 },false);
-document.addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(n&&!tracks[n.dataset.nav]){const current=snapshot();if(tracks[current.view]&&current.view!==n.dataset.nav){stack.push(current);persistHistory();try{history.pushState({sharafCulture:true},'',location.pathname+location.search+'#'+current.view)}catch{}}}},true);
+document.addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(!n)return;const current=snapshot();if(current.view!==n.dataset.nav){stack.push(current);if(stack.length>40)stack.shift();persistHistory();try{history.pushState({sharafCulture:true},'',location.pathname+location.search+'#'+n.dataset.nav)}catch{}}},true);
 window.addEventListener('popstate',()=>{if(stack.length){const s=stack.pop();persistHistory();restore(s)}else if(location.hash&&tracks[location.hash.slice(1)])activate(location.hash.slice(1));else activate('home')});
 for(const track of Object.keys(tracks))renderShell(track);
 window.SharafCultureUI={version:data.version,counts:{dialects:data.tracks.dialects.lessons.length,music:data.musicLessons.length,cinema:data.cinemaLessons.length},openLesson,renderTrack,goBack};
