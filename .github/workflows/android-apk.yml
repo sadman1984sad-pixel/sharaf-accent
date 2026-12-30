@@ -2,8 +2,6 @@ name: Sharaf Accent Android APK
 on:
   push:
     branches: [main, "build/**", "feature/**"]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
