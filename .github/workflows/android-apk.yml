@@ -42,7 +42,7 @@ jobs:
           stat -c 'APK size: %s bytes' "$APK"
       - uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-Al-Alsun-0.4.0-debug-APK
+          name: Sharaf-Al-Alsun-0.5.0-debug-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
