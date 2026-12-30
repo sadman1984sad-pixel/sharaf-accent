@@ -1,4 +1,4 @@
-# شرف الألسن | Sharaf Al-Alsun 0.9.6
+# شرف الألسن | Sharaf Al-Alsun 0.9.8
 
 منصة عربية للتعلّم المتدرج للإنجليزية الأمريكية والفرنسية والتركية والألمانية، مع العربية لغةً للشرح والتحليل والمقارنة. الواجهة والبيانات التعليمية تعمل محلياً، ويعتمد النطق على محرك تحويل النص إلى كلام والأصوات المتاحة في الجهاز.
 
@@ -140,3 +140,21 @@ The Android workflow runs the previous curriculum checks plus the new Academy in
 - Added external discovery links that search YouTube Music and Apple Music for the artist/title plus an official-audio query. These are search results, not verified direct streams; choose an official or authorized recording.
 - Speech playback now requests the lesson's source-language locale when that device voice is available. This is device text-to-speech, not the original singer's recording.
 - Android metadata is versionCode 15 / versionName 0.9.6. The APK workflow produces a test-signed Debug APK.
+
+
+## 0.9.7 — Global Dictionary & Exercise-Solving Skills
+
+- Added a searchable multilingual starter dictionary for practical phrases and words in Arabic, English, French, Turkish and German, grouped by real-life contexts and with device speech playback for phrases.
+- Expanded the exercise-solving skills reference to 87 concise rules across modal verbs, verb patterns, tenses, prepositions, pronouns, nouns and articles, question formation, clauses, connectors, conditionals, passive voice and common collocations.
+- Each skill includes a usable pattern, correct examples, a frequent error or exception, and a practical solving clue. Search and category filters make the reference easier to navigate.
+- Added dedicated layout styling, offline service-worker caching, and an automated content-coverage test.
+- Android metadata: versionCode 16 / versionName 0.9.7. The CI output remains a test-signed Debug APK.
+
+
+## 0.9.8 — Language Wonders Museum
+
+- Added a dedicated interactive **Language Wonders & Curiosities** section covering English, Arabic, French, German, Turkish and cross-language discoveries.
+- The first collection includes long and unusual words, unusual grammatical sentences, pangrams, palindromes, spelling and pronunciation puzzles, Arabic morphology and script, French liaison and silent h patterns, German compounds and false friends, and Turkish suffixation and vowel harmony.
+- Search, language and topic filters, random discovery, device speech for examples, copyable examples, and source links are available. Claims about longest words are qualified by their counting standard; playful or disputed examples are labelled accordingly.
+- Added responsive styling, offline service-worker caching, automated coverage tests, and Android packaging.
+- Android metadata: versionCode 17 / versionName 0.9.8. CI produces a test-signed Debug APK.

@@ -41,15 +41,20 @@ window.SharafRadioNativeError=()=>{playing=false;queue=[];highlightSegment(-1);u
 function stop(){if(window.speechSynthesis)speechSynthesis.cancel();try{if(window.AndroidTTS)window.AndroidTTS.stop()}catch{}playing=false;radioStarted=false;segmentAt=0;queue=[];highlightSegment(-1);updateDock()}
 function updateDock(){const d=document.getElementById('radioDock');if(d)d.hidden=!radioStarted||dockDismissed;const b=document.getElementById('radioDockPlay');if(b)b.textContent=playing?'Ⅱ':'▶';const t=document.getElementById('radioDockTitle');if(t)t.textContent=episode()?.title||'بودكاست شرف'}
 function dock(){let d=document.getElementById('radioDock');if(!d){d=document.createElement('aside');d.id='radioDock';d.className='radio-dock';d.hidden=true;d.innerHTML='<span class="radio-dock-grip" aria-hidden="true">⠿</span><b id="radioDockTitle">بودكاست شرف</b><button id="radioDockPlay" aria-label="تشغيل أو إيقاف مؤقت">▶</button><button id="radioDockStop" aria-label="إيقاف">■</button><button id="radioDockClose" aria-label="إخفاء المشغل" title="إخفاء المشغل">×</button>';document.body.appendChild(d);
-d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='radioDockClose'){dockDismissed=true;d.hidden=true;return}if(b.id==='radioDockPlay'){dockDismissed=false;if(playing){if(window.speechSynthesis){speechSynthesis.pause();playing=false;updateDock()}else stop()}else if(window.speechSynthesis&&speechSynthesis.paused){speechSynthesis.resume();playing=true;radioStarted=true;updateDock()}else play()}if(b.id==='radioDockStop')stop()});
+d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='radioDockClose'){stop();dockDismissed=true;d.hidden=true;return}if(b.id==='radioDockPlay'){dockDismissed=false;if(playing){if(window.speechSynthesis){speechSynthesis.pause();playing=false;updateDock()}else stop()}else if(window.speechSynthesis&&speechSynthesis.paused){speechSynthesis.resume();playing=true;radioStarted=true;updateDock()}else play()}if(b.id==='radioDockStop')stop()});
 let drag=null;d.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=d.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};d.setPointerCapture?.(e.pointerId);d.classList.add('dragging')});
 d.addEventListener('pointermove',e=>{if(!drag)return;const x=Math.max(6,Math.min(window.innerWidth-d.offsetWidth-6,e.clientX-drag.x));const y=Math.max(6,Math.min(window.innerHeight-d.offsetHeight-90,e.clientY-drag.y));d.style.left=x+'px';d.style.top=y+'px';d.style.right='auto';d.style.bottom='auto';d.style.margin='0'});
 const end=()=>{drag=null;d.classList.remove('dragging')};d.addEventListener('pointerup',end);d.addEventListener('pointercancel',end);
 }}
-function setEpisode(i){stop();current=Math.max(0,Math.min(i,episodes().length-1));render();updateDock()}
+function podcastState(){return {sharafPodcast:true,channel,current,lang};}
+function pushPodcastState(){try{history.pushState(podcastState(),'','#podcast-'+encodeURIComponent(channel)+'-'+current)}catch{}}
+function restorePodcastState(state){if(!state?.sharafPodcast)return;stop();channel=channels.some(x=>x.id===state.channel)?state.channel:'dialogues';lang=LANGS.includes(state.lang)?state.lang:'en';current=Math.max(0,Math.min(Number(state.current)||0,episodes().length-1));render();updateDock()}
+function setEpisode(i){stop();current=Math.max(0,Math.min(i,episodes().length-1));pushPodcastState();render();updateDock()}
+window.addEventListener('popstate',e=>{if(e.state?.sharafPodcast){restorePodcastState(e.state);return}if(document.getElementById('view-podcast')?.classList.contains('active')){stop();dockDismissed=true;updateDock();}});
+
 document.addEventListener('click',e=>{
 const nav=e.target.closest('[data-nav="podcast"]');if(nav)setTimeout(()=>{dockDismissed=false;current=0;render();dock();updateDock()},40);
-const ch=e.target.closest('[data-radio-channel]');if(ch){stop();channel=ch.dataset.radioChannel;if(channel.startsWith('language-')){lang=channel.slice(9);const sel=document.getElementById('radioLang');if(sel)sel.value=lang}current=0;render()}
+const ch=e.target.closest('[data-radio-channel]');if(ch){stop();channel=ch.dataset.radioChannel;if(channel.startsWith('language-')){lang=channel.slice(9);const sel=document.getElementById('radioLang');if(sel)sel.value=lang}current=0;pushPodcastState();render()}
 const ep=e.target.closest('[data-radio-episode]');if(ep)setEpisode(+ep.dataset.radioEpisode);
 if(e.target.closest('[data-radio-play]')){if(playing){if(window.speechSynthesis){speechSynthesis.pause();playing=false;updateDock()}else stop()}else if(window.speechSynthesis&&speechSynthesis.paused){speechSynthesis.resume();playing=true;radioStarted=true;updateDock()}else play()}
 if(e.target.closest('[data-radio-stop]'))stop();
@@ -59,6 +64,6 @@ const transcriptToggle=e.target.closest('[data-radio-transcript-toggle]');if(tra
 const line=e.target.closest('[data-radio-say]');if(line){const index=+line.dataset.radioSay,s=episode().segments[index];stop();highlightSegment(index);say(s.text,false,index)}
 });
 document.addEventListener('change',e=>{if(e.target.id==='radioLang'){stop();lang=e.target.value;if(channel.startsWith('language-'))channel='language-'+lang;current=0;render()}if(e.target.id==='radioRate')rate=+e.target.value});
-dock();render();
+dock();render();try{history.replaceState(podcastState(),'',location.href)}catch{}
 window.SharafRadio={render,stop,setLanguage(next){if(LANGS.includes(next)&&next!==lang){stop();lang=next;if(channel.startsWith('language-'))channel='language-'+lang;const sel=document.getElementById('radioLang');if(sel)sel.value=lang;}},getCounts:()=>({channels:channels.length,episodes:dialogueEpisodes().length+storyEpisodes().length+cultureEpisodes().length})};
 })();
