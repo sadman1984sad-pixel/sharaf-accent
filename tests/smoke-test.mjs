@@ -31,6 +31,9 @@ assert.ok(css.includes('.translation-word-list'),'translation word cards styling
 assert.ok(css.includes('.light .translation-word'),'light mode translation contrast');
 assert.ok(css.length>4000);assert.ok(html.indexOf('curriculum-expanded.js')<html.indexOf('app.js'),'curriculum loads before application');
 assert.ok(html.includes('translationGlossary'),'translation glossary UI');
+assert.ok(html.includes('quizType')&&html.includes('quizLanguage'),'multi-track quiz interface');
+assert.ok(js.includes("mode==='grammar'")&&js.includes("mode==='translation'"),'grammar and translation quiz modes');
+assert.ok(js.includes('quiz-progress'),'quiz progress integration');
 assert.ok(js.includes('dialogue-journey')&&js.includes('مختبر تمثيل الأدوار'),'multi-stage dialogue UI');
 assert.ok(js.includes('expanded?.grammar')&&js.includes('expanded?.translationExamples'),'expanded lesson integration');
 assert.ok(sw.includes('v0.4.0')&&sw.includes('curriculum-expanded.js'),'offline curriculum cache version');
