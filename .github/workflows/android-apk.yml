@@ -39,6 +39,11 @@ jobs:
           mkdir -p app/src/main/assets/www/assets
           cp index.html app.js curriculum-expanded.js curriculum-080.js culture-curriculum.js culture.js story-world-curriculum.js story-world-expansion-080.js content-expansion-092.js story-world.js podcast-radio.js academy-090.js styles.css mobile-polish-090.css culture.css story-world.css academy-090.css podcast-radio.css manifest.webmanifest app/src/main/assets/www/
           cp assets/icon.svg assets/sharaf-al-alsun-icon.webp app/src/main/assets/www/assets/
+      - name: Prepare approved Android launcher artwork
+        run: |
+          mkdir -p app/src/main/res/drawable-nodpi
+          base64 --decode app/src/main/res/drawable-nodpi/launcher_logo.webp.b64 > app/src/main/res/drawable-nodpi/launcher_logo.webp
+          file app/src/main/res/drawable-nodpi/launcher_logo.webp
       - name: Assemble Android test APK
         run: gradle --no-daemon assembleDebug
       - name: Verify APK package and debug signature
