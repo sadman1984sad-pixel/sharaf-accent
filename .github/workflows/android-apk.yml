@@ -21,9 +21,12 @@ jobs:
         run: |
           node --check app.js
           node --check curriculum-expanded.js
+          node --check culture-curriculum.js
+          node --check culture.js
           node tests/smoke-test.mjs
+          node tests/culture-test.mjs
           mkdir -p app/src/main/assets/www/assets
-          cp index.html app.js curriculum-expanded.js styles.css manifest.webmanifest app/src/main/assets/www/
+          cp index.html app.js curriculum-expanded.js culture-curriculum.js culture.js styles.css culture.css manifest.webmanifest app/src/main/assets/www/
           cp assets/icon.svg app/src/main/assets/www/assets/
       - name: Assemble Android test APK
         run: gradle --no-daemon assembleDebug
@@ -39,12 +42,12 @@ jobs:
           grep -F "package: name='com.sharafaccent.app'" /tmp/apk-badging.txt
           grep -F "sdkVersion:'23'" /tmp/apk-badging.txt
           grep -F "targetSdkVersion:'34'" /tmp/apk-badging.txt
-          grep -F "versionCode='5'" /tmp/apk-badging.txt
-          grep -F "versionName='0.5.0'" /tmp/apk-badging.txt
+          grep -F "versionCode='6'" /tmp/apk-badging.txt
+          grep -F "versionName='0.6.0'" /tmp/apk-badging.txt
           stat -c 'APK size: %s bytes' "$APK"
       - uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-Al-Alsun-0.5.0-debug-APK
+          name: Sharaf-Al-Alsun-0.6.0-debug-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
