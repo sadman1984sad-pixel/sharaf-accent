@@ -1,8 +1,8 @@
 {
   "name": "sharaf-accent",
-  "version": "0.9.7",
+  "version": "0.9.8",
   "private": true,
-  "description": "Comprehensive five-language learning platform with global dictionary, grammar exam skills, dialogues, translation and interactive stories",
+  "description": "Comprehensive five-language learning platform with global dictionary, exercise skills, language wonders, grammar, dialogues and translation",
   "scripts": {
     "start": "node server.mjs",
     "dev": "node server.mjs",
