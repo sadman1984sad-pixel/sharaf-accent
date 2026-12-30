@@ -1,4 +1,4 @@
-# شرف الألسن | Sharaf Al-Alsun 0.9.0
+# شرف الألسن | Sharaf Al-Alsun 0.9.1
 
 منصة عربية للتعلّم المتدرج للإنجليزية الأمريكية والفرنسية والتركية والألمانية، مع العربية لغةً للشرح والتحليل والمقارنة. الواجهة والبيانات التعليمية تعمل محلياً، ويعتمد النطق على محرك تحويل النص إلى كلام والأصوات المتاحة في الجهاز.
 
@@ -87,3 +87,10 @@ The Android workflow runs the existing curriculum suites and the new comprehensi
 - Android metadata is versionCode 9 / versionName 0.9.0.
 
 The Android workflow runs the previous curriculum checks plus the new Academy integration test before assembling and verifying a Debug APK. This remains a test-signed Debug build, not a production-signed release.
+
+
+## 0.9.1 — Mobile layout and launcher icon polish
+
+- Replaced the launcher raster foreground with a native vector mark for sharper rendering across Android launcher densities and adaptive icon masks.
+- Reworked the narrow-screen header into separate brand and controls rows so language, learning mode and theme controls remain visible without horizontal overlap.
+- Improved compact-screen spacing and bottom safe-area handling. Android metadata is versionCode 10 / versionName 0.9.1.
