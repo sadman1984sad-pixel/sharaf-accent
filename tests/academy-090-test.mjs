@@ -10,7 +10,7 @@ const window = {addEventListener(){}}, localStorage = {getItem(){return null;},s
 const context = {window,document,localStorage,Date,Math,JSON,Set,String,Array,Number,RegExp};
 for (const source of sources) vm.runInNewContext(source,context);
 const api = window.SharafAcademy;
-assert.equal(api.version,'0.9.2');
+assert.equal(api.version,'0.9.3');
 assert.ok(api.dialogueCount>=13);
 assert.ok(api.dialogueLines>=90);
 assert.ok(api.translationCount>=16);
