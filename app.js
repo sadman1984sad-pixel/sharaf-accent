@@ -190,7 +190,7 @@ function showRule(i){
  const article='تظهر قاعدة «'+esc(x[0])+'» في التواصل اليومي عندما نحتاج إلى التعبير بدقة عن المعنى المقصود. ابدأ بتحديد السياق، ثم اختر الصيغة المناسبة، وانتبه إلى ترتيب الكلمات والكلمات الدلالية. استخدم أمثلة الدرس لبناء فقرة مترابطة، وراجع كل جملة للتأكد من صحة التركيب.';
  const helper=lang==='en'?'Auxiliary verbs and signal words':'الأفعال المساعدة والكلمات الدلالية';
  $('grammarDetail').innerHTML='<span class="eyebrow">'+esc(langs[lang].name)+' · '+x[1]+'</span><h2>'+esc(x[0])+'</h2><p class="grammar-intro">'+esc(x[2])+'</p>'+
- '<h3>متى نستخدم هذه القاعدة؟</h3><p>'+esc(x[6]||x[2])+'</p>'+
+ '<h3>متى نستخدم القاعدة؟</h3><p>'+esc(x[6]||x[2])+'</p>'+
  '<h3>الصيغ الكاملة: الإثبات والنفي والسؤال</h3><div class="formula">'+esc(x[3])+'</div>'+
  '<h3>كل استخدام مع مثال مستقل</h3><div class="grammar-use-grid">'+useCards+'</div>'+
  '<h3>أمثلة مشروحة</h3>'+examples.map((v,j)=>'<div class="example"><b>مثال '+(j+1)+': </b>'+esc(v)+'</div>').join('')+
