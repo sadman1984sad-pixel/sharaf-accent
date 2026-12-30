@@ -1,11 +1,11 @@
 {
   "name": "sharaf-accent",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
-  "description": "Five-language learning platform with interactive stories, grammar storytelling, pronunciation, song-language analysis and podcasts",
+  "description": "Comprehensive five-language learning platform with expanded dialogues, grammar, professional translation and interactive stories",
   "scripts": {
     "start": "node server.mjs",
     "dev": "node server.mjs",
-    "test": "node tests/smoke-test.mjs && node tests/culture-test.mjs && node tests/story-world-test.mjs"
+    "test": "node tests/smoke-test.mjs && node tests/culture-test.mjs && node tests/story-world-test.mjs && node tests/comprehensive-expansion-test.mjs"
   }
 }
