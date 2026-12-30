@@ -1,4 +1,4 @@
-# شرف الألسن | Sharaf Al-Alsun 0.9.2
+# شرف الألسن | Sharaf Al-Alsun 0.9.5
 
 منصة عربية للتعلّم المتدرج للإنجليزية الأمريكية والفرنسية والتركية والألمانية، مع العربية لغةً للشرح والتحليل والمقارنة. الواجهة والبيانات التعليمية تعمل محلياً، ويعتمد النطق على محرك تحويل النص إلى كلام والأصوات المتاحة في الجهاز.
 
@@ -118,3 +118,15 @@ The Android workflow runs the previous curriculum checks plus the new Academy in
 - Expanded the team-project story from three to seven scenes with additional plot development, child-friendly vocabulary and interactive objects in five languages.
 - The in-app radio mini-player now has an explicit hide control, can be dragged around the screen, and starts above the bottom navigation area.
 - Android metadata is versionCode 12 / versionName 0.9.3. The build remains a test-signed Debug APK.
+
+
+## 0.9.5 — Smart Teacher & Guided Practice
+
+- Added a dedicated **Smart Teacher** area integrated into the home learning paths.
+- Added 58 guided English grammar exercises across 17 families: all major verb tenses, prepositions, articles, pronouns, countable/uncountable nouns, comparison, adverbs, negation and questions, passive voice, conditionals, modals, reported speech, connectors, relative clauses, possessives, word order and error detection.
+- Every multiple-choice exercise teaches a reasoning path: identify time/context clues, interpret the sentence, apply the grammar pattern, then compare why each distractor is unsuitable.
+- Added child mode focused on A1–A2, learner and advanced modes, practice sessions, hints, XP, streaks, local progress, mastery snapshots and a review queue for mistakes.
+- Added 10 Arabic-to-target-language translation exercises with English, French, Turkish and German model versions, phrase breakdowns and language-specific structure notes.
+- Translation comparison shows lexical overlap as a limited study aid only; it is not semantic grading and does not claim to judge every valid alternative translation.
+- Smart Teacher data, progress and exercises are stored locally. The new JavaScript and stylesheet are included in the Android WebView bundle and Service Worker offline cache.
+- Android metadata is versionCode 14 / versionName 0.9.5. The APK workflow produces a debug test APK, not a production-signed release.
