@@ -134,3 +134,13 @@ body.light{--bg:#F7F6FA;--panel:#FFFFFF;--panel2:#F0EDF6;--text:#211832;--muted:
  .translation-practice{padding:15px}
  .bottom-nav button small{font-size:9px}
 }
+
+.spoken-translation{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:14px;border:1px solid #9B78C9;border-radius:13px;background:#241936}
+.spoken-translation small{font-weight:800;color:#D7BDF6}
+.spoken-translation p{font-size:17px;font-weight:700;color:#fff;margin:5px 0 0}
+.spoken-translation .secondary-btn{flex:0 0 auto;background:#3d2a59;border-color:#8D6AB4;color:#fff}
+.light .spoken-translation{background:#F0EAF7;border-color:#CBB8E1}
+.light .spoken-translation small{color:#5E3294}
+.light .spoken-translation p{color:#211832}
+.light .spoken-translation .secondary-btn{background:#6426A8;color:#fff;border-color:#6426A8}
+@media(max-width:560px){.spoken-translation{align-items:flex-start;flex-direction:column}.spoken-translation .secondary-btn{width:100%}}
