@@ -109,3 +109,12 @@ The Android workflow runs the previous curriculum checks plus the new Academy in
 - Added four illustrated, three-scene multilingual stories covering a new school, rooftop garden, lost property, and science fair.
 - Added five language-specific radio stations alongside dialogue, story, and culture channels. Episode language mapping now follows the exact five-language dialogue column order, and radio rendering remains in-app when the global language changes.
 - The persistent mini-player appears only after playback starts; new dialogue and radio assets remain in the offline cache.
+
+
+## 0.9.3 — Approved launcher identity, story translations and radio dock
+
+- Android adaptive launcher icon now uses the approved Sharaf Al-Alsun artwork instead of the temporary three-stroke vector mark.
+- Children's story scenes expose Arabic and French translations alongside the selected learning language.
+- Expanded the team-project story from three to seven scenes with additional plot development, child-friendly vocabulary and interactive objects in five languages.
+- The in-app radio mini-player now has an explicit hide control, can be dragged around the screen, and starts above the bottom navigation area.
+- Android metadata is versionCode 12 / versionName 0.9.3. The build remains a test-signed Debug APK.
