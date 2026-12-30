@@ -6,7 +6,7 @@ const [curriculumSource,baseCurriculumSource,ui,html,css,sw,workflow,packageText
 ]);
 const sandbox={window:{}};vm.runInNewContext(curriculumSource,sandbox);vm.runInNewContext(baseCurriculumSource,sandbox);vm.runInNewContext(await readFile('story-world-expansion-080.js','utf8'),sandbox);vm.runInNewContext(contentExpansion,sandbox);vm.runInNewContext(storyExpansion093,sandbox);const d=sandbox.window.SharafStoryWorldCurriculum;
 assert.ok(d,'story-world curriculum loads');assert.equal(d.version,'0.8.0');assert.deepEqual(Array.from(d.languages).sort(),['ar','de','en','fr','tr']);
-assert.ok(d.prepositions.length>=10);assert.ok(d.verbs.length>=8);assert.ok(d.phrasal.length>=8);assert.ok(d.stories.length>=4);assert.ok(d.history.length>=6);assert.ok(d.idioms.length>=8);assert.ok(d.pronunciation.length>=5);
+const project=d.stories.find(x=>x.id==='team-project');assert.ok(project&&project.scenes.length>=7,'team project must be expanded to a seven-scene story');for(const scene of project.scenes)assert.ok(scene.text.ar&&scene.text.fr,'each project scene needs Arabic and French translations');assert.ok(d.prepositions.length>=10);assert.ok(d.verbs.length>=8);assert.ok(d.phrasal.length>=8);assert.ok(d.stories.length>=4);assert.ok(d.history.length>=6);assert.ok(d.idioms.length>=8);assert.ok(d.pronunciation.length>=5);
 for(const x of d.prepositions){for(const k of ['word','title','meaning','story','example','tip'])for(const l of d.languages)assert.ok(String(x[k]?.[l]||'').length>0,x.id+' '+k+' '+l);assert.ok(x.objects.length>=3)}
 for(const x of d.verbs){for(const k of ['word','forms','story','example','tip'])for(const l of d.languages)assert.ok(String(x[k]?.[l]||'').length>(k==='word'?0:2),x.id+' '+k+' '+l)}
 for(const x of d.phrasal){for(const k of ['equiv','story','tip'])for(const l of d.languages)assert.ok(String(x[k]?.[l]||'').length>2,x.id+' '+k+' '+l)}
@@ -19,12 +19,12 @@ for(const x of d.regions)for(const k of ['title','note'])for(const l of d.langua
 for(const x of d.questions)for(const k of ['q','why'])for(const l of d.languages)assert.ok(String(x[k]?.[l]||'').length>5,'quiz '+l);
 for(const id of ['storyworld','kids-stories','history','podcast','song-lab','idioms','pronunciation','detective','language-world','language-notebook'])assert.ok(html.includes('id="view-'+id+'"'),'page '+id);
 for(const id of ['learningLanguage','storyWorldContent','kidsStoryContent','historyContent','podcastContent','songLabContent','idiomsContent','pronunciationContent','detectiveContent','regionsContent','notebookContent'])assert.ok(html.includes('id="'+id+'"'),'container '+id);
-assert.ok(html.includes('story-world-curriculum.js')&&html.includes('story-world-expansion-080.js')&&html.includes('story-world.js')&&html.includes('story-world.css'));
+assert.ok(html.includes('story-world-curriculum.js')&&html.includes('story-world-expansion-080.js')&&html.includes('story-world-expansion-093.js')&&html.includes('story-world.js')&&html.includes('story-world.css'));
 assert.ok(html.includes('data-nav="kids-stories"')&&html.includes('data-nav="song-lab"'));
 assert.ok(ui.includes('AndroidTTS')&&ui.includes('speechSynthesis')&&ui.includes('sharaf-learning-language'));
 assert.ok(ui.includes('data-story-object')&&ui.includes('data-scene-next')&&ui.includes('data-analyze-song'));
 assert.ok(css.length>5000&&css.includes('.sw-story-translations')&&css.includes('.sw-story-player')&&css.includes('@media(max-width:560px)'));
 assert.ok(sw.includes('v0.9.3')&&sw.includes('story-world-curriculum.js')&&sw.includes('story-world-expansion-080.js')&&sw.includes('story-world.js')&&sw.includes('story-world.css'));
 assert.ok(workflow.includes('node --check story-world.js')&&workflow.includes('node tests/story-world-test.mjs')&&workflow.includes('story-world-curriculum.js')&&workflow.includes('story-world.js')&&workflow.includes('Sharaf-Al-Alsun-0.9.3-debug-APK'));
-assert.equal(JSON.parse(packageText).version,'0.9.3');assert.ok(gradle.includes('versionCode 11')&&gradle.includes("versionName '0.9.3'"));assert.ok(app.includes("version:'0.9.3'"));
+assert.equal(JSON.parse(packageText).version,'0.9.3');assert.ok(gradle.includes('versionCode 12')&&gradle.includes("versionName '0.9.3'"));assert.ok(app.includes("version:'0.9.3'"));
 console.log('Sharaf Al-Alsun 0.8.0 story world tests passed:',JSON.stringify({prepositions:d.prepositions.length,verbs:d.verbs.length,phrasal:d.phrasal.length,stories:d.stories.length,history:d.history.length,idioms:d.idioms.length,podcasts:Object.fromEntries(Object.entries(d.podcasts).map(([k,v])=>[k,v.length]))}));
