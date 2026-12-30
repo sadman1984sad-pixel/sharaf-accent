@@ -37,7 +37,7 @@ assert.ok(ui.includes('data-culture-back')&&ui.includes('الدرس السابق
 assert.ok(ui.includes('history.pushState')&&ui.includes("addEventListener('popstate'"),'browser and Android history');
 assert.ok(ui.includes('sharaf-culture-favorites'),'offline favorites');
 assert.ok(css.length>7000&&css.includes('.culture-grid')&&css.includes('@media(max-width:560px)')&&css.includes('.light .culture-card'),'responsive culture styling');
-assert.ok(sw.includes('v0.9.8')&&sw.includes('culture-curriculum.js')&&sw.includes('culture.js')&&sw.includes('culture.css'),'offline service worker cache');
+assert.ok(sw.includes('v1.0.0')&&sw.includes('culture-curriculum.js')&&sw.includes('culture.js')&&sw.includes('culture.css'),'offline service worker cache');
 assert.ok(workflow.includes('node tests/culture-test.mjs'),'CI runs culture curriculum tests');
 assert.ok(workflow.includes('cp index.html')&&['culture-curriculum.js','culture.js','culture.css'].every(name=>workflow.includes(name)),'Android packages all culture assets');
 assert.ok(java.includes('speakWithRate')&&java.includes('setSpeechRate'),'Android variable speech rate bridge');
