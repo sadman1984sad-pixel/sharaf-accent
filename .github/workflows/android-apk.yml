@@ -39,6 +39,8 @@ jobs:
           grep -F "package: name='com.sharafaccent.app'" /tmp/apk-badging.txt
           grep -F "sdkVersion:'23'" /tmp/apk-badging.txt
           grep -F "targetSdkVersion:'34'" /tmp/apk-badging.txt
+          grep -F "versionCode='5'" /tmp/apk-badging.txt
+          grep -F "versionName='0.5.0'" /tmp/apk-badging.txt
           stat -c 'APK size: %s bytes' "$APK"
       - uses: actions/upload-artifact@v4
         with:
