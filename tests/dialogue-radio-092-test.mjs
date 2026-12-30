@@ -35,4 +35,8 @@ assert.ok(radio.includes('window.AndroidTTS.stop()'), 'radio stop must stop nati
 assert.ok(radio.includes('speakWithRate'), 'Android narration must respect playback speed');
 assert.ok(radio.includes('radioDockClose') && radio.includes('dockDismissed'), 'mini-player must have a hide control');
 assert.ok(radio.includes("pointerdown") && radio.includes("pointermove"), 'mini-player must be draggable');
+assert.ok(radio.includes('radio-transcript-toggle') && radio.includes('radioTranscriptBody'), 'podcast transcript must be hideable');
+assert.ok(radio.includes('data-radio-line') && radio.includes('highlightSegment'), 'podcast must highlight the active transcript segment');
+assert.ok(radio.includes('speakRadioSegment') && radio.includes('SharafRadioNativeDone'), 'Android TTS must advance synchronized transcript segments on completion');
+assert.ok(radio.includes('value="0.8"') && radio.includes('value="1"'), 'podcast provides slow and natural playback speeds');
 console.log('0.9.2 extended dialogues, story world, and radio station checks passed');
