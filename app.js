@@ -285,8 +285,41 @@ $('showTranslationAnswer').onclick=()=>{
 };
 renderTranslationTechniques();renderTranslation();
 let qs=[],qi=0,score=0,answered=false;
-function newQuiz(){qs=words.slice().sort(()=>Math.random()-.5).slice(0,5);qi=0;score=0;renderQuiz()}
-function renderQuiz(){if(!qs.length)newQuiz();if(qi>=5){$('quizCard').innerHTML='<div class="eyebrow">اكتمل الاختبار</div><h2>نتيجتك '+score+' من 5</h2><p class="muted">أحسنت، كرر التدريب لتثبيت الكلمات.</p><button class="primary-btn" id="retry">إعادة الاختبار</button>';$('retry').onclick=newQuiz;return}let w=qs[qi],opts=[w,...words.filter(x=>x.id!==w.id).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);answered=false;$('quizCard').innerHTML='<div class="eyebrow">السؤال '+(qi+1)+' من 5</div><div class="word-emoji">'+w.icon+'</div><h2>ما ترجمة هذه الكلمة؟</h2><p class="muted">اختر المعنى باللغة '+langs[target].name+'</p><div class="quiz-options">'+opts.map(o=>'<button class="quiz-option" data-answer="'+o.id+'">'+esc(o[target])+'</button>').join('')+'</div><p id="feedback" class="muted"></p><button class="primary-btn" id="next" disabled>السؤال التالي ←</button>';$('quizCard').querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;let ok=+b.dataset.answer===w.id;if(ok)score++;b.classList.add(ok?'correct':'wrong');if(!ok)$('quizCard').querySelector('[data-answer="'+w.id+'"]').classList.add('correct');$('feedback').textContent=ok?'إجابة صحيحة!':'الإجابة الصحيحة: '+w[target];$('next').disabled=false});$('next').onclick=()=>{qi++;renderQuiz()}}
+function shuffled(list){return list.slice().sort(()=>Math.random()-.5)}
+function makeQuestion(prompt,correct,distractors,explanation){
+ const unique=[...new Set([correct,...distractors].filter(Boolean))];
+ const chosen=[correct,...shuffled(unique.filter(x=>x!==correct)).slice(0,3)];
+ const options=shuffled(chosen);
+ return {prompt,options,correctIndex:options.indexOf(correct),explanation};
+}
+function buildQuizPool(){
+ const mode=$('quizType')?.value||'vocab';
+ if(mode==='grammar'){
+  const language=$('quizLanguage')?.value||'en',rows=grammar[language]||grammar.en;
+  return rows.map(row=>makeQuestion('اختر الصيغة أو التركيب الصحيح لقاعدة: '+row[0],row[3],rows.filter(x=>x!==row).map(x=>x[3]),row[6]+' مثال: '+row[4]));
+ }
+ if(mode==='translation'){
+  let language=$('quizLanguage')?.value||'en';if(language==='ar')language='en';
+  return translationExamples.map(item=>makeQuestion('ترجم إلى '+translationLanguageNames[language]+': «'+item.source+'»',item.translations[language],translationExamples.filter(x=>x!==item).map(x=>x.translations[language]),'راجع تحليل الكلمات وخطوات إعادة البناء. '+item.steps[language].map(x=>x[0]).join(' → ')));
+ }
+ return words.map(w=>makeQuestion('ما ترجمة «'+w.ar+'» إلى '+langs[target].name+'؟',w[target],words.filter(x=>x.id!==w.id).map(x=>x[target]),'المفردة: '+w.ar+' · '+w.en+' · '+w.fr+' · '+w.tr+' · '+w.de));
+}
+function newQuiz(){qs=shuffled(buildQuizPool()).slice(0,5);qi=0;score=0;renderQuiz()}
+function renderQuiz(){
+ if(!qs.length){$('quizCard').innerHTML='<p class="muted">لا توجد أسئلة كافية لهذا المسار بعد.</p>';return}
+ if(qi>=qs.length){$('quizCard').innerHTML='<div class="eyebrow">اكتمل الاختبار</div><h2>نتيجتك '+score+' من '+qs.length+'</h2><p class="muted">'+(score===qs.length?'إتقان ممتاز!':'أعد مراجعة الإجابات ثم جرّب مجموعة جديدة.')+'</p><button class="primary-btn" id="retry">اختبار جديد</button>';$('retry').onclick=newQuiz;return}
+ const q=qs[qi];answered=false;
+ $('quizCard').innerHTML='<div class="eyebrow">السؤال '+(qi+1)+' من '+qs.length+'</div><div class="quiz-progress"><span style="width:'+((qi/qs.length)*100)+'%"></span></div><h2>'+esc(q.prompt)+'</h2><div class="quiz-options">'+q.options.map((option,i)=>'<button class="quiz-option" data-answer="'+i+'">'+esc(option)+'</button>').join('')+'</div><div id="feedback" class="muted" aria-live="polite"></div><button class="primary-btn" id="next" disabled>السؤال التالي ←</button>';
+ $('quizCard').querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{
+  if(answered)return;answered=true;const correct=+b.dataset.answer===q.correctIndex;if(correct)score++;
+  b.classList.add(correct?'correct':'wrong');
+  if(!correct)$('quizCard').querySelector('[data-answer="'+q.correctIndex+'"]').classList.add('correct');
+  $('feedback').innerHTML=(correct?'<b>إجابة صحيحة.</b> ':'<b>ليست الإجابة الصحيحة.</b> ')+esc(q.explanation);
+  $('next').disabled=false;
+ });
+ $('next').onclick=()=>{qi++;renderQuiz()};
+}
+$('quizType').onchange=newQuiz;$('quizLanguage').onchange=newQuiz;
 $('themeToggle').onclick=()=>{document.body.classList.toggle('light');localStorage.setItem('sharaf-theme',document.body.classList.contains('light')?'light':'dark')};if(localStorage.getItem('sharaf-theme')==='light')document.body.classList.add('light');
 $('modeToggle').onclick=()=>{mode=mode==='adult'?'child':'adult';$('modeName').textContent=mode==='adult'?'الكبار':'الأطفال';toast(mode==='adult'?'تم تفعيل مسار الكبار':'تم تفعيل مسار الأطفال')};$('modeToggle').addEventListener('click',()=>document.body.classList.toggle('child-mode'));
 cards('homeWords',words.slice(0,5));renderWords();renderDialog();renderGrammar();newQuiz();
