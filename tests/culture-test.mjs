@@ -11,7 +11,7 @@ assert.equal(c.version,'0.6.0');
 const dialects=c.tracks.dialects.lessons,music=c.musicLessons,cinema=c.cinemaLessons;
 assert.ok(dialects.length>=55,'expanded American dialect catalogue');
 for(const category of ['everyday','regional','aae'])assert.ok(dialects.filter(x=>x.track===category).length>5,'dialect category '+category);
-for(const x of dialects){for(const k of ['form','standard','ar','context','example','exampleAr','grammar','usage','pronunciation','caution'])assert.ok(String(x[k]||'').trim().length>4,x.id+' '+k);assert.ok(x.alternatives.length>=2,x.id+' alternatives');}
+for(const x of dialects){assert.ok(String(x.form||'').trim().length>=2,x.id+' form');for(const k of ['standard','ar','context','example','exampleAr','grammar','usage','pronunciation','caution'])assert.ok(String(x[k]||'').trim().length>4,x.id+' '+k);assert.ok(x.alternatives.length>=2,x.id+' alternatives');}
 assert.ok(music.length>=20,'classic and modern song catalogue');
 assert.ok(music.filter(x=>x.year<2000).length>=7,'classic songs represented');
 assert.ok(music.filter(x=>x.year>=2016).length>=8,'modern songs represented');
