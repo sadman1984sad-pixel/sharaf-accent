@@ -24,7 +24,7 @@ assert.ok(html.includes('data-nav="kids-stories"')&&html.includes('data-nav="son
 assert.ok(ui.includes('AndroidTTS')&&ui.includes('speechSynthesis')&&ui.includes('sharaf-learning-language'));
 assert.ok(ui.includes('data-story-object')&&ui.includes('data-scene-next')&&ui.includes('data-analyze-song'));
 assert.ok(css.length>5000&&css.includes('.sw-story-player')&&css.includes('@media(max-width:560px)'));
-assert.ok(sw.includes('v0.9.0')&&sw.includes('story-world-curriculum.js')&&sw.includes('story-world-expansion-080.js')&&sw.includes('story-world.js')&&sw.includes('story-world.css'));
+assert.ok(sw.includes('v0.9.2')&&sw.includes('story-world-curriculum.js')&&sw.includes('story-world-expansion-080.js')&&sw.includes('story-world.js')&&sw.includes('story-world.css'));
 assert.ok(workflow.includes('node --check story-world.js')&&workflow.includes('node tests/story-world-test.mjs')&&workflow.includes('story-world-curriculum.js story-world-expansion-080.js story-world.js')&&workflow.includes('Sharaf-Al-Alsun-0.9.0-debug-APK'));
 assert.equal(JSON.parse(packageText).version,'0.9.0');assert.ok(gradle.includes('versionCode 9')&&gradle.includes("versionName '0.9.0'"));assert.ok(app.includes("version:'0.9.0'"));
 console.log('Sharaf Al-Alsun 0.8.0 story world tests passed:',JSON.stringify({prepositions:d.prepositions.length,verbs:d.verbs.length,phrasal:d.phrasal.length,stories:d.stories.length,history:d.history.length,idioms:d.idioms.length,podcasts:Object.fromEntries(Object.entries(d.podcasts).map(([k,v])=>[k,v.length]))}));
