@@ -42,8 +42,9 @@ jobs:
           cp assets/icon.svg assets/sharaf-al-alsun-icon.webp app/src/main/assets/www/assets/
       - name: Prepare approved Android launcher artwork
         run: |
-          mkdir -p app/src/main/res/drawable-nodpi
-          base64 --decode app/src/main/res/drawable-nodpi/launcher_logo.webp.b64 > app/src/main/res/drawable-nodpi/launcher_logo.webp
+          mkdir -p app/src/main/assets app/src/main/res/drawable-nodpi
+          mv app/src/main/res/drawable-nodpi/launcher_logo.webp.b64 app/src/main/assets/launcher_logo.webp.b64
+          base64 --decode app/src/main/assets/launcher_logo.webp.b64 > app/src/main/res/drawable-nodpi/launcher_logo.webp
           file app/src/main/res/drawable-nodpi/launcher_logo.webp
       - name: Assemble Android test APK
         run: gradle --no-daemon assembleDebug
