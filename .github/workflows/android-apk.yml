@@ -21,15 +21,18 @@ jobs:
         run: |
           node --check app.js
           node --check curriculum-expanded.js
+          node --check curriculum-080.js
           node --check culture-curriculum.js
           node --check culture.js
           node --check story-world-curriculum.js
+          node --check story-world-expansion-080.js
           node --check story-world.js
           node tests/smoke-test.mjs
           node tests/culture-test.mjs
           node tests/story-world-test.mjs
+          node tests/comprehensive-expansion-test.mjs
           mkdir -p app/src/main/assets/www/assets
-          cp index.html app.js curriculum-expanded.js culture-curriculum.js culture.js story-world-curriculum.js story-world.js styles.css culture.css story-world.css manifest.webmanifest app/src/main/assets/www/
+          cp index.html app.js curriculum-expanded.js curriculum-080.js culture-curriculum.js culture.js story-world-curriculum.js story-world-expansion-080.js story-world.js styles.css culture.css story-world.css manifest.webmanifest app/src/main/assets/www/
           cp assets/icon.svg app/src/main/assets/www/assets/
       - name: Assemble Android test APK
         run: gradle --no-daemon assembleDebug
@@ -45,12 +48,12 @@ jobs:
           grep -F "package: name='com.sharafaccent.app'" /tmp/apk-badging.txt
           grep -F "sdkVersion:'23'" /tmp/apk-badging.txt
           grep -F "targetSdkVersion:'34'" /tmp/apk-badging.txt
-          grep -F "versionCode='7'" /tmp/apk-badging.txt
-          grep -F "versionName='0.7.0'" /tmp/apk-badging.txt
+          grep -F "versionCode='8'" /tmp/apk-badging.txt
+          grep -F "versionName='0.8.0'" /tmp/apk-badging.txt
           stat -c 'APK size: %s bytes' "$APK"
       - uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-Al-Alsun-0.7.0-debug-APK
+          name: Sharaf-Al-Alsun-0.8.0-debug-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14

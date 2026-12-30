@@ -1,4 +1,4 @@
-# شرف الألسن | Sharaf Al-Alsun 0.7.0
+# شرف الألسن | Sharaf Al-Alsun 0.8.0
 
 منصة عربية للتعلّم المتدرج للإنجليزية الأمريكية والفرنسية والتركية والألمانية، مع العربية لغةً للشرح والتحليل والمقارنة. الواجهة والبيانات التعليمية تعمل محلياً، ويعتمد النطق على محرك تحويل النص إلى كلام والأصوات المتاحة في الجهاز.
 
@@ -62,3 +62,15 @@
 - Added a global learning-language selector for Arabic, English, French, Turkish and German; new learning sections and compatible existing learning controls follow the chosen language.
 - New story curriculum and interface are bundled in the Android WebView and cached for offline access. External podcast and song search sources require internet access.
 - Android metadata is versionCode 7 / versionName 0.7.0. The APK workflow produces a debug test APK, not a production-signed release.
+
+
+## 0.8.0 — Comprehensive Learning Expansion
+
+- Added a broad multilingual vocabulary pack for work, customer service, finance, technology, education, travel, health, accommodation, shopping and daily life.
+- Expanded all seven core conversation pathways: café, restaurant, street and transport, clinic reception, shopping, hotel and airport. New turns cover accessibility, delayed service, dietary needs, exchanges, room access, connecting flights and lost luggage, with further role-play and comprehension prompts.
+- Added professional translation lessons for meetings, polite disagreement, refunds, rescheduling appointments and explaining service interruptions. Every lesson includes four target-language versions, phrase analysis, literal structure, pronunciation guidance, sentence assembly and natural alternatives.
+- Added grammar lessons in English, Arabic, French, Turkish and German, including passive voice, conditionals, the French passé composé and pronouns, Turkish vowel harmony and reported past, German cases and separable verbs, and Arabic grammatical operators.
+- Expanded the story world with new verbs, phrasal verbs, four multilingual stories, idioms, pronunciation contrasts, regional comparisons and detective questions.
+- Updated offline caching and Android packaging. Android metadata is versionCode 8 / versionName 0.8.0.
+
+The Android workflow runs the existing curriculum suites and the new comprehensive expansion checks before building and verifying a Debug APK. This remains a test-signed Debug build, not a production-signed release.
