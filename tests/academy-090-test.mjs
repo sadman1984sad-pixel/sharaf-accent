@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 const read = p => readFile(new URL('../'+p, import.meta.url), 'utf8');
-const sources = await Promise.all(['curriculum-expanded.js','curriculum-080.js','story-world-curriculum.js','story-world-expansion-080.js','academy-090.js'].map(read));
+const sources = await Promise.all(['curriculum-expanded.js','curriculum-080.js','story-world-curriculum.js','story-world-expansion-080.js','content-expansion-092.js','academy-090.js'].map(read));
 const elements = new Map();
 const fake = id => { if (!elements.has(id)) elements.set(id, {id,value:'en',innerHTML:'',classList:{contains:()=>false,add(){},remove(){}},addEventListener(){},querySelectorAll(){return []},querySelector(){return null}}); return elements.get(id); };
 const document = {getElementById(id){return ['view-academy','academyPanel','learningLanguage','toast'].includes(id)?fake(id):null;},addEventListener(){},querySelectorAll(){return [];}};
