@@ -35,3 +35,12 @@ AI tutoring, OCR, AI exercise solving, speech scoring, cloud sync, user accounts
 3. Add camera capture, OCR and step-by-step explanations.
 4. Add secure AI tutor and pronunciation assessment.
 5. Add optional accounts/cloud sync only if needed.
+
+
+## Professional Translation Academy
+- A dedicated in-app section for translation learning, not only one-click text conversion.
+- Practice source examples in Modern Standard Arabic and Levantine colloquial Arabic, translated into English, French, Turkish and German.
+- Explain each Arabic token, attached pronouns and particles by grammatical role, context and target-language equivalent.
+- Show literal analytical rendering as a learning aid, sentence assembly steps, natural target-language phrasing, alternatives and device speech playback.
+- Provide a technique library covering context, grammar, particles, word order, idioms, spoken tone and editing.
+- Include a practice field that compares visible word overlap only; it is explicitly not presented as a semantic or AI translation-quality evaluation.
