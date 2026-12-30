@@ -737,7 +737,8 @@ pronunciation:{en:'ذير إز نو نيد تُ رَش، تيك يور تايم'
 tokens:[
 ['ما في داعي','لا داعي','تعبير نفي الحاجة','تعبير اصطلاحي، لا يترجم بكلمة need منفردة دائماً.','there is no need','il n’y a pas besoin','gerek yok','du musst nicht'],
 ['تستعجل','تستعجل','فعل','المعنى rush/hurry/se dépêcher/acele etmek.','to rush','se dépêcher','acele etmek','sich beeilen'],
-['الاستعجال','الـ + استعجال','مصدر معرف','اسم المصدر يوضح معنى الفعل تستعجل ويكشف أن التعبير العربي لا يحتاج مقابلاً حرفياً.','rushing','le fait de se dépêcher','acele etmek','die Eile'],\n['خذ وقتك','خذ + وقت + ك','أمر اصطلاحي','التعبير الطبيعي هو take your time / prenez votre temps.','take your time','prenez votre temps','zamanını al','lass dir Zeit']],
+['الاستعجال','الـ + استعجال','مصدر معرف','اسم المصدر يوضح معنى الفعل تستعجل ويكشف أن التعبير العربي لا يحتاج مقابلاً حرفياً.','rushing','le fait de se dépêcher','acele etmek','die Eile'],
+['خذ وقتك','خذ + وقت + ك','أمر اصطلاحي','التعبير الطبيعي هو take your time / prenez votre temps.','take your time','prenez votre temps','zamanını al','lass dir Zeit']],
 steps:{en:[['There is no need','نستخدم تركيب وجود مع no need.'],['to rush','to + مصدر يحدد الشيء غير اللازم.'],['Take your time','تعبير اصطلاحي لا يعني حمل الوقت حرفياً.']],fr:[['Il n’y a pas besoin','تركيب وجود ونفي ثابت.'],['de se dépêcher','de + فعل انعكاسي.'],['Prenez votre temps','صيغة احترام/جمع.']],tr:[['Acele etmene','فعل acele etmek مع صيغة المصدر المضاف.'],['gerek yok','تعبير ثابت بمعنى لا حاجة.'],['Zamanını al','تعبير عامي/طبيعي يشجع على التمهل.']],de:[['Du musst dich nicht beeilen','Modalverb مع ضمير انعكاسي.'],['Lass dir Zeit','Dativ dir ضمن العبارة الطبيعية.']]},
 alternatives:{en:['No hurry at all. We can wait.'],fr:['Rien ne presse, nous pouvons attendre.'],tr:['Hiç acele etme, bekleyebiliriz.'],de:['Keine Eile, wir können warten.']}
 },
