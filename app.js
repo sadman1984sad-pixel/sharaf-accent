@@ -281,5 +281,5 @@ function renderQuiz(){if(!qs.length)newQuiz();if(qi>=5){$('quizCard').innerHTML=
 $('themeToggle').onclick=()=>{document.body.classList.toggle('light');localStorage.setItem('sharaf-theme',document.body.classList.contains('light')?'light':'dark')};if(localStorage.getItem('sharaf-theme')==='light')document.body.classList.add('light');
 $('modeToggle').onclick=()=>{mode=mode==='adult'?'child':'adult';$('modeName').textContent=mode==='adult'?'الكبار':'الأطفال';toast(mode==='adult'?'تم تفعيل مسار الكبار':'تم تفعيل مسار الأطفال')};$('modeToggle').addEventListener('click',()=>document.body.classList.toggle('child-mode'));
 cards('homeWords',words.slice(0,5));renderWords();renderDialog();renderGrammar();newQuiz();
-window.SharafAccent={version:'0.1.0',wordCount:words.length,languageCount:Object.keys(langs).length};
+window.SharafAccent={version:'0.3.0',wordCount:words.length,languageCount:Object.keys(langs).length};
 })();
