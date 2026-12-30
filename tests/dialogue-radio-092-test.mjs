@@ -11,6 +11,7 @@ const storyWorld = { stories: [] };
 const window = { SharafExpandedCurriculum: curriculum, SharafStoryWorldCurriculum: storyWorld };
 vm.runInNewContext(storyBase, { window, Math, String, Object, Array });
 vm.runInNewContext(storyExpansion080, { window, Math, String, Object, Array });
+const loadedStoryWorld = window.SharafStoryWorldCurriculum;
 vm.runInNewContext(content, { window, Math, String, Object, Array });
 vm.runInNewContext(storyExpansion, { window, Math, String, Object, Array });
 const expected = ['rental','delivery','school','conference','community','library'];
@@ -23,12 +24,12 @@ for (const key of expected) {
   assert.ok(dialogue.vocab.length >= 3, 'dialogue vocabulary missing: ' + key);
 }
 for (const id of ['first-day-school','green-rooftop','lost-and-found','science-fair']) {
-  const story = storyWorld.stories.find(item => item.id === id);
+  const story = loadedStoryWorld.stories.find(item => item.id === id);
   assert.ok(story, 'missing story: ' + id);
   assert.ok(story.scenes.length >= 3, 'story needs multiple scenes: ' + id);
   assert.ok(story.scenes.every(scene => scene.items?.length), 'story scene items missing: ' + id);
 }
-const project = storyWorld.stories.find(item => item.id === 'team-project');
+const project = loadedStoryWorld.stories.find(item => item.id === 'team-project');
 assert.ok(project && project.scenes.length >= 6, 'long story should contain six scenes');
 assert.ok(project.scenes.every(scene => scene.text.ar && scene.text.fr), 'each long-story scene must include Arabic and French');
 assert.ok(!radio.includes('window.location') && !radio.includes('<a href='), 'podcast channels must not navigate outside the app');
