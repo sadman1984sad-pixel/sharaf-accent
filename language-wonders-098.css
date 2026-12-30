@@ -1,0 +1,23 @@
+/* Sharaf Al-Alsun — Language Wonders Museum */
+.wonders-hero{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;background:radial-gradient(circle at 10% 20%,#5c3d9a55,transparent 42%),linear-gradient(115deg,var(--panel),#1b214a)}
+.wonders-hero h2{margin:5px 0;font-size:22px}.wonders-hero p{margin:0;color:var(--muted);line-height:1.8}.wonders-hero .primary-btn{flex-shrink:0}
+.wonders-filters{margin-bottom:14px}.wonders-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:15px 2px}
+.wonder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:13px;margin-bottom:28px}
+.wonder-card{padding:15px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.wonder-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wonder-lang{display:inline-flex;padding:4px 9px;background:#6b53a733;color:var(--gold);border-radius:999px;font-size:11px;font-weight:800}
+.wonder-kind,.wonder-category{color:var(--muted);font-size:10px}
+.wonder-category{letter-spacing:.2px}
+.wonder-card h3{font-size:17px;line-height:1.5;margin:0;color:var(--text)}
+.wonder-card>p{font-size:13px;line-height:1.9;color:var(--muted);margin:0}
+.wonder-example{padding:11px 12px;border:1px solid var(--line);border-inline-start:3px solid var(--violet);background:var(--panel2);border-radius:10px;display:flex;flex-direction:column;gap:5px;line-height:1.8;overflow-wrap:anywhere}
+.wonder-example b{font-size:11px;color:var(--gold)}.wonder-example span{font-size:13px;direction:auto}
+.wonder-card details{border-top:1px solid var(--line);padding-top:8px}
+.wonder-card summary{cursor:pointer;color:var(--gold);font-size:12px;font-weight:750}
+.wonder-card details p{font-size:12px;line-height:1.9;color:var(--muted);margin:8px 0}
+.wonder-card details a{font-size:12px;color:var(--violet);text-decoration:none}
+.wonder-card-actions{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+.wonder-card-actions button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:7px 10px;font-size:11px}
+.light .wonders-hero{background:linear-gradient(115deg,#fff,#f0eaff)}
+.light .wonder-lang{background:#efe7ff;color:#60399b}
+@media(max-width:600px){.wonders-hero{align-items:flex-start;flex-direction:column;padding:15px}.wonders-hero .primary-btn{width:100%}.wonder-grid{grid-template-columns:1fr}.wonders-toolbar{align-items:flex-start;flex-direction:column}}
