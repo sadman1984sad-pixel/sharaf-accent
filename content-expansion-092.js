@@ -49,6 +49,21 @@ support:{stages:['وصف المشكلة','جمع المعلومات','تجربة
 ]}
 };
 Object.assign(C.dialogueExtensions,D);
+const sharedVocab=[
+['appointment','موعد','appointment','rendez-vous','randevu','Termin'],
+['document','وثيقة','document','document','belge','Dokument'],
+['schedule','جدول','schedule','planning','program','Zeitplan'],
+['confirm','يؤكد','confirm','confirmer','onaylamak','bestätigen'],
+['request','طلب','request','demande','talep','Anfrage'],
+['available','متاح','available','disponible','mevcut','verfügbar'],
+['details','تفاصيل','details','détails','ayrıntılar','Einzelheiten'],
+['problem','مشكلة','problem','problème','sorun','Problem'],
+['solution','حل','solution','solution','çözüm','Lösung'],
+['deadline','موعد نهائي','deadline','date limite','son tarih','Frist'],
+['explain','يشرح','explain','expliquer','açıklamak','erklären'],
+['contact','يتواصل','contact','contacter','iletişim kurmak','kontaktieren']
+];
+for(const key of Object.keys(D)){const x=C.dialogueExtensions[key];x.vocab=sharedVocab.map(row=>row.slice());x.roleplay.push('اطلب توضيح معلومة غير واضحة ثم أعد صياغتها للتأكد.','اشرح موقفاً مشابهاً من تجربتك واقترح خطوة تالية.');x.questions.push('ما الهدف الأساسي من هذا الحوار؟','ما المعلومات التي طلبها أحد المتحدثين؟','ما الحل أو الاقتراح الذي ظهر في الحوار؟','ما الخطوة التالية المناسبة بعد انتهاء الحوار؟');}
 const story=(id,icon,level,minutes,title,description,scenes)=>{scenes.forEach((s,i)=>{if(i===0&&!s.items)s.items=[{icon:'💡',word:L('فكرة','idea','idée','fikir','Idee'),detail:L('الفكرة بداية كل مشروع أو مغامرة.','An idea is the beginning of a project or adventure.','Une idée est le début d’un projet ou d’une aventure.','Fikir, bir projenin veya maceranın başlangıcıdır.','Eine Idee ist der Anfang eines Projekts oder Abenteuers.')},{icon:'🤝',word:L('تعاون','teamwork','coopération','iş birliği','Zusammenarbeit'),detail:L('يساعد التعاون على الوصول إلى حلول أفضل.','Teamwork helps people find better solutions.','La coopération aide à trouver de meilleures solutions.','İş birliği daha iyi çözümler bulmaya yardımcı olur.','Zusammenarbeit hilft, bessere Lösungen zu finden.')}];});return {id,length:minutes>8?'long':'short',icon,level,minutes,title,description,scenes};};
 W.stories.push(
 story('market-day','🧺','A2',7,L('صباح في السوق القديم','A Morning at the Old Market','Un matin au vieux marché','Eski çarşıda bir sabah','Ein Morgen auf dem alten Markt'),L('رحلة لشراء الحاجيات والتفاوض بأدب واكتشاف أجواء السوق.','A trip to shop, negotiate politely, and explore a lively market.','Une visite au marché pour faire des achats et découvrir son ambiance.','Alışveriş yapmak ve pazarı keşfetmek için bir gezi.','Ein Einkaufsbummel und die Entdeckung eines lebhaften Marktes.'),[
