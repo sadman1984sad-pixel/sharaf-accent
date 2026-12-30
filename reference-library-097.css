@@ -1,0 +1,22 @@
+/* Sharaf Al-Alsun — reference library */
+.gd-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin:14px 0 28px}
+.gd-card{padding:15px;min-width:0}.gd-card h3{margin:0 0 10px;color:var(--text)}
+.gd-card p{margin:8px 0;padding:8px 10px;border-radius:9px;background:var(--panel2);line-height:1.8;overflow-wrap:anywhere}
+.gd-card p b{color:var(--gold);font-size:11px;margin-inline-end:7px}
+.gd-card button{border:1px solid var(--line);border-radius:8px;background:transparent;padding:3px 7px;margin-inline-start:6px}
+.hack-layout{display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,1.5fr);gap:14px;margin:14px 0;align-items:start}
+.hack-list{display:flex;flex-direction:column;gap:7px;max-height:72vh;overflow:auto;padding-inline-end:3px}
+.hack-item{display:flex;flex-direction:column;gap:5px;text-align:start;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);line-height:1.55}
+.hack-item small{color:var(--muted);font-size:11px}
+.hack-item.active{border-color:var(--violet);background:#24224e}
+.hack-detail{padding:20px;min-height:260px}
+.hack-detail h2{margin:6px 0 14px;font-size:22px;line-height:1.5}
+.hack-detail h3{font-size:15px;margin:18px 0 6px;color:var(--gold)}
+.hack-detail p{margin:7px 0;line-height:1.9;overflow-wrap:anywhere}
+.hack-detail p:nth-of-type(1){direction:ltr;text-align:left;background:var(--panel2);border-radius:10px;padding:11px}
+.hack-actions{display:flex;justify-content:space-between;gap:9px;margin-top:18px}
+.hack-method{padding:16px;margin:16px 0}
+.hack-method li{margin:7px 0;line-height:1.8}
+.light .hack-item.active{background:#f0eaff}
+@media(max-width:700px){.hack-layout{grid-template-columns:1fr}.hack-list{display:grid;grid-template-columns:1fr 1fr;max-height:330px}.hack-detail{padding:15px}.gd-results{grid-template-columns:1fr}}
+@media(max-width:360px){.hack-list{grid-template-columns:1fr}}
