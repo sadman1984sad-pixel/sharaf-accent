@@ -1,10 +1,10 @@
 import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-const [curriculumSource,ui,html,css,sw,workflow,packageText,gradle,app]=await Promise.all([
- readFile('story-world-curriculum.js','utf8'),readFile('story-world.js','utf8'),readFile('index.html','utf8'),readFile('story-world.css','utf8'),readFile('sw.js','utf8'),readFile('.github/workflows/android-apk.yml','utf8'),readFile('package.json','utf8'),readFile('app/build.gradle','utf8'),readFile('app.js','utf8')
+const [curriculumSource,ui,html,css,sw,workflow,packageText,gradle,app,contentExpansion]=await Promise.all([
+ readFile('story-world-curriculum.js','utf8'),readFile('story-world.js','utf8'),readFile('index.html','utf8'),readFile('story-world.css','utf8'),readFile('sw.js','utf8'),readFile('.github/workflows/android-apk.yml','utf8'),readFile('package.json','utf8'),readFile('app/build.gradle','utf8'),readFile('app.js','utf8'),readFile('content-expansion-092.js','utf8')
 ]);
-const sandbox={window:{}};vm.runInNewContext(curriculumSource,sandbox);vm.runInNewContext(await readFile('story-world-expansion-080.js','utf8'),sandbox);const d=sandbox.window.SharafStoryWorldCurriculum;
+const sandbox={window:{}};vm.runInNewContext(curriculumSource,sandbox);vm.runInNewContext(await readFile('story-world-expansion-080.js','utf8'),sandbox);vm.runInNewContext(contentExpansion,sandbox);const d=sandbox.window.SharafStoryWorldCurriculum;
 assert.ok(d,'story-world curriculum loads');assert.equal(d.version,'0.8.0');assert.deepEqual(Array.from(d.languages).sort(),['ar','de','en','fr','tr']);
 assert.ok(d.prepositions.length>=10);assert.ok(d.verbs.length>=8);assert.ok(d.phrasal.length>=8);assert.ok(d.stories.length>=4);assert.ok(d.history.length>=6);assert.ok(d.idioms.length>=8);assert.ok(d.pronunciation.length>=5);
 for(const x of d.prepositions){for(const k of ['word','title','meaning','story','example','tip'])for(const l of d.languages)assert.ok(String(x[k]?.[l]||'').length>0,x.id+' '+k+' '+l);assert.ok(x.objects.length>=3)}
@@ -24,7 +24,7 @@ assert.ok(html.includes('data-nav="kids-stories"')&&html.includes('data-nav="son
 assert.ok(ui.includes('AndroidTTS')&&ui.includes('speechSynthesis')&&ui.includes('sharaf-learning-language'));
 assert.ok(ui.includes('data-story-object')&&ui.includes('data-scene-next')&&ui.includes('data-analyze-song'));
 assert.ok(css.length>5000&&css.includes('.sw-story-player')&&css.includes('@media(max-width:560px)'));
-assert.ok(sw.includes('v0.9.1')&&sw.includes('story-world-curriculum.js')&&sw.includes('story-world-expansion-080.js')&&sw.includes('story-world.js')&&sw.includes('story-world.css'));
-assert.ok(workflow.includes('node --check story-world.js')&&workflow.includes('node tests/story-world-test.mjs')&&workflow.includes('story-world-curriculum.js')&&workflow.includes('story-world.js')&&workflow.includes('Sharaf-Al-Alsun-0.9.1-debug-APK'));
-assert.equal(JSON.parse(packageText).version,'0.9.1');assert.ok(gradle.includes('versionCode 10')&&gradle.includes("versionName '0.9.1'"));assert.ok(app.includes("version:'0.9.1'"));
+assert.ok(sw.includes('v0.9.2')&&sw.includes('story-world-curriculum.js')&&sw.includes('story-world-expansion-080.js')&&sw.includes('story-world.js')&&sw.includes('story-world.css'));
+assert.ok(workflow.includes('node --check story-world.js')&&workflow.includes('node tests/story-world-test.mjs')&&workflow.includes('story-world-curriculum.js')&&workflow.includes('story-world.js')&&workflow.includes('Sharaf-Al-Alsun-0.9.2-debug-APK'));
+assert.equal(JSON.parse(packageText).version,'0.9.2');assert.ok(gradle.includes('versionCode 11')&&gradle.includes("versionName '0.9.2'"));assert.ok(app.includes("version:'0.9.2'"));
 console.log('Sharaf Al-Alsun 0.8.0 story world tests passed:',JSON.stringify({prepositions:d.prepositions.length,verbs:d.verbs.length,phrasal:d.phrasal.length,stories:d.stories.length,history:d.history.length,idioms:d.idioms.length,podcasts:Object.fromEntries(Object.entries(d.podcasts).map(([k,v])=>[k,v.length]))}));
