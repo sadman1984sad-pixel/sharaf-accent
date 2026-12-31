@@ -51,7 +51,7 @@ function locateSequence(haystack,needle,allowOneTypo){
   let mismatches=0,good=true;
   for(let j=0;j<needle.length;j++){
    if(haystack[start+j]===needle[j])continue;
-   if(allowOneTypo&&needle[j].length>=3&&haystack[start+j].length>=2&&editDistanceAtMostOne(haystack[start+j],needle[j])===1){mismatches++;if(mismatches>1){good=false;break}}
+   if(allowOneTypo&&needle[j].length>=2&&haystack[start+j].length>=2&&editDistanceAtMostOne(haystack[start+j],needle[j])===1){mismatches++;if(mismatches>1){good=false;break}}
    else{good=false;break}
   }
   if(good)return {start,mismatches};
