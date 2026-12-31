@@ -200,6 +200,39 @@ function applyGeneralRules(sentence,base){
   add('القسم','تمييز حرف/اسم القسم وجواب القسم، ولا يحسم جواب القسم دون استكمال السياق.');
   set(0,'أسلوب قسم: حرف جر/واو قسم مع لفظ الجلالة','مجرور لفظاً بحسب الأداة','الكسرة أو علامة فرعية','واو/باء/تاء القسم','يدل التركيب على القسم؛ يطلب جواب القسم وقد تقترن به اللام أو نون التوكيد.',.88);
  }
+ // Inflection of the present tense: subjunctive, jussive, and the five verbs.
+ const subjunctiveParticles=asSet(['لن','أن','كي','حتى','إذن','لام التعليل']);
+ const jussiveParticles=asSet(['لم','لما','لا','لام الأمر']);
+ const fiveVerbEndings=['ون','ان','ين'];
+ for(let i=0;i<n;i++){
+  const token=ts[i],form=ws[i],kind=String(token.m&&token.m.kind||'');
+  if(!/فعل مضارع/.test(kind))continue;
+  const prev=ws[i-1]||'',prev2=ws[i-2]||'';
+  const hasSubj=subjunctiveParticles.has(prev)||subjunctiveParticles.has(prev2)||prev==='ل'||prev2==='ل';
+  const hasJussive=jussiveParticles.has(prev)||jussiveParticles.has(prev2)||prev==='ل'||prev2==='ل';
+  const conditionalBefore=i>1&&(['ان','من','ما','مهما','متى','اين','اينما','حيثما','كيفما'].includes(ws[i-2])||['ان','من','ما','مهما','متى','اين','اينما','حيثما','كيفما'].includes(prev));
+  const fiveVerb=fiveVerbEndings.some(end=>form.endsWith(end))&&form.length>4;
+  const weakFinal=/[اويى]$/u.test(form);
+  const mood=hasSubj?'منصوب':hasJussive||conditionalBefore?'مجزوم':'مرفوع';
+  const marker=fiveVerb?(mood==='مرفوع'?'ثبوت النون':'حذف النون'):mood==='مرفوع'?'الضمة الظاهرة أو المقدرة':mood==='منصوب'?(weakFinal?'الفتحة المقدرة أو الفتحة الظاهرة':'الفتحة الظاهرة'):(weakFinal?'حذف حرف العلة':'السكون الظاهر');
+  const score=hasSubj||hasJussive||conditionalBefore?.94:.76;
+  add('إعراب الفعل المضارع وعلامات رفعه ونصبه وجزمه','يرفع المضارع إذا تجرد من الناصب والجازم، وينصب بعد أدوات النصب، ويجزم بعد أدوات الجزم؛ وتختلف علامة الأفعال الخمسة والمعتل الآخر.');
+  set(i,'فعل مضارع',mood,marker,hasSubj?'أداة نصب سابقة':hasJussive||conditionalBefore?'أداة جزم/شرط سابقة':'التجرد من الناصب والجازم',fiveVerb?(mood==='مرفوع'?'من الأفعال الخمسة، يرفع بثبوت النون.':'من الأفعال الخمسة، ينصب أو يجزم بحذف النون.'):(weakFinal&&mood==='مجزوم'?'فعل معتل الآخر يجزم بحذف حرف العلة.':'يحدد العامل حركة آخر الفعل: رفع أو نصب أو جزم.'),score,hasJussive&&prev==='لا'?['قد تكون «لا» نافية غير عاملة أو ناهية جازمة؛ المعنى والسياق يميزان بينهما.']:[]);
+ }
+ // Imperative and past-tense building signs.
+ for(let i=0;i<n;i++){
+  const token=ts[i],kind=String(token.m&&token.m.kind||''),form=ws[i];
+  if(kind==='فعل أمر'||/فعل أمر/.test(kind)){
+   add('بناء فعل الأمر','يبنى فعل الأمر على السكون أو حذف حرف العلة أو حذف النون أو الفتح بحسب صيغته واتصاله.');
+   const fiveVerb=fiveVerbEndings.some(end=>form.endsWith(end))&&form.length>4;
+   const weakFinal=/[اويى]$/u.test(form);
+   set(i,'فعل أمر','مبني',fiveVerb?'حذف النون':weakFinal?'حذف حرف العلة':'السكون أو الفتح بحسب الاتصال','صيغة فعل الأمر','يبنى الأمر على السكون إذا كان صحيح الآخر ولم يتصل به شيء، وعلى حذف النون في الأفعال الخمسة، وعلى حذف حرف العلة في المعتل الآخر.',.90);
+  }else if(/فعل ماضٍ/.test(kind)){
+   add('بناء الفعل الماضي','يبنى الماضي على الفتح غالباً، وعلى السكون عند اتصال تاء الفاعل ونا الفاعلين ونون النسوة، وعلى الضم مع واو الجماعة.');
+   const ending=/نا$/.test(form)?'السكون عند اتصال نا الفاعلين':/وا$/.test(form)?'الضم عند اتصال واو الجماعة':/ت$/.test(form)?'السكون عند اتصال تاء الفاعل/التأنيث بحسب الصورة':'الفتح الظاهر أو المقدر';
+   set(i,'فعل ماضٍ','مبني',ending,'صيغة الماضي والضمير المتصل','يبنى الماضي على الفتح أصلاً، وتختلف علامة بنائه عند اتصاله بالضمائر.',.88);
+  }
+ }
  // Passive voice, only when explicit diacritics prove the pattern.
  for(let i=0;i<n;i++){
   const w=raw[i];
