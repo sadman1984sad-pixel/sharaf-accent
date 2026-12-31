@@ -20,5 +20,5 @@ assert.ok(podcastCss.includes('.radio-dock[hidden]{display:none!important'), 'hi
 assert.ok(adaptive.includes('@drawable/ic_launcher_foreground'), 'adaptive icon uses vector foreground');
 assert.ok(legacy.includes('@drawable/ic_launcher_foreground'), 'legacy icon uses vector foreground');
 assert.ok(read('app/src/main/res/drawable/ic_launcher_foreground.xml').includes('@drawable/launcher_logo'), 'launcher foreground uses the included official artwork');
-assert.ok(gradle.includes("versionCode 21") && gradle.includes("versionName '1.0.2'"), 'app version is incremented');
-console.log('1.0.2 regression checks passed: grammar input, podcast close, bilingual layout, launcher icon, and version metadata.');
+assert.ok(gradle.includes("versionCode 22") && gradle.includes("versionName '1.0.3'"), 'app version is incremented');
+console.log('1.0.3 regression checks passed: grammar input, podcast close, bilingual layout, launcher icon, and version metadata.');
