@@ -43,9 +43,10 @@ assert.ok(ui.includes('data-story-rate') && ui.includes('storySlow ? .7 : .92'),
 assert.ok(ui.includes('AndroidTTS.speakWithRate'), 'native TTS should support selected narration speed');
 assert.ok(ui.includes('data-story-complete'), 'reader should save completed stories');
 assert.ok(css.includes('.sw-storybook') && css.includes('.sw-story-chapters') && css.includes('.sw-story-audio-bar'), 'storybook layout styles missing');
-assert.ok(sw.includes('sharaf-al-alsun-v1.0.2'), 'offline cache must refresh for storybook release');
-for (const asset of ['story-space-garden.svg','story-grandma-garden.svg','story-kind-robot.svg']) {
+assert.ok(sw.includes('sharaf-al-alsun-v1.0.3'), 'offline cache must refresh for storybook release');
+for (const asset of ['story-space-garden.svg','story-grandma-garden.svg','story-kind-robot.svg','story-ocean-rescue.svg','story-mystery-library.svg','story-powerless-day.svg','story-new-friend.svg','story-neighbourhood-inventors.svg','story-forest-guardians.svg']) {
   assert.ok(sw.includes(asset), 'offline cache missing '+asset);
 }
 
+assert.ok(ui.includes('story-world-expansion-103.js') || (await readFile(new URL('../index.html', import.meta.url), 'utf8')).includes('story-world-expansion-103.js'), 'new story data must be loaded by the app');
 console.log('Kids storybook 1.0.3 tests passed:', data.stories.length, 'stories');
