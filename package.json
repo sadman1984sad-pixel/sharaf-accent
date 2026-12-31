@@ -6,6 +6,6 @@
   "scripts": {
     "start": "node server.mjs",
     "dev": "node server.mjs",
-    "test": "node tests/smoke-test.mjs && node tests/culture-test.mjs && node tests/story-world-test.mjs && node tests/comprehensive-expansion-test.mjs && node tests/academy-090-test.mjs && node tests/smart-teacher-095-test.mjs && node tests/language-wonders-098-test.mjs && node tests/arabic-lab-099-test.mjs && node tests/arabic-grammar-engine-100-test.mjs"
+    "test": "node tests/smoke-test.mjs && node tests/culture-test.mjs && node tests/story-world-test.mjs && node tests/comprehensive-expansion-test.mjs && node tests/academy-090-test.mjs && node tests/smart-teacher-095-test.mjs && node tests/language-wonders-098-test.mjs && node tests/arabic-lab-099-test.mjs && node tests/arabic-grammar-engine-100-test.mjs && node tests/audio-reliability-test.mjs"
   }
 }
