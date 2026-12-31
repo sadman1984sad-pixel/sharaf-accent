@@ -40,6 +40,11 @@ assert.deepEqual(Array.from(userSentence.tokens,t=>t.word),['ذهب','خالد',
 assert.ok(userSentence.tokens.every(t=>t.explain&&t.role),'user-entered sentence receives per-word analysis');
 assert.ok(userSentence.tokens[1].role.includes('فاعل'),'unlisted proper name is recognized as a subject candidate after a verb');
 assert.ok(userSentence.tokens[2].role.includes('حرف جر'),'preposition in the submitted sentence is recognized');
+const omittedSubject=engine.analyze('ذهب إلى المحل');
+assert.ok(omittedSubject.tokens[0].role.includes('فعل ماضٍ'),'past verb remains identified');
+assert.equal(omittedSubject.tokens[1].role,'حرف جر','preposition after an intransitive verb is not mistaken for subject');
+assert.ok(omittedSubject.tokens[2].role.includes('اسم مجرور'),'object of preposition is parsed as genitive, not subject');
+assert.ok(omittedSubject.tokens[0].explain.includes('ضمير مستتر'),'omitted subject is explained as an implicit pronoun');
 const morphology=engine.morphology('يكتب');
 assert.ok(morphology.kind.includes('فعل'));
 assert.ok(engine.analyze('الطالب مجتهد').warnings.some(x=>x.includes('غير مشكول')));
