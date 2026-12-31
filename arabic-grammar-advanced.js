@@ -107,17 +107,18 @@ function setToken(t,role,cas,marker,factor,explain,score,alternatives){
  Object.assign(t,{role,case:cas,marker:marker||'—',factor:factor||'السياق النحوي',explain,confidence:score,alternatives:alternatives||[]});
 }
 function cloneResult(r){return {...r,tokens:(r.tokens||[]).map(t=>({...t,alternatives:[...(t.alternatives||[])]})),warnings:[...(r.warnings||[])],notes:[...(r.notes||[])]}}
-const KANA=new Set(['كان','اصبح','امسى','بات','ظل','صار','ليس','مازال','مابرح','مافتئ','ماانفك','مادام','اضحى']);
-const INNA=new Set(['ان','ان','لكن','ليت','لعل','كأن']);
-const HEART=new Set(['ظن','حسب','خال','زعم','عد','علم','رأى','راى','وجد','جعل','هب']);
-const APPROACH=new Set(['كاد','اوشك','عسى','حرى','اخلولق','طفق','اخذ','انشا','جعل']);
-const heartRootOf=w=>{const forms=['ظن','حسب','خال','زعم','علم','راي','وجد','عد','جعل','هب'];return forms.find(x=>w===x||(w.startsWith(x)&&w.length>x.length))||null};
-const PRAISE=new Set(['نعم','بئس','حبذا','لاحبذا']);
+const asSet=values=>new Set(values.map(norm));
+const KANA=asSet(['كان','أصبح','أمسى','بات','ظل','صار','ليس','ما زال','ما برح','ما فتئ','ما انفك','ما دام','أضحى']);
+const INNA=asSet(['إن','أن','لكن','ليت','لعل','كأن']);
+const HEART=asSet(['ظن','حسب','خال','زعم','عدّ','علم','رأى','وجد','جعل','هب']);
+const APPROACH=asSet(['كاد','أوشك','عسى','حرى','اخلولق','طفق','أخذ','أنشأ','جعل']);
+const heartRootOf=w=>{const forms=[...HEART];return forms.find(x=>w===x||(w.startsWith(x)&&w.length>x.length))||null};
+const PRAISE=asSet(['نعم','بئس','حبذا','لا حبذا']);
 const NOUNS_PLURAL=new Set(['المؤمنون','المؤمنين','المسلمون','المسلمين','المعلمون','المعلمين','الطالبون','الطالبين','المجتهدون','المجتهدين']);
-const HAL_WORDS=new Set(['مسرورا','مسرورة','مبتسما','مبتسمة','فرحا','فرحة','ضاحكا','باكيا','خائفا','مسرعين','متعبا','سعيدا','حزينا','واقفاً','جالسا','راكبا']);
-const TIME_PLACE=new Set(['اليوم','غدا','امس','صباحا','مساء','ليلا','نهارا','ليلة','صباح','مساء','امام','خلف','فوق','تحت','عند','بين','حول','حيث']);
-const PURPOSE=new Set(['احتراما','خوفا','رغبة','رغبةً','طلبا','حرصا','ابتغاء','خشية','شوقا','طمعا','تقديرا','امتثالا','ابتغاء'].map(norm));
-const VERBAL_NOUNS={قرا:'قراءة',كتب:'كتابة',فرح:'فرحا',اجتهد:'اجتهادا',انتصر:'انتصارا',شكر:'شكرا',سجد:'سجودا',ضحك:'ضحكا',وقف:'وقوفا',سبح:'تسبيحا'};
+const HAL_WORDS=asSet(['مسروراً','مسرورة','مبتسماً','مبتسمة','فرحاً','فرحة','ضاحكاً','باكياً','خائفاً','مسرعين','متعباً','سعيداً','حزيناً','واقفاً','جالساً','راكباً']);
+const TIME_PLACE=asSet(['اليوم','غداً','أمس','صباحاً','مساءً','ليلاً','نهاراً','ليلة','صباح','مساء','أمام','خلف','فوق','تحت','عند','بين','حول','حيث']);
+const PURPOSE=asSet(['احتراماً','خوفاً','رغبةً','طلباً','حرصاً','ابتغاءً','خشيةً','شوقاً','طمعاً','تقديراً','امتثالاً']);
+const VERBAL_NOUNS=Object.fromEntries(Object.entries({قرأ:'قراءة',كتب:'كتابة',فرح:'فرحاً',اجتهد:'اجتهاداً',انتصر:'انتصاراً',شكر:'شكراً',سجد:'سجوداً',ضحك:'ضحكاً',وقف:'وقوفاً',سبح:'تسبيحاً'}).map(([k,v])=>[norm(k),norm(v)]));
 function hasTanwinFat(t){return /[\u064B]/u.test(String(t&&t.word||''))}
 function applyGeneralRules(sentence,base){
  const out=cloneResult(base),ts=out.tokens,n=ts.length,ws=ts.map(stem),raw=ts.map(t=>String(t.word||''));
@@ -247,7 +248,7 @@ function applyGeneralRules(sentence,base){
  // General verbal and nominal clause completion after the specialized constructions above.
  const specializedFirst=rules.length>0||KANA.has(first)||INNA.has(first)||first==='لا'||first==='يا'||first==='ايا'||first==='ان'&&isVerb(ts[1]);
  const TRANSITIVE=new Set(['كتب','قرأ','درس','شرب','اكل','فتح','اغلق','حفظ','شاهد','سمع','فهم','ساعد','شرح','زار','كسر','حمل','ضرب','اخذ','اعطى','منح','سأل','سال','اجاب','راي','علم','ظن','حسب','وجد','جعل','عبد','يعبد','يقرأ','يكتب','يشاهد','يساعد']);
- const ADJECTIVE_FORMS=new Set(['مجتهد','مجتهدة','جميل','جميلة','كبير','كبيرة','صغير','صغيرة','سريع','سريعة','نشيط','نشيطة','مفيد','مفيدة','جديد','جديدة','قديم','قديمة','ذكي','ذكية','سعيد','سعيدة','حاضر','حاضرة','واسع','واسعة','مهم','مهمة','مريض','مريضة','مسرور','مسرورة']);
+ const ADJECTIVE_FORMS=asSet(['مجتهد','مجتهدة','جميل','جميلة','كبير','كبيرة','صغير','صغيرة','سريع','سريعة','نشيط','نشيطة','مفيد','مفيدة','جديد','جديدة','قديم','قديمة','ذكي','ذكية','سعيد','سعيدة','حاضر','حاضرة','واسع','واسعة','مهم','مهمة','مريض','مريضة','مسرور','مسرورة']);
  if(!specializedFirst&&n>=2){
   const verbPos=ts.findIndex(t=>isVerb(t));
   if(verbPos===0){
