@@ -232,7 +232,7 @@ function applyGeneralRules(sentence,base){
   }
  }
  // General verbal and nominal clause completion after the specialized constructions above.
- const specializedFirst=KANA.has(first)||INNA.has(first)||first==='لا'||first==='يا'||first==='ايا'||first==='ان'&&isVerb(ts[1]);
+ const specializedFirst=rules.length>0||KANA.has(first)||INNA.has(first)||first==='لا'||first==='يا'||first==='ايا'||first==='ان'&&isVerb(ts[1]);
  const TRANSITIVE=new Set(['كتب','قرأ','درس','شرب','اكل','فتح','اغلق','حفظ','شاهد','سمع','فهم','ساعد','شرح','زار','كسر','حمل','ضرب','اخذ','اعطى','منح','سأل','سال','اجاب','راي','علم','ظن','حسب','وجد','جعل','عبد','يعبد','يقرأ','يكتب','يشاهد','يساعد']);
  const ADJECTIVE_FORMS=new Set(['مجتهد','مجتهدة','جميل','جميلة','كبير','كبيرة','صغير','صغيرة','سريع','سريعة','نشيط','نشيطة','مفيد','مفيدة','جديد','جديدة','قديم','قديمة','ذكي','ذكية','سعيد','سعيدة','حاضر','حاضرة','واسع','واسعة','مهم','مهمة','مريض','مريضة','مسرور','مسرورة']);
  if(!specializedFirst&&n>=2){
