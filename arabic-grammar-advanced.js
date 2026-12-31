@@ -292,6 +292,29 @@ function applyGeneralRules(sentence,base){
    }
   }
  }
+ // Coordinated noun phrases inherit the case of their syntactic antecedent.
+ const leadingVerb=ts.length&&isVerb(ts[0]);
+ if(leadingVerb){
+  let subjectIndex=-1;
+  for(let i=1;i<n;i++){
+   if(isPrep(ts[i]))continue;
+   if(isNoun(ts[i])){subjectIndex=i;break}
+  }
+  if(subjectIndex>0){
+   let candidate=subjectIndex+1;
+   if(candidate<n&&stem(ts[candidate])==='هو'&&candidate+1<n)candidate++;
+   if(candidate<n){
+    const parts=ts[candidate].m&&ts[candidate].m.parts||[];
+    const conjunction=parts.includes('و')||parts.includes('ف')||['ثم','بل','لكن','أو'].includes(ws[candidate]);
+    if(conjunction&&isNoun(ts[candidate])){
+     add('عطف الأسماء وتبعية المعطوف','المعطوف يتبع المعطوف عليه في الرفع أو النصب أو الجر، مع التحقق من دلالة حرف العطف.');
+     const antecedent=ts[subjectIndex];
+     const role=/فاعل|نائب فاعل/.test(antecedent.role)?'فاعل':/مفعول به|اسم إن|خبر كان/.test(antecedent.role)?'منصوب':'يتبع المعطوف عليه';
+     set(candidate,'اسم معطوف على '+antecedent.word,role,'علامة الإعراب نفسها التي للمعطوف عليه','حرف العطف والاسم السابق '+antecedent.word,'الاسم مسبوق بواو/فاء عطف أو أداة عطف، فيتبع المعطوف عليه في الإعراب. يلزم السياق للتمييز بين العطف والاستئناف أو واو المعية.',.82,['قد تكون الواو استئنافية أو للمعية إذا لم تكن مشاركة في الحكم.']);
+    }
+   }
+  }
+ }
  // Idafa: mark the second noun only when no particle or verb interrupts the construction.
  for(let i=1;i<n;i++){
   if(isNoun(ts[i-1])&&isNoun(ts[i])&&ts[i].role==='غير محسوم'&&!isVerb(ts[i-1])&&!['حرف جر','اسم مجرور'].includes(ts[i-1].role)){
