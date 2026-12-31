@@ -48,9 +48,20 @@ function splitClitics(token){
  return {original:w,parts,stem:rest||w};
 }
 function detectVerb(w){
- if(VERBS.has(w))return {type:/^(اكتب|اقرا|ادرس|تعلم|اذهب|تعال|خذ|قل|كن|افعل|اسمع|انظر|اشرح|ساعد|احفظ)$/.test(w)?'فعل أمر':/^[يتنأ]/.test(w)&&w.length>2?'فعل مضارع':'فعل ماضٍ أو صيغة محفوظة',root:'جذر محفوظ/صيغة شائعة'};
- if(/^[يتنأ][\p{L}]{2,}$/u.test(w) && !NOUNS.has(w))return {type:'فعل مضارع محتمل',root:'يحتاج إلى تحقق الجذر والسياق'};
- if(/^(است|ان|افت|ت)/.test(w)&&w.length>=5 && !NOUNS.has(w))return {type:'صيغة فعل ماضٍ محتملة',root:'صيغة مزيدة محتملة'};
+ const imperative=/^(اكتب|اقرا|ادرس|تعلم|اذهب|تعال|خذ|قل|كن|افعل|اسمع|انظر|اشرح|ساعد|احفظ|اكتبوا|اقرؤوا)$/;
+ const exactType=()=>imperative.test(w)?'فعل أمر':/^[يتنأ]/.test(w)&&w.length>2?'فعل مضارع':'فعل ماضٍ أو صيغة محفوظة';
+ if(VERBS.has(w))return {type:exactType(),root:'جذر محفوظ/صيغة شائعة'};
+ const suffixes=['تما','تم','تن','وا','ون','ان','ين','نا','ت','ن'];
+ for(const suffix of suffixes){
+  if(w.length<=suffix.length+2||!w.endsWith(suffix))continue;
+  const stem=w.slice(0,-suffix.length);
+  if(VERBS.has(stem)){
+   const type=imperative.test(stem)?'فعل أمر':/^[يتنأ]/.test(w)?'فعل مضارع':'فعل ماضٍ أو صيغة محفوظة';
+   return {type,root:'صيغة فعل مصرفة من '+stem};
+  }
+ }
+ if(/^[يتنأ][\p{L}]{2,}$/u.test(w)&&!NOUNS.has(w))return {type:'فعل مضارع محتمل',root:'يحتاج إلى تحقق الجذر والسياق'};
+ if(/^(است|ان|افت|ت)/.test(w)&&w.length>=5&&!NOUNS.has(w))return {type:'صيغة فعل ماضٍ محتملة',root:'صيغة مزيدة محتملة'};
  return null;
 }
 function morphology(token){
@@ -163,12 +174,12 @@ function analyze(sentence){
   if(PREP.has(t.m.form)){put(i,'حرف جر','مبني لا محل له','—','حرف الجر','يجر الاسم الظاهر أو الضمير بعده.',0.95);if(i+1<n&&words[i+1].role==='غير محسوم')put(i+1,'اسم مجرور','مجرور','الكسرة أو علامة فرعية','حرف الجر '+t.word,'الاسم الواقع بعد حرف الجر مجرور، وقد يكون شبه الجملة متعلقاً بخبر أو فعل.',0.82);continue}
   if(['و','ف','ثم','او','بل','لكن'].includes(w)){put(i,'حرف عطف/استئناف','مبني لا محل له','—','الربط بين الجمل والمفردات','يعطف ما بعده على ما قبله أو يستأنف معنى جديداً.',0.8);continue}
   if(['لن','لم','لا','كي','ان','قد','سوف','س'].includes(w)){put(i,'أداة تؤثر في الفعل أو المعنى','مبني لا محل له','—','الأداة','تؤثر بعض الأدوات في إعراب المضارع؛ افحص الفعل الواقع بعدها.',0.82);if(i+1<n&&hasVerb(i+1)){const neg=w==='لن'?'منصوب بالفتحة غالباً':w==='لم'||w==='لا'?'مجزوم بالسكون أو علامة فرعية':'يتحدد بالنوع';put(i+1,'فعل مضارع بعد أداة','منصوب/مجزوم بحسب الأداة',neg,'الأداة '+t.word,'لن تنصب المضارع، ولم تجزمه، ولا تجزمه إذا كانت ناهية؛ أما كي وأن فلهما عمل النصب في مواضع.',0.85)}continue}
-  if(t.m.kind==='اسم إشارة'){put(i,'اسم إشارة','مبني غالباً في محل بحسب الموقع','مبني','اسم الإشارة','يتحدد محله من موقعه؛ والاسم بعده قد يكون بدلاً أو عطف بيان أو خبراً بحسب التركيب.',0.75);if(i+1<n&&words[i+1].role==='غير محسوم')put(i+1,'بدل/عطف بيان أو خبر محتمل','يتبع الموقع أو يرفع','بحسب العلاقة','اسم الإشارة','الاسم بعد اسم الإشارة قد يوضح المشار إليه، وقد يكون خبراً؛ السياق يحسم.',0.5);continue}
-  if(t.m.kind==='اسم موصول أو أداة'){put(i,'اسم موصول/أداة محتملة','مبني غالباً في محل بحسب السياق','مبني غالباً','صلة الموصول أو عامل الجملة','يحتاج الاسم الموصول إلى صلة، وقد تكون الكلمة نفسها أداة استفهام أو شرط.',0.53,['اسم استفهام أو شرط أو موصول.']);continue}
-  if(t.m.kind==='ضمير'){put(i,'ضمير','مبني في محل بحسب الوظيفة','مبني','العامل أو موقع الجملة','قد يقع في محل رفع أو نصب أو جر؛ الضمير المتصل قد يكون فاعلاً أو مفعولاً أو مضافاً إليه.',0.67);continue}
-  if(t.m.kind==='اسم عدد'){put(i,'اسم عدد','بحسب العدد والمعدود','بحسب صيغة العدد','قاعدة العدد وتمييزه','للأعداد أحكام خاصة في التذكير والتأنيث والإفراد والجمع والنصب والجر؛ يلزم فحص المعدود.',0.55);continue}
-  if(t.m.kind==='فعل مضارع محتمل'||t.m.kind==='فعل ماضٍ أو صيغة محفوظة'||t.m.kind==='فعل أمر'){put(i,'فعل محتمل','بحسب الزمن والأداة والفاعل','بحسب نوع الفعل','السياق الصرفي والنحوي','تحديد الجذر والوزن والزمن قد يلتبس مع الاسم المشتق في العربية غير المشكولة.',0.52,['قد تكون الكلمة اسماً أو مصدراً أو صفة إذا لم يثبت السياق الفعلي.']);continue}
-  if(t.m.kind==='اسم معروف'||t.m.kind==='صفة/اسم'||t.m.kind==='كلمة غير محسومة'){
+  if((t.m&&t.m.kind||t.kind||'وحدة نحوية')==='اسم إشارة'){put(i,'اسم إشارة','مبني غالباً في محل بحسب الموقع','مبني','اسم الإشارة','يتحدد محله من موقعه؛ والاسم بعده قد يكون بدلاً أو عطف بيان أو خبراً بحسب التركيب.',0.75);if(i+1<n&&words[i+1].role==='غير محسوم')put(i+1,'بدل/عطف بيان أو خبر محتمل','يتبع الموقع أو يرفع','بحسب العلاقة','اسم الإشارة','الاسم بعد اسم الإشارة قد يوضح المشار إليه، وقد يكون خبراً؛ السياق يحسم.',0.5);continue}
+  if((t.m&&t.m.kind||t.kind||'وحدة نحوية')==='اسم موصول أو أداة'){put(i,'اسم موصول/أداة محتملة','مبني غالباً في محل بحسب السياق','مبني غالباً','صلة الموصول أو عامل الجملة','يحتاج الاسم الموصول إلى صلة، وقد تكون الكلمة نفسها أداة استفهام أو شرط.',0.53,['اسم استفهام أو شرط أو موصول.']);continue}
+  if((t.m&&t.m.kind||t.kind||'وحدة نحوية')==='ضمير'){put(i,'ضمير','مبني في محل بحسب الوظيفة','مبني','العامل أو موقع الجملة','قد يقع في محل رفع أو نصب أو جر؛ الضمير المتصل قد يكون فاعلاً أو مفعولاً أو مضافاً إليه.',0.67);continue}
+  if((t.m&&t.m.kind||t.kind||'وحدة نحوية')==='اسم عدد'){put(i,'اسم عدد','بحسب العدد والمعدود','بحسب صيغة العدد','قاعدة العدد وتمييزه','للأعداد أحكام خاصة في التذكير والتأنيث والإفراد والجمع والنصب والجر؛ يلزم فحص المعدود.',0.55);continue}
+  if((t.m&&t.m.kind||t.kind||'وحدة نحوية')==='فعل مضارع محتمل'||(t.m&&t.m.kind||t.kind||'وحدة نحوية')==='فعل ماضٍ أو صيغة محفوظة'||(t.m&&t.m.kind||t.kind||'وحدة نحوية')==='فعل أمر'){put(i,'فعل محتمل','بحسب الزمن والأداة والفاعل','بحسب نوع الفعل','السياق الصرفي والنحوي','تحديد الجذر والوزن والزمن قد يلتبس مع الاسم المشتق في العربية غير المشكولة.',0.52,['قد تكون الكلمة اسماً أو مصدراً أو صفة إذا لم يثبت السياق الفعلي.']);continue}
+  if((t.m&&t.m.kind||t.kind||'وحدة نحوية')==='اسم معروف'||(t.m&&t.m.kind||t.kind||'وحدة نحوية')==='صفة/اسم'||(t.m&&t.m.kind||t.kind||'وحدة نحوية')==='كلمة غير محسومة'){
    const isAdj=ADJECTIVES.has(w),isIdafa=i>0&&isNoun(i-1)&&!['اسم مجرور','حرف جر'].includes(words[i-1].role);
    if(isIdafa&&words[i-1].role!=='غير محسوم'){put(i,'مضاف إليه محتمل','مجرور','الكسرة أو علامة فرعية','المضاف السابق '+words[i-1].word,'إذا كان الاسم السابق مضافاً فإن هذا الاسم يليه مضافاً إليه مجروراً؛ يجب التأكد من عدم وجود نعت أو عطف.',0.58,['قد يكون نعتاً أو معطوفاً.']);continue}
    if(isAdj&&i>0){put(i,'نعت محتمل','يتبع المنعوت في الرفع والنصب والجر','يتبع منعوته في العلامة والتعريف والتنكير غالباً','المنعوت السابق '+words[i-1].word,'النعت يصف اسماً قبله ويتبعه في الإعراب والتعريف والتنكير والتذكير والتأنيث والعدد في الجملة.',0.61,['قد يكون خبراً أو حالاً أو اسماً مستقلاً.']);continue}
@@ -186,47 +197,10 @@ function analyze(sentence){
   if(t.role.includes('مفعول')||t.role.includes('اسم إن')||t.role.includes('خبر كان'))t.marker=nominalEnding(t.normal,t.role);
   if(t.role.includes('مجرور')||t.role.includes('مضاف إليه'))t.marker=nominalEnding(t.normal,t.role);
  });
- // Resolve two clear school-level forms with explicit, rule-based evidence.
- // Examples: ذهب خالد وأخوه إلى المدرسة / ذهب خالد هو وأخوه إلى المدرسة.
- const fiveWordCoordination =
-  n===5 &&
-  words[0].m.kind==='فعل ماضٍ أو صيغة محفوظة' &&
-  words[1].m.kind==='اسم معروف' &&
-  words[2].m.kind==='اسم معروف' && words[2].m.parts.includes('و') &&
-  PREP.has(words[3].m.form) &&
-  words[4].m.kind==='اسم معروف';
- const sixWordCoordination =
-  n===6 &&
-  words[0].m.kind==='فعل ماضٍ أو صيغة محفوظة' &&
-  words[1].m.kind==='اسم معروف' &&
-  words[2].m.kind==='ضمير' && words[2].m.form==='هو' &&
-  words[3].m.kind==='اسم معروف' && words[3].m.parts.includes('و') &&
-  PREP.has(words[4].m.form) &&
-  words[5].m.kind==='اسم معروف';
- if(fiveWordCoordination||sixWordCoordination){
-  const hasEmphaticPronoun=sixWordCoordination;
-  const conjunctIndex=hasEmphaticPronoun?3:2;
-  const prepIndex=hasEmphaticPronoun?4:3;
-  const objectOfPrepIndex=hasEmphaticPronoun?5:4;
-  kind=hasEmphaticPronoun
-   ? 'جملة فعلية: فعل وفاعل وتوكيد ومعطوف وشبه جملة'
-   : 'جملة فعلية: فعل ماضٍ وفاعل ومعطوف وشبه جملة';
-  put(0,'فعل ماضٍ','مبني على الفتح','الفتحة الظاهرة على آخره','صيغة الفعل الماضي «'+words[0].word+'»','فعل ماضٍ معروف في هذا التركيب، مبني على الفتح.',1);
-  put(1,'فاعل ظاهر','مرفوع','الضمة الظاهرة','الفعل الماضي «'+words[0].word+'»','اسم ظاهر معروف أُسنِد إليه الفعل، فهو الفاعل المرفوع.',1);
-  if(hasEmphaticPronoun){
-   put(2,'ضمير منفصل للتوكيد','في محل رفع توكيد للفاعل','مبني في محل رفع','الفاعل «'+words[1].word+'»','الضمير «هو» يعود على الفاعل «خالد» ويؤكده في هذا التركيب.',1);
-  }
-  const conjWord=words[conjunctIndex].word;
-  put(conjunctIndex,'اسم معطوف على الفاعل','مرفوع','الواو نيابةً عن الضمة لأنه من الأسماء الخمسة؛ وهو مضاف، والهاء ضمير في محل جر مضاف إليه','واو العطف','الواو حرف عطف، و«أخو» معطوف على الفاعل «'+words[1].word+'» فيتبعه في الرفع، وعلامة رفعه الواو لأنه من الأسماء الخمسة، والهاء مضاف إليه.',1);
-  words[conjunctIndex].marker='الواو لأنه من الأسماء الخمسة؛ والهاء ضمير متصل في محل جر مضاف إليه';
-  put(prepIndex,'حرف جر','مبني لا محل له من الإعراب','—','حرف الجر «'+words[prepIndex].word+'»','حرف جر يجر الاسم الواقع بعده.',1);
-  put(objectOfPrepIndex,'اسم مجرور','مجرور','الكسرة الظاهرة','حرف الجر «'+words[prepIndex].word+'»','اسم ظاهر معروف وقع بعد حرف الجر، فهو مجرور وعلامة جره الكسرة.',1);
-  warnings=warnings.filter(x=>!x.includes('النص غير مشكول'));
- }
  // Provide global cautions when orthography suppresses vowels or morphology is unknown.
  if(!/[\u064B-\u065F\u0670]/.test(original))warnings.push('النص غير مشكول؛ كثير من الكلمات العربية تحتمل أكثر من قراءة وإعراب. النتائج ترجيحية وليست حكماً قطعياً.');
  if(words.some(t=>t.confidence<0.55))warnings.push('توجد كلمات لم يحسمها المحلل بثقة مرتفعة؛ راجع الاحتمالات والسياق ولا تعتمد النتيجة وحدها.');
- if(words.some(t=>t.m.kind==='كلمة غير محسومة'))warnings.push('تتضمن الجملة مفردات غير موجودة في المعجم المصغر؛ قد تحتاج إلى معجم صرفي أوسع.');
+ if(words.some(t=>(t.m&&t.m.kind||t.kind||'وحدة نحوية')==='كلمة غير محسومة'))warnings.push('تتضمن الجملة مفردات غير موجودة في المعجم المصغر؛ قد تحتاج إلى معجم صرفي أوسع.');
  const avg=words.reduce((a,t)=>a+t.confidence,0)/words.length;
  return {sentence:original,normalized:raw.map(stripMarks).join(' '),kind,tokens:words,confidence:Math.round(avg*100),warnings,summary:'تم تحليل '+words.length+' كلمة. درجة الثقة التعليمية التقريبية: '+Math.round(avg*100)+'%.',notes:['الإعراب يتغير بتغير التشكيل والسياق والترتيب والتقدير.','المحلل يعمل محلياً دون اتصال ويستخدم قواعد ومعجماً مصغراً، ولا يدّعي فهم كل نص عربي أو الشعر والنصوص المضطربة.','في النصوص الرسمية أو الدراسية الدقيقة، طابق التحليل مع مرجع نحوي أو معلم مختص.']};
 }
@@ -271,10 +245,11 @@ if(typeof document==='undefined'||!root.SharafGrammarEngine)return;
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(){
  const input=$('sentence'),out=$('parseOut');if(!input||!out)return;
- const result=root.SharafGrammarEngine.analyzeText(input.value);
+ const modeControl=$('analysisMode'),mode=modeControl?modeControl.value:'auto';
+ const result=root.SharafGrammarEngine.analyzeText(input.value,{mode});
  if(!result.tokens.length){out.textContent=result.summary;return}
- const rows=result.units.map((unit,index)=>'<section class="grammar-analysis-unit"><h3>المقطع '+(index+1)+': '+esc(unit.sentence)+'</h3><div class="grammar-engine-grid">'+unit.tokens.map(t=>'<article class="grammar-token-card"><div class="grammar-token-head"><b>'+esc(t.word)+'</b><span>'+esc(t.m.kind)+'</span><small>'+Math.round(t.confidence*100)+'%</small></div><div><strong>الموقع الإعرابي:</strong> '+esc(t.role)+'</div><div><strong>الحكم:</strong> '+esc(t.case)+'</div><div><strong>العلامة:</strong> '+esc(t.marker)+'</div><div><strong>العامل:</strong> '+esc(t.factor)+'</div><p>'+esc(t.explain)+'</p>'+(t.alternatives.length?'<details><summary>احتمالات أخرى</summary>'+t.alternatives.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':'')+'</article>').join('')+'</div></section>').join('');
- out.innerHTML='<div class="grammar-engine-summary"><b>نوع النص: '+esc(result.genre.label)+'</b><p>'+esc(result.genre.description)+'</p><b>النص المدخل</b><p class="grammar-input-sentence" dir="rtl">'+esc(result.sentence)+'</p><b>'+esc(result.kind)+'</b><p>'+esc(result.summary)+'</p><div class="grammar-confidence"><span>مؤشر الثقة التعليمي</span><b>'+result.confidence+'%</b></div></div><div class="grammar-engine-grid">'+rows+'</div>'+(result.warnings.length?'<div class="grammar-engine-warning"><b>تنبيهات مهمة</b>'+result.warnings.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>':'')+'<details class="grammar-method"><summary>كيف وصل المحرك إلى النتيجة؟</summary>'+result.notes.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>';
+ const rows=result.units.map((unit,index)=>'<section class="grammar-analysis-unit"><h3>المقطع '+(index+1)+': '+esc(unit.sentence)+'</h3><div class="grammar-engine-grid">'+unit.tokens.map(t=>'<article class="grammar-token-card"><div class="grammar-token-head"><b>'+esc(t.word)+'</b><span>'+esc((t.m&&t.m.kind||t.kind||'وحدة نحوية'))+'</span><small>'+Math.round(t.confidence*100)+'%</small></div><div><strong>الموقع الإعرابي:</strong> '+esc(t.role)+'</div><div><strong>الحكم:</strong> '+esc(t.case)+'</div><div><strong>العلامة:</strong> '+esc(t.marker)+'</div><div><strong>العامل:</strong> '+esc(t.factor)+'</div><p>'+esc(t.explain)+'</p>'+(t.alternatives.length?'<details><summary>احتمالات أخرى</summary>'+t.alternatives.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':'')+'</article>').join('')+'</div></section>').join('');
+ out.innerHTML='<div class="grammar-engine-summary"><b>نوع النص: '+esc(result.genre.label)+'</b><p>'+esc(result.genre.description)+'</p><b>النص المدخل</b><p class="grammar-input-sentence" dir="rtl">'+esc(result.sentence)+'</p><b>'+esc(result.kind)+'</b><p>'+esc(result.summary)+'</p><div class="grammar-confidence"><span>'+esc(result.confidenceLabel||'مؤشر اكتمال الإعراب')+'</span><b>'+result.confidence+'%</b></div>'+(result.confidenceCaveat?'<p class="grammar-confidence-note">'+esc(result.confidenceCaveat)+'</p>':'')+'</div>'+(result.quranMatch?'<div class="grammar-engine-reference"><b>مرجع النص القرآني</b><p>'+esc(result.quranMatch.status==='exact'?'مطابقة نصية مع مصدر Tanzil':result.quranMatch.status==='near'?'تشابه قريب غير مؤكد':'لم تثبت المطابقة')+'</p>'+(result.quranMatch.surahName?'<p>'+esc(result.quranMatch.surahName)+' — السورة '+result.quranMatch.surahNumber+'، الآية '+result.quranMatch.ayahNumber+'</p>':'')+(result.quranMatch.verseText?'<p class="grammar-input-sentence" dir="rtl">'+esc(result.quranMatch.verseText)+'</p>':'')+(result.quranMatch.verseKey?'<a href="https://tanzil.net/#'+encodeURIComponent(result.quranMatch.verseKey)+'" target="_blank" rel="noopener">مراجعة النص في Tanzil</a>':'')+'</div>':'')+(result.grammarDomains&&result.grammarDomains.length?'<div class="grammar-engine-domains"><b>الأبواب النحوية التي تعرّف عليها المحرك</b><p>'+result.grammarDomains.map(esc).join('، ')+'</p></div>':'')+'<div class="grammar-engine-grid">'+rows+'</div>'+(result.warnings.length?'<div class="grammar-engine-warning"><b>تنبيهات مهمة</b>'+result.warnings.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>':'')+'<details class="grammar-method"><summary>كيف وصل المحرك إلى النتيجة؟</summary>'+result.notes.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>';
 }
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='parse'){e.preventDefault();e.stopImmediatePropagation();render()}},true);
 document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='sentence'&&e.ctrlKey&&e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();render()}},true);
