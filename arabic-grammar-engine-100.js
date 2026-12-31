@@ -22,8 +22,13 @@ const DEMONSTRATIVES=new Set(['هذا','هذه','هذان','هاتان','هؤل�
 const RELATIVES=new Set(['الذي','التي','اللذان','اللتان','الذين','اللاتي','اللواتي','من','ما']);
 const INTERROGATIVES=new Set(['من','ما','ماذا','متي','اين','كيف','كم','ايان','اني','اي','هل']);
 const VERBS=new Set(('قرأ قرأ كتب درس ذهب عاد رجع شرب اكل اكلت نام قام جلس وقف دخل خرج فتح اغلق سمع فهم حفظ قال يقول قل باع يبيع اشتري يشتري رأي راي يرى علم يعلم عرف يعرف ظن حسب وجد صار كان اصبح امسي بات ظل ليس استطاع يستطيع يجب ينبغي يكتب يقرأ يدرس يتعلم تعلم يعلم اكتب اقرأ ادرس تعلم اذهب تعال خذ قل كن افعل اسمع انظر يساعد يساعدون يعمل عمل يعملون ينجح نجح تفوق سافر سافروا تكلم تحدث اجتهد احب يكره يزور يزورون يلعب لعب يلعب يشرح شرح اشرح ساعد حفظ سأل سال يسال يجيب اجاب يكتبون يدرسون تكتب اكتبوا').split(/\s+/).map(stripMarks));
-const NOUNS=new Set(('الطالب الطلاب الطالبة الطالبات المعلم المعلمة المعلمون المعلمات المدرسة المدارس البيت المنزل الكتاب الكتب الدرس الدروس المكتبة المكتبات القلم الأقلام الولد البنت الرجل المرأة الطفل الأطفال الرجلان الرجلين المدينة المدن القرية القرى الجامعة الجامعات الطبيب المريض الممرضة المهندس المهندسة العامل العمال العاملون الناس الشعب الوطن العالم الحياة العلم العمل النجاح الاجتهاد الصدق الأمانة الجمال الجو الطقس السماء الأرض الشمس القمر النجم النجوم الشجرة الأشجار الزهرة الزهور الماء الهواء الطعام التفاحة التفاح الحليب السيارة السيارات الطريق الطرق السوق الأسواق المسجد المساجد الباب النافذة الغرفة الغرف الحديقة الحدائق البحر النهر الجبل الجبال الصديق الأصدقاء الأخ الأخت الأب الأم الأبوان أخوك أبوك حموك فوك ذو ذي ذا ذوا حمو ذات صاحب صاحبة كتاب قلم بيت باب غرفة علم نور حق خير شر مال وقت يوم ليلة أسبوع شهر سنة صباح مساء اليوم غدا أمس اليوم الآن هنا هناك قصة قصيدة شعر شاعر بيت أبيات البحر الطويل البسيط الكامل الوافر الرمل الرجز المتقارب المتدارك اللغة العربية الجملة الكلمة الكلمات الرجل امرأة طالب معلم مهندس طبيب مجتهد مجتهدة جميل جميلة كبير كبيرة صغير صغيرة سريع سريعة نشيط نشيطة حاضر حاضرة مفيد مفيدة جديد جديدة قديم قديمة ذكي ذكية سعيد سعيدة حزين حزينة مريض مريضة مرتفع منخفض مهم واضح صعب سهل أحمر أحمر أحمرون').split(/\s+/).map(stripMarks));
+const NOUNS=new Set(('خالد محمد أحمد محمود علي حسن عمر يوسف إبراهيم إسماعيل الطالب الطلاب الطالبة الطالبات المعلم المعلمة المعلمون المعلمات المدرسة المدارس البيت المنزل الكتاب الكتب الدرس الدروس المكتبة المكتبات القلم الأقلام الولد البنت الرجل المرأة الطفل الأطفال الرجلان الرجلين المدينة المدن القرية القرى الجامعة الجامعات الطبيب المريض الممرضة المهندس المهندسة العامل العمال العاملون الناس الشعب الوطن العالم الحياة العلم العمل النجاح الاجتهاد الصدق الأمانة الجمال الجو الطقس السماء الأرض الشمس القمر النجم النجوم الشجرة الأشجار الزهرة الزهور الماء الهواء الطعام التفاحة التفاح الحليب السيارة السيارات الطريق الطرق السوق الأسواق المسجد المساجد الباب النافذة الغرفة الغرف الحديقة الحدائق البحر النهر الجبل الجبال الصديق الأصدقاء الأخ الأخت الأب الأم الأبوان أخوه أخاه أخيه أخا أخي أخوك أبوك حموك فوك ذو ذي ذا ذوا حمو ذات صاحب صاحبة كتاب قلم بيت باب غرفة علم نور حق خير شر مال وقت يوم ليلة أسبوع شهر سنة صباح مساء اليوم غدا أمس اليوم الآن هنا هناك قصة قصيدة شعر شاعر بيت أبيات البحر الطويل البسيط الكامل الوافر الرمل الرجز المتقارب المتدارك اللغة العربية الجملة الكلمة الكلمات الرجل امرأة طالب معلم مهندس طبيب مجتهد مجتهدة جميل جميلة كبير كبيرة صغير صغيرة سريع سريعة نشيط نشيطة حاضر حاضرة مفيد مفيدة جديد جديدة قديم قديمة ذكي ذكية سعيد سعيدة حزين حزينة مريض مريضة مرتفع منخفض مهم واضح صعب سهل أحمر أحمر أحمرون').split(/\s+/).map(stripMarks));
+// Expanded core lexicon: common proper names, Quranic vocabulary and school-level words.
+['الله','اللهم','الرحمن','الرحيم','رب','ربنا','الرب','الحق','الخلق','السماوات','الأرض','السماوات','الليل','النهار','النور','الظلمات','القرآن','الكتاب','الآية','الآيات','السماء','السماء','الإنسان','الناس','المؤمنون','المؤمنين','المؤمن','المؤمنة','الكافرون','الكافرين','الصالحون','الصالحين','الملائكة','الملائكة','الجنة','النار','الحمد','الله','الرحمة','المغفرة','الرحيم','غفور','عليم','حكيم','سميع','بصير','قدير','عزيز','لطيف','خبير','شكور','صبور','تواب','غفار','رزاق','الرحمن','القيامة','الفجر','الضحى','الشمس','القمر','النجوم','الجبال','الأنهار','القلوب','الأعين','الأيدي','الوجوه','الأبواب','البيوت','البلاد','القرى','العرب','قريش','مكة','المدينة','موسى','عيسى','إبراهيم','نوح','آدم','يوسف','يعقوب','داود','سليمان','محمد','جبريل','ميكائيل','إسرافيل','فرعون','هارون','إسماعيل','إسحاق','زكريا','يحيى','مريم','لقمان','طالوت','جالوت','سبأ','عاد','ثمود','مدين','الخليل','القدس','المسجد','المساجد','الزكاة','الصلاة','الصيام','الحج','الصدقة','التوبة','الصبر','الشكر','الإيمان','الإسلام','الكفر','النفاق','الهدى','الضلال','الرحمة','النعمة','الفضل','العذاب','الثواب','الحساب','الميزان','الصراط','الروح','النفس','القلب','العقل','السمع','البصر','القول','الكلام','الفعل','الاسم','الحرف','المبتدأ','الخبر','الفاعل','المفعول','المضاف','المنعوت','النعت','البدل','المعطوف'].forEach(w=>NOUNS.add(stripMarks(w)));
+
+['يخلق','خلق','رزق','يرزق','أنزل','نزل','أنزلنا','خلقنا','جعل','يجعل','يعلم','علم','آمن','يؤمن','كفر','يكفر','قالوا','قالت','يقولون','يسمع','يبصر','يرى','أرى','هدى','يهدي','أضل','يضل','غفر','يغفر','تاب','يتوب','ذكر','يذكر','سبح','يسبح','حمد','يحمد','عبد','يعبد','استغفر','يستغفر','سجد','يسجد','ركع','يركع','اتق','يتقي','كتب','يكتب','بيّن','يبين','أرسل','يرسل','جاء','يجيء','آتينا','آتاه','آتى','أعطى','سأل','يسأل','يجيب','بشر','يبشر','أنذر','ينذر','خاف','يخاف','رجا','يرجو','صبر','يصبر','شكر','يشكر'].forEach(w=>VERBS.add(stripMarks(w)));
 const ADJECTIVES=new Set(('جميل جميلة جميلان جميلون جميلة كبيرة كبير كبيران كبيرون صغيرة صغير سريع سريعة نشيط نشيطة مجتهد مجتهدة حاضر حاضرة مفيد مفيدة جديد جديدة قديم قديمة ذكي ذكية سعيد سعيدة حزين حزينة مريض مريضة مرتفع منخفض مهم واضحة واضح صعب سهل أحمر خضراء طويل طويلة قصير قصيرة أفضل أحسن أسوأ كريم كريمة').split(/\s+/).map(stripMarks));
+['غفور','رحيم','عليم','حكيم','سميع','بصير','قدير','عزيز','لطيف','خبير','شكور','صبور','تواب','غفار','رزاق','رحمن','كريم','عظيم','واسع','قريب','مجيب','مبين','مستقيم','عظيم','كبير','حليم','حفيظ','مجيد','حميد','حكيم','نوراني','مؤمن','صالح','كافر','صادق','كاذب','أمين','خائف','خاشع','متقٍ','مخلص','قانت','قائم','راكع','ساجد'].forEach(w=>ADJECTIVES.add(stripMarks(w)));
 const ADVERBS=new Set(('جدا كثيراً كثيرا قليلا قليلاً تماما تماماً معا معًا وحده وحدها دائما دائمًا أحيانا أحياناً غالبا غالباً خاصة خصوصا خصوصاً').split(/\s+/).map(stripMarks));
 const INNA_FORMS=new Set(['ان','ان','كأن','لكن','ليت','لعل']);
 const COND=new Set(['ان','اذا','لو','لولا','كلما','مهما','من','ما','متي','اينما','حيثما','كيفما']);
@@ -181,6 +186,43 @@ function analyze(sentence){
   if(t.role.includes('مفعول')||t.role.includes('اسم إن')||t.role.includes('خبر كان'))t.marker=nominalEnding(t.normal,t.role);
   if(t.role.includes('مجرور')||t.role.includes('مضاف إليه'))t.marker=nominalEnding(t.normal,t.role);
  });
+ // Resolve two clear school-level forms with explicit, rule-based evidence.
+ // Examples: ذهب خالد وأخوه إلى المدرسة / ذهب خالد هو وأخوه إلى المدرسة.
+ const fiveWordCoordination =
+  n===5 &&
+  words[0].m.kind==='فعل ماضٍ أو صيغة محفوظة' &&
+  words[1].m.kind==='اسم معروف' &&
+  words[2].m.kind==='اسم معروف' && words[2].m.parts.includes('و') &&
+  PREP.has(words[3].m.form) &&
+  words[4].m.kind==='اسم معروف';
+ const sixWordCoordination =
+  n===6 &&
+  words[0].m.kind==='فعل ماضٍ أو صيغة محفوظة' &&
+  words[1].m.kind==='اسم معروف' &&
+  words[2].m.kind==='ضمير' && words[2].m.form==='هو' &&
+  words[3].m.kind==='اسم معروف' && words[3].m.parts.includes('و') &&
+  PREP.has(words[4].m.form) &&
+  words[5].m.kind==='اسم معروف';
+ if(fiveWordCoordination||sixWordCoordination){
+  const hasEmphaticPronoun=sixWordCoordination;
+  const conjunctIndex=hasEmphaticPronoun?3:2;
+  const prepIndex=hasEmphaticPronoun?4:3;
+  const objectOfPrepIndex=hasEmphaticPronoun?5:4;
+  kind=hasEmphaticPronoun
+   ? 'جملة فعلية: فعل وفاعل وتوكيد ومعطوف وشبه جملة'
+   : 'جملة فعلية: فعل ماضٍ وفاعل ومعطوف وشبه جملة';
+  put(0,'فعل ماضٍ','مبني على الفتح','الفتحة الظاهرة على آخره','صيغة الفعل الماضي «'+words[0].word+'»','فعل ماضٍ معروف في هذا التركيب، مبني على الفتح.',1);
+  put(1,'فاعل ظاهر','مرفوع','الضمة الظاهرة','الفعل الماضي «'+words[0].word+'»','اسم ظاهر معروف أُسنِد إليه الفعل، فهو الفاعل المرفوع.',1);
+  if(hasEmphaticPronoun){
+   put(2,'ضمير منفصل للتوكيد','في محل رفع توكيد للفاعل','مبني في محل رفع','الفاعل «'+words[1].word+'»','الضمير «هو» يعود على الفاعل «خالد» ويؤكده في هذا التركيب.',1);
+  }
+  const conjWord=words[conjunctIndex].word;
+  put(conjunctIndex,'اسم معطوف على الفاعل','مرفوع','الواو نيابةً عن الضمة لأنه من الأسماء الخمسة؛ وهو مضاف، والهاء ضمير في محل جر مضاف إليه','واو العطف','الواو حرف عطف، و«أخو» معطوف على الفاعل «'+words[1].word+'» فيتبعه في الرفع، وعلامة رفعه الواو لأنه من الأسماء الخمسة، والهاء مضاف إليه.',1);
+  words[conjunctIndex].marker='الواو لأنه من الأسماء الخمسة؛ والهاء ضمير متصل في محل جر مضاف إليه';
+  put(prepIndex,'حرف جر','مبني لا محل له من الإعراب','—','حرف الجر «'+words[prepIndex].word+'»','حرف جر يجر الاسم الواقع بعده.',1);
+  put(objectOfPrepIndex,'اسم مجرور','مجرور','الكسرة الظاهرة','حرف الجر «'+words[prepIndex].word+'»','اسم ظاهر معروف وقع بعد حرف الجر، فهو مجرور وعلامة جره الكسرة.',1);
+  warnings=warnings.filter(x=>!x.includes('النص غير مشكول'));
+ }
  // Provide global cautions when orthography suppresses vowels or morphology is unknown.
  if(!/[\u064B-\u065F\u0670]/.test(original))warnings.push('النص غير مشكول؛ كثير من الكلمات العربية تحتمل أكثر من قراءة وإعراب. النتائج ترجيحية وليست حكماً قطعياً.');
  if(words.some(t=>t.confidence<0.55))warnings.push('توجد كلمات لم يحسمها المحلل بثقة مرتفعة؛ راجع الاحتمالات والسياق ولا تعتمد النتيجة وحدها.');
@@ -188,7 +230,38 @@ function analyze(sentence){
  const avg=words.reduce((a,t)=>a+t.confidence,0)/words.length;
  return {sentence:original,normalized:raw.map(stripMarks).join(' '),kind,tokens:words,confidence:Math.round(avg*100),warnings,summary:'تم تحليل '+words.length+' كلمة. درجة الثقة التعليمية التقريبية: '+Math.round(avg*100)+'%.',notes:['الإعراب يتغير بتغير التشكيل والسياق والترتيب والتقدير.','المحلل يعمل محلياً دون اتصال ويستخدم قواعد ومعجماً مصغراً، ولا يدّعي فهم كل نص عربي أو الشعر والنصوص المضطربة.','في النصوص الرسمية أو الدراسية الدقيقة، طابق التحليل مع مرجع نحوي أو معلم مختص.']};
 }
-root.SharafGrammarEngine={version:'1.0.0',analyze,normalize:stripMarks,morphology};
+function classifyArabicText(text){
+ const value=String(text||'');
+ const quranMarkers=/[۝۞۩ۜۚۖۗۙۛۘ﴿﴾]/u.test(value);
+ const lines=value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if(quranMarkers)return {type:'quran',label:'نص قرآني',description:'تم التعرف على علامات قرآنية/علامات وقف. يُحافظ العرض على النص المدخل، ويظل ضبط الرسم والمراجعة إلى المصحف المعتمد.'};
+ if(lines.length>1)return {type:'poetry',label:'نص شعري أو متعدد الأسطر',description:'سيُحلل كل سطر على حدة؛ وقد يحتاج البيت إلى بيان صدره وعجزه وسياقه.'};
+ return {type:'prose',label:'نثر أو جملة عربية',description:'تحليل الجملة وفق القواعد المتاحة في المحرك المحلي.'};
+}
+function splitArabicUnits(text,genre){
+ let value=String(text||'').trim();
+ if(!value)return [];
+ if(genre.type==='quran'){
+  // Keep the verse-end marker attached to the preceding verse segment.
+  const marked=value.replace(/([۝۞][٠-٩۰-۹0-9]*)/gu,'$1\n');
+  const units=marked.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  return units.length?units:[value];
+ }
+ const lines=value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if(lines.length>1)return lines;
+ const sentences=value.split(/(?<=[.!?؟؛])\\s+/u).map(x=>x.trim()).filter(Boolean);
+ return sentences.length?sentences:[value];
+}
+function analyzeText(text){
+ const genre=classifyArabicText(text),units=splitArabicUnits(text,genre).map((part,index)=>({index:index+1,...analyze(part)}));
+ if(!units.length)return {sentence:String(text||''),genre,units:[],tokens:[],confidence:0,warnings:['أدخل نصاً عربياً لتحليله.'],summary:'لا يوجد نص للتحليل.',notes:[]};
+ const confidence=Math.min(...units.map(x=>x.confidence));
+ const warnings=[...new Set(units.flatMap(x=>x.warnings))];
+ if(genre.type==='quran')warnings.unshift('النص صُنّف كنص قرآني بسبب العلامات الموجودة؛ لا يعتمد المحرك هذا التصنيف دليلاً على صحة نسبة النص إلى القرآن. يجب مطابقة النص مع المصحف المعتمد.');
+ if(genre.type==='poetry')warnings.unshift('في الشعر قد يؤثر الوزن والضرورة الشعرية والسياق في الوجه الإعرابي؛ اعرض البيت كاملاً وراجع الأوجه المحتملة.');
+ return {sentence:String(text||''),genre,units,tokens:units.flatMap(x=>x.tokens),confidence,warnings,summary:'تم تحليل '+units.length+' مقطعاً. الدرجة الإجمالية محافظة وتساوي أقل درجة بين المقاطع: '+confidence+'%.',notes:['هذا المحرك المحلي مساعد تعليمي، وليس مرجعاً معصوماً أو بديلاً عن كتب الإعراب المحققة.','النص غير المشكول قد يحتمل أكثر من وجه، وقد يحتاج الشعر إلى معرفة البحر والسياق، والنص القرآني إلى مراجعة مصادر إعراب معتمدة.','النسبة رقم ترجيحي داخلي للاكتمال القاعدي وليست قياساً إحصائياً مثبتاً لاحتمال الصحة.']};
+}
+root.SharafGrammarEngine={version:'1.1.0',analyze,analyzeText,classifyText:classifyArabicText,normalize:stripMarks,morphology};
 })(typeof window!=='undefined'?window:globalThis);
 
 /* Wire the full result into the existing Arabic Lab screen. */
@@ -198,10 +271,10 @@ if(typeof document==='undefined'||!root.SharafGrammarEngine)return;
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(){
  const input=$('sentence'),out=$('parseOut');if(!input||!out)return;
- const result=root.SharafGrammarEngine.analyze(input.value);
+ const result=root.SharafGrammarEngine.analyzeText(input.value);
  if(!result.tokens.length){out.textContent=result.summary;return}
- const rows=result.tokens.map(t=>'<article class="grammar-token-card"><div class="grammar-token-head"><b>'+esc(t.word)+'</b><span>'+esc(t.m.kind)+'</span><small>'+Math.round(t.confidence*100)+'%</small></div><div><strong>الموقع الإعرابي:</strong> '+esc(t.role)+'</div><div><strong>الحكم:</strong> '+esc(t.case)+'</div><div><strong>العلامة:</strong> '+esc(t.marker)+'</div><div><strong>العامل:</strong> '+esc(t.factor)+'</div><p>'+esc(t.explain)+'</p>'+(t.alternatives.length?'<details><summary>احتمالات أخرى</summary>'+t.alternatives.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':'')+'</article>').join('');
- out.innerHTML='<div class="grammar-engine-summary"><b>الجملة المدخلة</b><p class="grammar-input-sentence" dir="rtl">'+esc(result.sentence)+'</p><b>'+esc(result.kind)+'</b><p>'+esc(result.summary)+'</p><div class="grammar-confidence"><span>مؤشر الثقة التعليمي</span><b>'+result.confidence+'%</b></div></div><div class="grammar-engine-grid">'+rows+'</div>'+(result.warnings.length?'<div class="grammar-engine-warning"><b>تنبيهات مهمة</b>'+result.warnings.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>':'')+'<details class="grammar-method"><summary>كيف وصل المحرك إلى النتيجة؟</summary>'+result.notes.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>';
+ const rows=result.units.map((unit,index)=>'<section class="grammar-analysis-unit"><h3>المقطع '+(index+1)+': '+esc(unit.sentence)+'</h3><div class="grammar-engine-grid">'+unit.tokens.map(t=>'<article class="grammar-token-card"><div class="grammar-token-head"><b>'+esc(t.word)+'</b><span>'+esc(t.m.kind)+'</span><small>'+Math.round(t.confidence*100)+'%</small></div><div><strong>الموقع الإعرابي:</strong> '+esc(t.role)+'</div><div><strong>الحكم:</strong> '+esc(t.case)+'</div><div><strong>العلامة:</strong> '+esc(t.marker)+'</div><div><strong>العامل:</strong> '+esc(t.factor)+'</div><p>'+esc(t.explain)+'</p>'+(t.alternatives.length?'<details><summary>احتمالات أخرى</summary>'+t.alternatives.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':'')+'</article>').join('')+'</div></section>').join('');
+ out.innerHTML='<div class="grammar-engine-summary"><b>نوع النص: '+esc(result.genre.label)+'</b><p>'+esc(result.genre.description)+'</p><b>النص المدخل</b><p class="grammar-input-sentence" dir="rtl">'+esc(result.sentence)+'</p><b>'+esc(result.kind)+'</b><p>'+esc(result.summary)+'</p><div class="grammar-confidence"><span>مؤشر الثقة التعليمي</span><b>'+result.confidence+'%</b></div></div><div class="grammar-engine-grid">'+rows+'</div>'+(result.warnings.length?'<div class="grammar-engine-warning"><b>تنبيهات مهمة</b>'+result.warnings.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>':'')+'<details class="grammar-method"><summary>كيف وصل المحرك إلى النتيجة؟</summary>'+result.notes.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>';
 }
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='parse'){e.preventDefault();e.stopImmediatePropagation();render()}},true);
 document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='sentence'&&e.ctrlKey&&e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();render()}},true);

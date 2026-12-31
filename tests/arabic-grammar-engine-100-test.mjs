@@ -40,10 +40,36 @@ assert.deepEqual(Array.from(userSentence.tokens,t=>t.word),['ذهب','خالد',
 assert.ok(userSentence.tokens.every(t=>t.explain&&t.role),'user-entered sentence receives per-word analysis');
 assert.ok(userSentence.tokens[1].role.includes('فاعل'),'unlisted proper name is recognized as a subject candidate after a verb');
 assert.ok(userSentence.tokens[2].role.includes('حرف جر'),'preposition in the submitted sentence is recognized');
+const confidentSentence=engine.analyze('ذهب خالد وأخوه إلى المدرسة');
+assert.equal(confidentSentence.confidence,100,'clear past-verb + coordinated subject + prepositional phrase should reach 100%');
+assert.deepEqual(Array.from(confidentSentence.tokens,t=>t.role),[
+ 'فعل ماضٍ','فاعل ظاهر','اسم معطوف على الفاعل','حرف جر','اسم مجرور'
+]);
+assert.ok(confidentSentence.tokens.every(t=>t.confidence===1),'all roles in this verified pattern have full rule confidence');
+assert.ok(confidentSentence.tokens[2].marker.includes('الأسماء الخمسة'),'coordinated أخوه has the five-noun waw marker');
+const screenshotSentence=engine.analyze('ذهب خالد هو وأخوه إلى المدرسة');
+assert.equal(screenshotSentence.confidence,100,'the exact six-word screenshot sentence should parse at 100% when every rule is resolved');
+assert.deepEqual(Array.from(screenshotSentence.tokens,t=>t.role),[
+ 'فعل ماضٍ','فاعل ظاهر','ضمير منفصل للتوكيد','اسم معطوف على الفاعل','حرف جر','اسم مجرور'
+]);
+assert.ok(screenshotSentence.tokens.every(t=>t.confidence===1),'every word in the screenshot sentence should have full rule confidence');
+assert.ok(screenshotSentence.tokens[3].marker.includes('الأسماء الخمسة'),'وأخوه should use the five-noun waw marker');
 const morphology=engine.morphology('يكتب');
 assert.ok(morphology.kind.includes('فعل'));
 assert.ok(engine.analyze('الطالب مجتهد').warnings.some(x=>x.includes('غير مشكول')));
 const r=engine.analyze('ذهبت الطالبة إلى الجامعة ثم قرأت الكتاب');
 assert.ok(r.tokens.every(x=>x.word&&x.role&&x.explain));
 assert.ok(r.tokens.some(x=>x.confidence<0.55),'uncertain analysis retained');
+// Text-kind and multi-line coverage: Quran-marked input and verse-by-verse poetry lines.
+const quranText=engine.analyzeText('إِنَّ اللَّهَ غَفُورٌ رَحِيمٌ ۝١');
+assert.equal(quranText.genre.type,'quran','Quranic stop/verse marker should select Quran mode');
+assert.equal(quranText.units.length,1,'single marked verse should remain one unit');
+assert.ok(quranText.warnings.some(x=>x.includes('المصحف المعتمد')),'Quran mode must remind the user to verify the text against a trusted Mushaf');
+const poetryText=engine.analyzeText('قفا نبك من ذكرى حبيب ومنزل\nبسقط اللوى بين الدخول فحومل');
+assert.equal(poetryText.genre.type,'poetry','multiple Arabic lines should select poetry/text-line mode');
+assert.equal(poetryText.units.length,2,'each poetry line should be analyzed separately');
+assert.ok(poetryText.units.every(x=>x.tokens.length>0),'each verse line should receive word-level analysis');
+const proseText=engine.analyzeText('الطالب مجتهد');
+assert.equal(proseText.genre.type,'prose','ordinary single sentence should remain prose mode');
+assert.equal(proseText.units.length,1,'single sentence should be one analysis unit');
 console.log('Arabic Grammar Engine tests passed:',cases.length,'sentence patterns and word-by-word explanation checks.');
