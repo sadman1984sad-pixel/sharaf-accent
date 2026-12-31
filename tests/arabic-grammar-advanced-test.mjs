@@ -22,7 +22,7 @@ assert.equal(exact.quranMatch.status,'exact','Quran excerpt matches the corpus e
 assert.equal(exact.quranMatch.verseKey,'20:114','the phrase is located in Taha 20:114');
 assert.equal(exact.units[0].tokens.length,5,'attached waw and the imperative are separated for detailed analysis');
 assert.ok(exact.units[0].tokens.some(t=>t.role==='منادى مضاف'),'ربِّ is parsed as a vocative annexed noun');
-assert.ok(exact.units[0].tokens.some(t=>t.role==='تمييز منصوب'),'علماً is parsed as accusative tamyiz');
+assert.ok(exact.units[0].tokens.some(t=>t.role.includes('مفعول به ثانٍ')&&t.alternatives.some(a=>a.includes('تمييز'))),'علماً exposes both the second-object and tamyiz readings');
 assert.ok(exact.units[0].tokens.some(t=>t.role==='فعل أمر'),'imperative verbs are identified');
 assert.ok(exact.confidence<100,'an unresolved contextual waw keeps the grammar completion below 100');
 assert.ok(exact.quranMatch.status==='exact','source matching is not conflated with grammatical completion');
