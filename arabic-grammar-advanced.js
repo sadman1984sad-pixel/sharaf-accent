@@ -386,10 +386,14 @@ function applyGeneralRules(sentence,base){
  const ambiguous=ts.filter(t=>(t.alternatives||[]).length>0).length;
  const low=ts.filter(t=>(Number(t.confidence)||0)<.55).length;
  const nSafe=Math.max(1,ts.length);
- out.ruleCoverage={tokens:ts.length,resolved:ts.length-unresolved,unresolved,ambiguous,lowConfidence:low,appliedRules:rules.length};
- out.confidence=Math.max(0,Math.min(100,Math.round(100-(unresolved/nSafe*32)-(ambiguous/nSafe*12)-(low/nSafe*12))));
+ const ruleSupport=ts.reduce((sum,t)=>sum+Math.max(0,Math.min(1,Number(t.confidence)||0)),0)/nSafe;
+ const coverage=(ts.length-unresolved)/nSafe;
+ const ambiguityRate=ambiguous/nSafe,lowRate=low/nSafe;
+ const completion=Math.max(0,Math.min(100,Math.round((ruleSupport*.55+coverage*.45)*100-(ambiguityRate*8)-(lowRate*5))));
+ out.ruleCoverage={tokens:ts.length,resolved:ts.length-unresolved,unresolved,ambiguous,lowConfidence:low,appliedRules:rules.length,ruleSupport:Math.round(ruleSupport*100),coverage:Math.round(coverage*100),ambiguityRate:Math.round(ambiguityRate*100)};
+ out.confidence=completion;
  out.confidenceLabel='مؤشر اكتمال الإعراب';
- out.confidenceCaveat='هذا مؤشر اكتمال تغطية القواعد والكلمات، وليس احتمالاً إحصائياً مثبتاً لصحة الإعراب.';
+ out.confidenceCaveat='يجمع هذا المؤشر بين تغطية الكلمات، وقوة القواعد المطبقة، وعدد المواضع البديلة أو غير المحسومة. ليس احتمالاً إحصائياً مثبتاً لصحة الإعراب.';
  if(unresolved||ambiguous)out.warnings.push('بقيت مواضع محتملة أو غير محسومة. لم تُرفع النتيجة إلى الدرجة الكاملة، وتظهر البدائل للمراجعة.');
  out.notes=[...(out.notes||[]),out.confidenceCaveat,'التحليل الآلي قد يحتاج إلى سياق سابق أو لاحق، وتشكيل، وقرينة معنوية، ومرجع متخصص.'];
  return out;
