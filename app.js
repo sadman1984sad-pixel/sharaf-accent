@@ -27,16 +27,19 @@ function renderWords(){let q=$('wordSearch').value.trim().toLowerCase();let arr=
 function renderFav(){cards('favoriteWords',words.filter(w=>saved().includes(w.id)))}
 function speak(t,l=target){
  const locale=langs[l]?.voice||'en-US';
+ const browserSpeak=()=>{
+  if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){toast('النطق غير متاح. تحقق من تثبيت صوت اللغة في الهاتف.');return false}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t));u.lang=locale;u.rate=.88;u.onerror=()=>toast('تعذّر تشغيل الصوت البديل لهذه اللغة');speechSynthesis.speak(u);return true}catch(e){toast('تعذّر تشغيل الصوت على هذا الجهاز');return false}
+ };
  if(window.AndroidTTS){
-   const run=()=>{let status='error';try{status=AndroidTTS.speak(String(t),locale)}catch(e){status='error'}
-     if(status==='initializing'){toast('جارٍ تجهيز محرك النطق…');setTimeout(run,650);return}
-     if(status==='ready'){toast('');return}
-     if(status==='language_missing'||status==='language_unsupported'){toast('صوت هذه اللغة غير مثبت. ثبّت بيانات الصوت من إعدادات تحويل النص إلى كلام في الهاتف.');return}
-     toast('تعذّر تشغيل النطق. تحقق من محرك تحويل النص إلى كلام في إعدادات الهاتف.');
-   };run();return;
+  let status='error';try{status=AndroidTTS.speak(String(t),locale)}catch(e){}
+  if(status==='initializing'){toast('جارٍ تجهيز محرك النطق…');let tries=0;const poll=()=>{let s='error';try{s=AndroidTTS.speak(String(t),locale)}catch(e){}if(s==='initializing'&&tries++<20){setTimeout(poll,350);return}if(s!=='ready'){if(!browserSpeak())toast('تعذّر تشغيل الصوت')}else toast('')};setTimeout(poll,350);return}
+  if(status==='ready'){toast('');return}
+  if(browserSpeak())return;
+  toast(status==='language_missing'||status==='language_unsupported'?'صوت اللغة غير مثبت، ولم يتوفر صوت بديل.':'تعذّر تشغيل الصوت');
+  return;
  }
- if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){toast('النطق غير متاح في هذا المتصفح');return}
- try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t));u.lang=locale;u.rate=.88;u.onerror=()=>toast('تعذّر تشغيل الصوت. تحقق من أصوات اللغة المثبتة.');speechSynthesis.speak(u)}catch(e){toast('تعذّر تشغيل النطق على هذا الجهاز')}
+ browserSpeak();
 }
 function openWord(id){let w=words[id];if(!w)return;let fav=saved().includes(id);$('modalBody').innerHTML='<div class="modal-emoji">'+w.icon+'</div><span class="eyebrow">'+esc(cats[w.cat]||'مفردات')+'</span><h2>'+esc(w.ar)+'</h2><div class="translations">'+Object.entries(langs).map(([k,l])=>'<div class="translation"><small>'+l.name+'</small><b dir="auto">'+esc(w[k])+'</b></div>').join('')+'</div><div class="modal-actions"><button class="primary-btn" id="speakWord">🔊 استمع</button><button class="secondary-btn" id="saveWord">'+(fav?'★ محفوظة':'☆ احفظ الكلمة')+'</button></div>';$('wordModal').classList.remove('hidden');$('speakWord').onclick=()=>speak(w[target]);$('saveWord').onclick=()=>{let a=saved();a=a.includes(id)?a.filter(x=>x!==id):a.concat(id);localStorage.setItem('sharaf-favorites',JSON.stringify(a));$('saveWord').textContent=a.includes(id)?'★ محفوظة':'☆ احفظ الكلمة';toast(a.includes(id)?'تم حفظ الكلمة':'أزيلت من المحفوظات')}}
 $('categorySelect').innerHTML='<option value="all">كل المجموعات</option>'+Object.entries(cats).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
@@ -119,8 +122,8 @@ function renderDialog(){
  dialogLines.map((r,i)=>'<div class="dialogue-row '+(i%2?'right':'')+'"><b>'+esc(r[0])+'</b><strong>'+esc(r[ix])+'</strong><small class="arabic-translation">'+esc(r[1])+'</small><details class="sentence-translations"><summary>عرض ترجمة الجملة بكل اللغات</summary>'+['en','fr','tr','de'].map(code=>'<p><b>'+names[code]+' · </b><span dir="auto">'+esc(r[{en:2,fr:3,tr:4,de:5}[code]])+'</span></p>').join('')+'</details><button class="speak-btn" data-speech="'+esc(r[ix])+'" data-language="'+l+'">🔊 استمع للجملة</button></div>').join('')+
  '<section class="dialog-vocab"><h3>مفردات من الحوار وترجمتها</h3><div class="vocab-list">'+d.vocab.map(v=>'<article class="vocab-entry"><b>'+esc(v[ix])+'</b><small>العربية: '+esc(v[1])+'</small><small>English: '+esc(v[2])+'</small><small>Français: '+esc(v[3])+'</small><small>Türkçe: '+esc(v[4])+'</small><small>Deutsch: '+esc(v[5])+'</small><button class="speak-btn" data-speech="'+esc(v[ix])+'" data-language="'+l+'">🔊 نطق</button></article>').join('')+'</div></section>'+
  '<section class="dialog-practice"><h3>تدرّب على الفهم</h3><p>ما أفضل طريقة للتعلّم من هذا الحوار؟</p><div class="practice-options"><button data-practice="1">قراءة الجمل ومقارنة الترجمات ثم إعادة الاستماع</button><button data-practice="0">حفظ آخر جملة فقط دون فهم السياق</button></div><p id="dialogFeedback" class="muted"></p></section>'+ '<section class="dialog-roleplay"><h3>مختبر تمثيل الأدوار</h3><p class="muted">نفّذ الموقف بصوتك، وبدّل الدور بين الطرفين.</p><ol>'+(d.roleplay||[]).map(task=>'<li>'+esc(task)+'</li>').join('')+'</ol></section>'+ '<section class="dialog-questions"><h3>أسئلة فهم الموقف</h3><ol>'+(d.questions||[]).map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol><p class="muted">أجب شفهياً أو دوّن إجاباتك، ثم أعد الاستماع إلى الحوار للتحقق.</p></section>';
- $('playDialog').onclick=async()=>{if(!('speechSynthesis'in window)&&!window.AndroidTTS){toast('النطق غير متاح');return}for(const line of dialogLines){if(!document.getElementById('playDialog'))break;await new Promise(resolve=>{const text=line[ix];if(window.AndroidTTS){let tries=0;const poll=()=>{let s='error';try{s=AndroidTTS.speak(text,langs[l].voice)}catch(e){}if(s==='initializing'&&tries++<12){setTimeout(poll,500);return}setTimeout(resolve,Math.max(900,text.length*65));};poll()}else{const u=new SpeechSynthesisUtterance(text);u.lang=langs[l].voice;u.rate=.88;u.onend=resolve;u.onerror=resolve;speechSynthesis.speak(u)}})}};
- $('stopDialog').onclick=()=>{if(window.AndroidTTS)try{AndroidTTS.stop()}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel()};
+ $('playDialog').onclick=async()=>{const play=document.getElementById('playDialog');if(!play)return;play.disabled=true;play.textContent='⏳ جارٍ تشغيل الحوار…';if(window.AndroidTTS)try{AndroidTTS.stop()}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel();for(let i=0;i<dialogLines.length;i++){if(!document.getElementById('playDialog'))break;const text=dialogLines[i][ix];await new Promise(resolve=>{let finished=false;const done=()=>{if(finished)return;finished=true;resolve()};if(window.AndroidTTS?.speakDialogSegment){let tries=0;const poll=()=>{let s='error';try{s=AndroidTTS.speakDialogSegment(text,langs[l].voice,.88,i)}catch(e){}if(s==='initializing'&&tries++<20){setTimeout(poll,350);return}if(s!=='ready'){if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance(text);u.lang=langs[l].voice;u.rate=.88;u.onend=done;u.onerror=done;speechSynthesis.speak(u)}else done()}};poll()}else if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance(text);u.lang=langs[l].voice;u.rate=.88;u.onend=done;u.onerror=done;speechSynthesis.speak(u)}else done()});}const p=document.getElementById('playDialog');if(p){p.disabled=false;p.textContent='🔊 استمع إلى الحوار كاملاً'}};
+ $('stopDialog').onclick=()=>{if(window.AndroidTTS)try{AndroidTTS.stop()}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel();const p=document.getElementById('playDialog');if(p){p.disabled=false;p.textContent='🔊 استمع إلى الحوار كاملاً'}};
  document.querySelectorAll('[data-practice]').forEach(b=>b.onclick=()=>{$('dialogFeedback').textContent=b.dataset.practice==='1'?'إجابة صحيحة! قارن المعنى بين اللغات ثم استمع وكرر.':'حاول مجدداً: افهم السياق وقارن المعنى ثم استمع.'});
 }
 $('dialogSelect').onchange=renderDialog;$('dialogLang').onchange=renderDialog;$('dialogLevel').onchange=renderDialog;
