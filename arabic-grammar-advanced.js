@@ -200,7 +200,7 @@ function applyGeneralRules(sentence,base){
  }
  // Objects of time and place, and circumstantial accusative.
  for(let i=1;i<n;i++){
-  if(TIME_PLACE.has(ws[i])&&isVerb(ts[i-1])){
+  if(TIME_PLACE.has(ws[i])&&ts.slice(0,i).some(x=>isVerb(x))){
    add('المفعول فيه (الظرف)','ظرف الزمان أو المكان منصوب، وقد يجر بحرف جر أو يأتي خبراً/مضافاً إليه.');
    set(i,'ظرف زمان/مكان (مفعول فيه)','منصوب إذا استعمل ظرفاً','الفتحة أو علامة فرعية','الفعل السابق','يبيّن زمان وقوع الفعل أو مكانه؛ ويُراجع احتمال الجر أو الإضافة بحسب التركيب.',.82,['قد يكون اسماً مجروراً أو مضافاً إليه في سياق آخر.']);
   }
@@ -214,10 +214,11 @@ function applyGeneralRules(sentence,base){
  // Common verbal nouns used as maf'ul mutlaq or maf'ul li-ajlih.
  for(let i=1;i<n;i++){
   const prev=ws[i-1],current=ws[i];
-  if(VERBAL_NOUNS[prev]&&current===norm(VERBAL_NOUNS[prev])){
+  const priorVerb=ts.slice(0,i).map(stem).reverse().find(x=>Object.prototype.hasOwnProperty.call(VERBAL_NOUNS,x));
+  if(priorVerb&&current===norm(VERBAL_NOUNS[priorVerb])){
    add('المفعول المطلق','مصدر منصوب من لفظ فعله أو معناه لتوكيد الفعل أو بيان نوعه أو عدده.');
-   set(i,'مفعول مطلق','منصوب','الفتحة أو علامة فرعية','المصدر من لفظ الفعل '+raw[i-1],'مصدر من لفظ الفعل السابق أو من مادته، فيأتي مفعولاً مطلقاً للتوكيد أو بيان النوع/العدد.',.94);
-  }else if(PURPOSE.has(current)&&isVerb(ts[i-1])){
+   set(i,'مفعول مطلق','منصوب','الفتحة أو علامة فرعية','المصدر من لفظ الفعل '+priorVerb,'مصدر من لفظ الفعل السابق أو من مادته، فيأتي مفعولاً مطلقاً للتوكيد أو بيان النوع/العدد.',.94);
+  }else if(PURPOSE.has(current)&&ts.slice(0,i).some(x=>isVerb(x))){
    add('المفعول لأجله','مصدر منصوب يبين علة وقوع الفعل، ويشترط فيه ما يقرره النحاة من اتحاد الفاعل والزمان غالباً.');
    set(i,'مفعول لأجله محتمل','منصوب','الفتحة أو علامة فرعية','مصدر يبين سبب الفعل','يدل المصدر على علة وقوع الفعل، ويُراجع اتحاد الفاعل والزمان وموقع اللام إن وجدت.',.80,['قد يكون مفعولاً مطلقاً أو حالاً في بعض التراكيب.']);
   }
@@ -247,10 +248,8 @@ function applyGeneralRules(sentence,base){
    if(subject>0){
     set(subject,'فاعل ظاهر','مرفوع','الضمة أو علامة فرعية','الفعل '+raw[0],'اسم أسند إليه الفعل وقام به في الجملة الفعلية؛ يراجع احتمال البناء للمجهول عند وجود تشكيل يدل عليه.',.93);
     let next=subject+1;
-    if(next<n&&TRANSITIVE.has(ws[0])&&isNoun(ts[next])&&!isPrep(ts[next])&&!ADJECTIVE_FORMS.has(ws[next])&&!/^ال/.test(ws[next])===false){
-     set(next,'مفعول به','منصوب','الفتحة أو علامة فرعية','الفعل المتعدي '+raw[0],'اسم وقع عليه فعل الفاعل، والفعل في هذا الاستعمال متعدٍ إلى مفعول به.',.90);
-    }else if(next<n&&TRANSITIVE.has(ws[0])&&isNoun(ts[next])&&!isPrep(ts[next])&&!ADJECTIVE_FORMS.has(ws[next])&&!/^[ال]/.test(raw[subject])===false){
-     set(next,'مفعول به محتمل','منصوب','الفتحة أو علامة فرعية','الفعل المتعدي '+raw[0],'قد يكون الاسم مفعولاً به؛ ويُراجع احتمال النعت أو العطف وفق المطابقة والسياق.',.76,['قد يكون نعتاً أو معطوفاً إذا اتفق مع الاسم السابق.']);
+    if(next<n&&TRANSITIVE.has(ws[0])&&isNoun(ts[next])&&!isPrep(ts[next])&&!ADJECTIVE_FORMS.has(ws[next])){
+     set(next,'مفعول به محتمل','منصوب','الفتحة أو علامة فرعية','الفعل المتعدي '+raw[0],'يرجح المفعول به لأن الفعل متعدٍ ويليه اسم بعد الفاعل؛ راجع احتمال النعت أو العطف عند وجود قرينة مطابقة.',.84,['قد يكون نعتاً أو معطوفاً إذا طابَق الاسم السابق في التعريف والتنكير والإعراب.']);
     }else if(next<n&&ADJECTIVE_FORMS.has(ws[next])){
      set(next,'نعت أو خبر محتمل','يتبع المنعوت أو يرفع خبراً','بحسب موقعه','الاسم السابق '+raw[subject],'إذا كان الوصف نكرة بعد معرفة فقد يكون خبراً، وإذا طابق المنعوت في التعريف والتنكير فقد يكون نعتاً.',.76,['خبر للمبتدأ المحذوف/جملة مستأنفة.']);
     }
