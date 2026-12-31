@@ -232,7 +232,7 @@ function analyze(sentence){
 function classifyArabicText(text){
  const value=String(text||'');
  const quranMarkers=/[۝۞۩ۜۚۖۗۙۛۘ﴿﴾]/u.test(value);
- const lines=value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+ const lines=value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
  if(quranMarkers)return {type:'quran',label:'نص قرآني',description:'تم التعرف على علامات قرآنية/علامات وقف. يُحافظ العرض على النص المدخل، ويظل ضبط الرسم والمراجعة إلى المصحف المعتمد.'};
  if(lines.length>1)return {type:'poetry',label:'نص شعري أو متعدد الأسطر',description:'سيُحلل كل سطر على حدة؛ وقد يحتاج البيت إلى بيان صدره وعجزه وسياقه.'};
  return {type:'prose',label:'نثر أو جملة عربية',description:'تحليل الجملة وفق القواعد المتاحة في المحرك المحلي.'};
@@ -242,11 +242,11 @@ function splitArabicUnits(text,genre){
  if(!value)return [];
  if(genre.type==='quran'){
   // Keep the verse-end marker attached to the preceding verse segment.
-  const marked=value.replace(/([۝۞])/gu,'$1\\n');
-  const units=marked.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+  const marked=value.replace(/([۝۞])/gu,'$1\n');
+  const units=marked.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
   return units.length?units:[value];
  }
- const lines=value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+ const lines=value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
  if(lines.length>1)return lines;
  const sentences=value.split(/(?<=[.!?؟؛])\\s+/u).map(x=>x.trim()).filter(Boolean);
  return sentences.length?sentences:[value];
