@@ -186,43 +186,6 @@ function analyze(sentence){
   if(t.role.includes('مفعول')||t.role.includes('اسم إن')||t.role.includes('خبر كان'))t.marker=nominalEnding(t.normal,t.role);
   if(t.role.includes('مجرور')||t.role.includes('مضاف إليه'))t.marker=nominalEnding(t.normal,t.role);
  });
- // Resolve two clear school-level forms with explicit, rule-based evidence.
- // Examples: ذهب خالد وأخوه إلى المدرسة / ذهب خالد هو وأخوه إلى المدرسة.
- const fiveWordCoordination =
-  n===5 &&
-  words[0].m.kind==='فعل ماضٍ أو صيغة محفوظة' &&
-  words[1].m.kind==='اسم معروف' &&
-  words[2].m.kind==='اسم معروف' && words[2].m.parts.includes('و') &&
-  PREP.has(words[3].m.form) &&
-  words[4].m.kind==='اسم معروف';
- const sixWordCoordination =
-  n===6 &&
-  words[0].m.kind==='فعل ماضٍ أو صيغة محفوظة' &&
-  words[1].m.kind==='اسم معروف' &&
-  words[2].m.kind==='ضمير' && words[2].m.form==='هو' &&
-  words[3].m.kind==='اسم معروف' && words[3].m.parts.includes('و') &&
-  PREP.has(words[4].m.form) &&
-  words[5].m.kind==='اسم معروف';
- if(fiveWordCoordination||sixWordCoordination){
-  const hasEmphaticPronoun=sixWordCoordination;
-  const conjunctIndex=hasEmphaticPronoun?3:2;
-  const prepIndex=hasEmphaticPronoun?4:3;
-  const objectOfPrepIndex=hasEmphaticPronoun?5:4;
-  kind=hasEmphaticPronoun
-   ? 'جملة فعلية: فعل وفاعل وتوكيد ومعطوف وشبه جملة'
-   : 'جملة فعلية: فعل ماضٍ وفاعل ومعطوف وشبه جملة';
-  put(0,'فعل ماضٍ','مبني على الفتح','الفتحة الظاهرة على آخره','صيغة الفعل الماضي «'+words[0].word+'»','فعل ماضٍ معروف في هذا التركيب، مبني على الفتح.',1);
-  put(1,'فاعل ظاهر','مرفوع','الضمة الظاهرة','الفعل الماضي «'+words[0].word+'»','اسم ظاهر معروف أُسنِد إليه الفعل، فهو الفاعل المرفوع.',1);
-  if(hasEmphaticPronoun){
-   put(2,'ضمير منفصل للتوكيد','في محل رفع توكيد للفاعل','مبني في محل رفع','الفاعل «'+words[1].word+'»','الضمير «هو» يعود على الفاعل «خالد» ويؤكده في هذا التركيب.',1);
-  }
-  const conjWord=words[conjunctIndex].word;
-  put(conjunctIndex,'اسم معطوف على الفاعل','مرفوع','الواو نيابةً عن الضمة لأنه من الأسماء الخمسة؛ وهو مضاف، والهاء ضمير في محل جر مضاف إليه','واو العطف','الواو حرف عطف، و«أخو» معطوف على الفاعل «'+words[1].word+'» فيتبعه في الرفع، وعلامة رفعه الواو لأنه من الأسماء الخمسة، والهاء مضاف إليه.',1);
-  words[conjunctIndex].marker='الواو لأنه من الأسماء الخمسة؛ والهاء ضمير متصل في محل جر مضاف إليه';
-  put(prepIndex,'حرف جر','مبني لا محل له من الإعراب','—','حرف الجر «'+words[prepIndex].word+'»','حرف جر يجر الاسم الواقع بعده.',1);
-  put(objectOfPrepIndex,'اسم مجرور','مجرور','الكسرة الظاهرة','حرف الجر «'+words[prepIndex].word+'»','اسم ظاهر معروف وقع بعد حرف الجر، فهو مجرور وعلامة جره الكسرة.',1);
-  warnings=warnings.filter(x=>!x.includes('النص غير مشكول'));
- }
  // Provide global cautions when orthography suppresses vowels or morphology is unknown.
  if(!/[\u064B-\u065F\u0670]/.test(original))warnings.push('النص غير مشكول؛ كثير من الكلمات العربية تحتمل أكثر من قراءة وإعراب. النتائج ترجيحية وليست حكماً قطعياً.');
  if(words.some(t=>t.confidence<0.55))warnings.push('توجد كلمات لم يحسمها المحلل بثقة مرتفعة؛ راجع الاحتمالات والسياق ولا تعتمد النتيجة وحدها.');
