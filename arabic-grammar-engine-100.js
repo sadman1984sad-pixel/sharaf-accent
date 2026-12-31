@@ -243,7 +243,7 @@ function splitArabicUnits(text,genre){
  if(!value)return [];
  if(genre.type==='quran'){
   // Keep the verse-end marker attached to the preceding verse segment.
-  const marked=value.replace(/([۝۞])/gu,'$1\n');
+  const marked=value.replace(/([۝۞][٠-٩۰-۹0-9]*)/gu,'$1\n');
   const units=marked.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
   return units.length?units:[value];
  }
