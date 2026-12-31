@@ -27,7 +27,7 @@ for (const id of ['space-garden','grandmas-garden','robot-kindness']) {
   }
 }
 assert.ok(data.stories.length >= 16, 'children story library should include the six new adventures');
-for (const id of ['ocean-rescue','mystery-library','powerless-day','new-school-friend','neighbourhood-inventors','forest-guardians']) {
+for (const id of ['ocean-rescue','mystery-library','powerless-day','new-friend','neighbourhood-inventors','forest-guardians']) {
   const story = data.stories.find(x => x.id === id);
   assert.ok(story, 'missing expanded story: '+id);
   assert.equal(story.length, 'long', id+' must be a long story');
