@@ -37,10 +37,10 @@ assert.ok(ui.includes('data-culture-back')&&ui.includes('الدرس السابق
 assert.ok(ui.includes('history.pushState')&&ui.includes("addEventListener('popstate'"),'browser and Android history');
 assert.ok(ui.includes('sharaf-culture-favorites'),'offline favorites');
 assert.ok(css.length>7000&&css.includes('.culture-grid')&&css.includes('@media(max-width:560px)')&&css.includes('.light .culture-card'),'responsive culture styling');
-assert.ok(sw.includes('v1.0.2')&&sw.includes('culture-curriculum.js')&&sw.includes('culture.js')&&sw.includes('culture.css'),'offline service worker cache');
+assert.ok(sw.includes('v1.0.3')&&sw.includes('culture-curriculum.js')&&sw.includes('culture.js')&&sw.includes('culture.css'),'offline service worker cache');
 assert.ok(workflow.includes('node tests/culture-test.mjs'),'CI runs culture curriculum tests');
 assert.ok(workflow.includes('cp index.html')&&['culture-curriculum.js','culture.js','culture.css'].every(name=>workflow.includes(name)),'Android packages all culture assets');
 assert.ok(java.includes('speakWithRate')&&java.includes('setSpeechRate'),'Android variable speech rate bridge');
-assert.equal(JSON.parse(pkgText).version,'1.0.2');
-assert.ok(gradle.includes('versionCode 21')&&gradle.includes("versionName '1.0.2'"),'Android version metadata');
+assert.equal(JSON.parse(pkgText).version,'1.0.3');
+assert.ok(gradle.includes('versionCode 22')&&gradle.includes("versionName '1.0.3'"),'Android version metadata');
 console.log('Sharaf Al-Alsun 0.8.0 culture tests passed:',JSON.stringify({dialects:dialects.length,everyday:dialects.filter(x=>x.track==='everyday').length,regional:dialects.filter(x=>x.track==='regional').length,aae:dialects.filter(x=>x.track==='aae').length,music:music.length,musicClassic:music.filter(x=>x.year<2000).length,musicModern:music.filter(x=>x.year>=2016).length,cinema:cinema.length,cinemaClassic:cinema.filter(x=>x.year<2000).length,cinemaModern:cinema.filter(x=>x.year>=2016).length}));
