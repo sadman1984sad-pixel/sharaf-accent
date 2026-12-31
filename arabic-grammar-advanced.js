@@ -58,31 +58,43 @@ function locateSequence(haystack,needle,allowOneTypo){
  }
  return null;
 }
+function flattenQuran(){
+ getVerses();
+ if(!verseIndex)return [];
+ const all=[];
+ for(const verse of verseCache){
+  verse.tokens.forEach((token,index)=>all.push({token,verse,index}));
+ }
+ return all;
+}
+function distinctVerseSpan(flat,start,length){
+ const rows=[],seen=new Set();
+ for(let i=start;i<start+length;i++){
+  const v=flat[i]?.verse;if(!v)continue;
+  if(!seen.has(v.key)){seen.add(v.key);rows.push(v)}
+ }
+ return rows;
+}
 function findQuranMatch(text,mode){
  const raw=String(text||'').trim(),input=wordsOf(raw),marked=/[۝۞۩﴿﴾]/u.test(raw);
  if(!input.length)return {status:'none',candidates:[]};
  const allowShort=mode==='quran'||marked;
  if(input.length<(allowShort?2:3))return {status:'none',candidates:[],reason:'too-short'};
- const verses=getVerses();
- if(!verses.length)return {status:'unavailable',candidates:[],reason:'quran-data-not-loaded'};
- const exact=[],near=[];
- const possible=(verse)=>locateSequence(verse.tokens,input,false);
- for(const v of verses){
-  const match=possible(v);
-  if(match)exact.push({verse:v,start:match.start,matchedWords:input.length});
+ const flat=flattenQuran();
+ if(!flat.length)return {status:'unavailable',candidates:[],reason:'quran-data-not-loaded'};
+ const corpus=flat.map(x=>x.token);
+ const exact=locateSequence(corpus,input,false);
+ if(exact){
+  const verses=distinctVerseSpan(flat,exact.start,input.length);
+  const first=verses[0],last=verses[verses.length-1];
+  const full=verses.length===1&&exact.start===flat.findIndex(x=>x.verse.key===first.key)&&input.length===first.tokens.length;
+  return {status:'exact',matchKind:full?'full-verse':verses.length>1?'consecutive-verse-excerpt':'exact-quoted-phrase',surahNumber:first.surahNumber,surahName:first.surahName,ayahNumber:first.ayahNumber,verseKey:first.key,endAyahNumber:last.ayahNumber,verses:verses.map(v=>({surahNumber:v.surahNumber,surahName:v.surahName,ayahNumber:v.ayahNumber,verseKey:v.key,text:v.text})),verseText:verses.map(v=>v.text).join(' '),matchedWords:input.length,verseWords:verses.reduce((n,v)=>n+v.tokens.length,0),candidates:verses.map(v=>({surahNumber:v.surahNumber,surahName:v.surahName,ayahNumber:v.ayahNumber,verseKey:v.key}))};
  }
- if(exact.length){
-  const full=exact.find(x=>x.start===0&&x.matchedWords===x.verse.tokens.length);
-  const best=full||exact[0];
-  return {status:'exact',matchKind:full?'full-verse':'exact-quoted-phrase',surahNumber:best.verse.surahNumber,surahName:best.verse.surahName,ayahNumber:best.verse.ayahNumber,verseKey:best.verse.key,verseText:best.verse.text,matchedWords:input.length,verseWords:best.verse.tokens.length,candidates:exact.slice(0,5).map(x=>({surahNumber:x.verse.surahNumber,surahName:x.verse.surahName,ayahNumber:x.verse.ayahNumber,verseKey:x.verse.key}))};
- }
- for(const v of verses){
-  const match=locateSequence(v.tokens,input,true);
-  if(match&&match.mismatches===1)near.push({verse:v,start:match.start,matchedWords:input.length,mismatches:match.mismatches});
- }
- if(near.length){
-  const best=near[0];
-  return {status:'near',matchKind:'near-quote',surahNumber:best.verse.surahNumber,surahName:best.verse.surahName,ayahNumber:best.verse.ayahNumber,verseKey:best.verse.key,verseText:best.verse.text,matchedWords:input.length,verseWords:best.verse.tokens.length,candidates:near.slice(0,5).map(x=>({surahNumber:x.verse.surahNumber,surahName:x.verse.surahName,ayahNumber:x.verse.ayahNumber,verseKey:x.verse.key}))};
+ const near=locateSequence(corpus,input,true);
+ if(near){
+  const verses=distinctVerseSpan(flat,near.start,input.length);
+  const first=verses[0],last=verses[verses.length-1];
+  return {status:'near',matchKind:'near-quote',surahNumber:first.surahNumber,surahName:first.surahName,ayahNumber:first.ayahNumber,verseKey:first.key,endAyahNumber:last.ayahNumber,verses:verses.map(v=>({surahNumber:v.surahNumber,surahName:v.surahName,ayahNumber:v.ayahNumber,verseKey:v.key,text:v.text})),verseText:verses.map(v=>v.text).join(' '),matchedWords:input.length,verseWords:verses.reduce((n,v)=>n+v.tokens.length,0),candidates:verses.map(v=>({surahNumber:v.surahNumber,surahName:v.surahName,ayahNumber:v.ayahNumber,verseKey:v.key}))};
  }
  return {status:marked||mode==='quran'?'unverified':'none',candidates:[],reason:'no-exact-match'};
 }
@@ -324,22 +336,6 @@ function applyGeneralRules(sentence,base){
  out.notes=[...(out.notes||[]),out.confidenceCaveat,'التحليل الآلي قد يحتاج إلى سياق سابق أو لاحق، وتشكيل، وقرينة معنوية، ومرجع متخصص.'];
  return out;
 }
-function knownPhraseAnalysis(part,match){
- const normWords=wordsOf(part);
- const target=normWords.map(x=>x);
- const near=match.status==='near';
- const hasWaw=target.length>=1&&target[0].startsWith('وقل');
- if(match.verseKey!=='20:114'||!hasWaw||target.length!==4)return null;
- const built=[
-  {word:'و',kind:'حرف',role:'حرف عطف أو استئناف',case:'مبني لا محل له من الإعراب',marker:'—',factor:'السياق السابق للآية',explain:'الواو في «وقل» قد تكون للعطف على ما قبلها أو للاستئناف. يتحدد الوجه من سياق الآية السابقة، لذلك لا أجزم بأحد الوجهين من المقتطف وحده.',confidence:.82,alternatives:['واو عطف','واو استئنافية']},
-  {word:'قل',kind:'فعل أمر',role:'فعل أمر',case:'مبني على السكون',marker:'السكون الظاهر',factor:'صيغة الأمر من قال يقول',explain:'فعل أمر مبني على السكون، والفاعل ضمير مستتر وجوباً تقديره «أنت».',confidence:.99,alternatives:[]},
-  {word:'ربِّ',kind:'اسم منادى',role:'منادى مضاف',case:'منصوب',marker:'الفتحة المقدرة على ما قبل ياء المتكلم المحذوفة',factor:'حرف نداء محذوف تقديره «يا»',explain:'منادى مضاف منصوب، وعلامة نصبه الفتحة المقدرة على ما قبل ياء المتكلم المحذوفة، وهو مضاف، وياء المتكلم المحذوفة في محل جر مضاف إليه.',confidence:.97,alternatives:[]},
-  {word:'زدني',kind:'فعل أمر وضميران',role:'فعل أمر + فاعل مستتر + مفعول به',case:'الفعل مبني على السكون؛ والياء في محل نصب مفعول به',marker:'السكون على الدال؛ النون للوقاية؛ الياء ضمير متصل',factor:'فعل الأمر «زِدْ»',explain:'«زِدْ» فعل أمر مبني على السكون، وفاعله ضمير مستتر وجوباً تقديره أنت. النون للوقاية، والياء ضمير متصل مبني في محل نصب مفعول به.',confidence:.98,alternatives:[]},
-  {word:'علماً',kind:'اسم منصوب',role:'مفعول به ثانٍ أو تمييز منصوب',case:'منصوب',marker:'الفتحة الظاهرة',factor:'الفعل «زد» ومعنى طلب الزيادة',explain:'الوجه الأشهر هنا: مفعول به ثانٍ للفعل «زاد»؛ ويجوز إعرابه تمييزاً منصوباً يوضح جهة الزيادة. كلا الوجهين مذكور في مراجع إعراب الآية.',confidence:.90,alternatives:['مفعول به ثانٍ منصوب، وهو الوجه الذي اعتمده عدد من كتب إعراب القرآن.','تمييز منصوب، وهو وجه إعرابي مذكور أيضاً.']}
- ];
- const tokens=near?built.map((t,i)=>({...t,confidence:i===0?.72:(i===4?.78:t.confidence),alternatives:i===0?['المطابقة النصية قريبة وليست حرفية.']:t.alternatives})):built;
- return {sentence:part,normalized:target.join(' '),kind:'تركيب فعلي يتضمن أمراً ونداءً ومفعولاً به ثانياً/تمييزاً',tokens,confidence:near?82:92,confidenceLabel:'مؤشر اكتمال الإعراب',confidenceCaveat:'المطابقة النصية للمصدر منفصلة عن اكتمال الإعراب؛ ووجه الواو يحتمل العطف أو الاستئناف، و«علماً» تحتمل المفعول الثاني أو التمييز.',warnings:near?['النص قريب من جزء من الآية 114 من سورة طه، لكنه لا يطابقه حرفياً. اللفظ في النص المعتمد «رَبِّ» لا «ربي» بحرف ياء مكتوب. راجع النص قبل اعتماد المطابقة.']:['وجه الواو يتحدد من السياق السابق، لذلك عُرض الوجهان المحتملان.','في «علماً» وجهان إعرابيان معتبران: المفعول به الثاني أو التمييز؛ عرض المحرك الوجهين.'],notes:['إعراب الآية: «زدني» فعل دعاء، والنون للوقاية، والياء مفعول به أول؛ و«علماً» مفعول به ثانٍ أو تمييز.','الإعراب هنا تحليل تعليمي موجّه للتركيب المدخل، مع فصل ما يحسمه السياق عما يحسمه النص.','النص العثماني الكامل يُعرض في بطاقة المصدر دون تعديل.'],rulesApplied:[{name:'فعل الأمر والفاعل المستتر',description:'قل: فعل أمر، والفاعل مستتر.'},{name:'النداء والمنادى المضاف',description:'ربِّ: منادى مضاف بحرف نداء محذوف.'},{name:'فعل الأمر والضمائر المتصلة',description:'زدني: فعل دعاء مع نون الوقاية وياء المتكلم مفعول به أول.'},{name:'المفعول به الثاني والتمييز',description:'علماً: مفعول به ثانٍ أو تمييز منصوب، مع عرض الوجهين.'}],ruleCoverage:{tokens:5,resolved:5,unresolved:0,ambiguous:2,lowConfidence:near?1:0,appliedRules:4}};
-}
 function classify(text,mode,match){
  const lines=String(text||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
  if(match.status==='exact')return {type:'quran',label:'نص قرآني مطابق للمصدر',description:'تم العثور على النص المدخل حرفياً ضمن النص العثماني المعتمد من Tanzil.'};
@@ -369,8 +365,11 @@ function analyzeText(text,options){
  const units=[];
  for(const part of parts){
   const partMatch=findQuranMatch(part,mode);
-  const special=partMatch.status==='exact'||partMatch.status==='near'?knownPhraseAnalysis(part,partMatch):null;
-  units.push(special||applyGeneralRules(part,baseAnalyze(part)));
+  const parsed=applyGeneralRules(part,baseAnalyze(part));
+  if(partMatch.status==='exact'||partMatch.status==='near'){
+   parsed.quranReference={status:partMatch.status,surahName:partMatch.surahName,surahNumber:partMatch.surahNumber,ayahNumber:partMatch.ayahNumber,endAyahNumber:partMatch.endAyahNumber,verseKey:partMatch.verseKey,matchKind:partMatch.matchKind};
+  }
+  units.push(parsed);
  }
  const tokens=units.flatMap(x=>x.tokens||[]);
  const confidence=units.length===1?units[0].confidence:Math.min(...units.map(x=>x.confidence));
