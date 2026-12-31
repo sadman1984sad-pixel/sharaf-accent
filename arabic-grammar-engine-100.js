@@ -48,9 +48,20 @@ function splitClitics(token){
  return {original:w,parts,stem:rest||w};
 }
 function detectVerb(w){
- if(VERBS.has(w))return {type:/^(اكتب|اقرا|ادرس|تعلم|اذهب|تعال|خذ|قل|كن|افعل|اسمع|انظر|اشرح|ساعد|احفظ)$/.test(w)?'فعل أمر':/^[يتنأ]/.test(w)&&w.length>2?'فعل مضارع':'فعل ماضٍ أو صيغة محفوظة',root:'جذر محفوظ/صيغة شائعة'};
- if(/^[يتنأ][\p{L}]{2,}$/u.test(w) && !NOUNS.has(w))return {type:'فعل مضارع محتمل',root:'يحتاج إلى تحقق الجذر والسياق'};
- if(/^(است|ان|افت|ت)/.test(w)&&w.length>=5 && !NOUNS.has(w))return {type:'صيغة فعل ماضٍ محتملة',root:'صيغة مزيدة محتملة'};
+ const imperative=/^(اكتب|اقرا|ادرس|تعلم|اذهب|تعال|خذ|قل|كن|افعل|اسمع|انظر|اشرح|ساعد|احفظ|اكتبوا|اقرؤوا)$/;
+ const exactType=()=>imperative.test(w)?'فعل أمر':/^[يتنأ]/.test(w)&&w.length>2?'فعل مضارع':'فعل ماضٍ أو صيغة محفوظة';
+ if(VERBS.has(w))return {type:exactType(),root:'جذر محفوظ/صيغة شائعة'};
+ const suffixes=['تما','تم','تن','وا','ون','ان','ين','نا','ت','ن'];
+ for(const suffix of suffixes){
+  if(w.length<=suffix.length+2||!w.endsWith(suffix))continue;
+  const stem=w.slice(0,-suffix.length);
+  if(VERBS.has(stem)){
+   const type=imperative.test(stem)?'فعل أمر':/^[يتنأ]/.test(w)?'فعل مضارع':'فعل ماضٍ أو صيغة محفوظة';
+   return {type,root:'صيغة فعل مصرفة من '+stem};
+  }
+ }
+ if(/^[يتنأ][\p{L}]{2,}$/u.test(w)&&!NOUNS.has(w))return {type:'فعل مضارع محتمل',root:'يحتاج إلى تحقق الجذر والسياق'};
+ if(/^(است|ان|افت|ت)/.test(w)&&w.length>=5&&!NOUNS.has(w))return {type:'صيغة فعل ماضٍ محتملة',root:'صيغة مزيدة محتملة'};
  return null;
 }
 function morphology(token){
