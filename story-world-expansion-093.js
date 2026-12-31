@@ -89,4 +89,24 @@ W.stories.push(
  items:[{icon:'🎨',word:storyL('يرتب','organize','organiser','düzenlemek','ordnen'),detail:storyL('يضع الأشياء في أماكن مناسبة.','To put things in suitable places.','Mettre les choses à leur place.','Eşyaları uygun yerlere koymak.','Dinge an passende Plätze legen.')} ]}
  ]}
 );
+
+const spaceGarden=W.stories.find(x=>x.id==='space-garden');
+if(spaceGarden){
+ const TurkishVocab=[
+  [['tohum','Tohum yeni bir bitkiye dönüşebilir.'],['Ay','Ay, Dünya’nın etrafında döner.']],
+  [['damla','Çok az miktarda su.'],['deney','Bir fikri deneyip sonucu gözlemleme yolu.']],
+  [['defter','Notlar ve sonuçlar için kullanılan kitap.']]
+ ];
+ spaceGarden.scenes.forEach((scene,sceneIndex)=>{
+  (scene.items||[]).forEach((item,itemIndex)=>{
+   const pair=TurkishVocab[sceneIndex]?.[itemIndex];
+   if(pair){
+    item.word=item.word||{};
+    item.detail=item.detail||{};
+    item.word.tr=pair[0];
+    item.detail.tr=pair[1];
+   }
+  });
+ });
+}
 })();
