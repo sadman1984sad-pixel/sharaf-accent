@@ -10,7 +10,7 @@ const legacy = read('app/src/main/res/mipmap-anydpi/ic_launcher.xml');
 const gradle = read('app/build.gradle');
 assert.ok(lab.includes("window.SharafGrammarEngineUI&&typeof window.SharafGrammarEngineUI.render==='function'"), 'Arabic Lab delegates to the real grammar engine');
 assert.ok(lab.includes("$('sentence').oninput"), 'editing the sentence clears stale output');
-assert.ok(grammar.includes('root.SharafGrammarEngine.analyzeText(input.value)'), 'engine receives the live user input');
+assert.ok(grammar.includes("root.SharafGrammarEngine.analyzeText(input.value,{mode})"), 'engine receives the live user input and selected analysis mode');
 assert.ok(grammar.includes('result.sentence'), 'analysis prints the exact analyzed sentence');
 assert.ok(podcast.includes('function dismissDock()'), 'podcast has a single close action');
 assert.ok(podcast.includes("document.addEventListener('pointerup',handleDockClose,true)"), 'dock closes on touch pointer-up');
