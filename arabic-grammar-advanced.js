@@ -203,7 +203,7 @@ function applyGeneralRules(sentence,base){
  // Inflection of the present tense: subjunctive, jussive, and the five verbs.
  const subjunctiveParticles=asSet(['لن','أن','كي','حتى','إذن','لام التعليل']);
  const jussiveParticles=asSet(['لم','لما','لا','لام الأمر']);
- const fiveVerbEndings=['ون','ان','ين'];
+ const fiveVerbEndings=['ون','ان','ين','وا'];
  for(let i=0;i<n;i++){
   const token=ts[i],form=ws[i],kind=String(token.m&&token.m.kind||'');
   if(!/فعل مضارع/.test(kind))continue;
