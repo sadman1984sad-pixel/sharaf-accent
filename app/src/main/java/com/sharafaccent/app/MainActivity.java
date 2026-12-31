@@ -71,12 +71,21 @@ public class MainActivity extends Activity {
                                 if (webView != null) webView.post(() -> webView.evaluateJavascript(
                                     "window.SharafRadioNativeDone && window.SharafRadioNativeDone(" + index + ");", null));
                             } catch (Exception ignored) { }
+                        } else if (utteranceId != null && utteranceId.startsWith("sharaf-dialog:")) {
+                            try {
+                                final int index = Integer.parseInt(utteranceId.substring("sharaf-dialog:".length()));
+                                if (webView != null) webView.post(() -> webView.evaluateJavascript(
+                                    "window.SharafDialogNativeDone && window.SharafDialogNativeDone(" + index + ");", null));
+                            } catch (Exception ignored) { }
                         }
                     }
                     @Override public void onError(String utteranceId) {
                         if (utteranceId != null && utteranceId.startsWith("sharaf-radio:") && webView != null) {
                             webView.post(() -> webView.evaluateJavascript(
                                 "window.SharafRadioNativeError && window.SharafRadioNativeError();", null));
+                        } else if (utteranceId != null && utteranceId.startsWith("sharaf-dialog:") && webView != null) {
+                            webView.post(() -> webView.evaluateJavascript(
+                                "window.SharafDialogNativeError && window.SharafDialogNativeError();", null));
                         }
                     }
                 });
@@ -97,6 +106,23 @@ public class MainActivity extends Activity {
                 if (result == TextToSpeech.LANG_MISSING_DATA) return "language_missing";
                 if (result == TextToSpeech.LANG_NOT_SUPPORTED) return "language_unsupported";
                 int queued = engine.speak(text == null ? "" : text, TextToSpeech.QUEUE_FLUSH, null, "sharaf-accent-tts");
+                return queued == TextToSpeech.SUCCESS ? "ready" : "error";
+            } catch (Exception ex) { return "error"; }
+        }
+
+        @JavascriptInterface public String speakDialogSegment(String text, String languageTag, float speechRate, int segmentIndex) {
+            if (failed || engine == null) return "error";
+            if (!ready) return "initializing";
+            Locale locale = Locale.forLanguageTag(languageTag == null ? "en-US" : languageTag);
+            try {
+                int availability = engine.isLanguageAvailable(locale);
+                if (availability == TextToSpeech.LANG_MISSING_DATA) return "language_missing";
+                if (availability == TextToSpeech.LANG_NOT_SUPPORTED) return "language_unsupported";
+                int languageResult = engine.setLanguage(locale);
+                if (languageResult == TextToSpeech.LANG_MISSING_DATA) return "language_missing";
+                if (languageResult == TextToSpeech.LANG_NOT_SUPPORTED) return "language_unsupported";
+                engine.setSpeechRate(Math.max(0.65f, Math.min(1.4f, speechRate)));
+                int queued = engine.speak(text == null ? "" : text, TextToSpeech.QUEUE_FLUSH, null, "sharaf-dialog:" + segmentIndex);
                 return queued == TextToSpeech.SUCCESS ? "ready" : "error";
             } catch (Exception ex) { return "error"; }
         }

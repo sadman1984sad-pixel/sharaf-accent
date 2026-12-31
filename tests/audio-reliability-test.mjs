@@ -1,0 +1,15 @@
+import { readFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const app = await readFile(new URL('../app.js', import.meta.url), 'utf8');
+const bridge = await readFile(new URL('../app/src/main/java/com/sharafaccent/app/MainActivity.java', import.meta.url), 'utf8');
+assert.ok(app.includes('const browserSpeak=()=>'), 'single utterances must have browser TTS fallback');
+assert.ok(app.includes("if(status==='ready')"), 'native TTS success must be detected');
+assert.ok(app.includes('status===\'language_missing\'||status===\'language_unsupported\''), 'missing native voices must not silently stop fallback');
+assert.ok(app.includes('speakDialogSegment'), 'dialogue playback must use native segment completion');
+assert.ok(app.includes('window.SharafDialogNativeDone=done'), 'dialogue must wait for native utterance completion');
+assert.ok(app.includes('window.SharafDialogNativeError=fallback'), 'native utterance errors must trigger browser fallback');
+assert.ok(app.includes('safetyTimer'), 'dialogue playback must not hang forever');
+assert.ok(bridge.includes('sharaf-dialog:'), 'native bridge must tag dialogue segments');
+assert.ok(bridge.includes('window.SharafDialogNativeDone'), 'native bridge must report dialogue completion');
+assert.ok(bridge.includes('window.SharafDialogNativeError'), 'native bridge must report dialogue errors');
+console.log('Audio fallback and dialogue playback checks passed');
