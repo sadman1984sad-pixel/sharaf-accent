@@ -40,6 +40,13 @@ assert.deepEqual(Array.from(userSentence.tokens,t=>t.word),['ذهب','خالد',
 assert.ok(userSentence.tokens.every(t=>t.explain&&t.role),'user-entered sentence receives per-word analysis');
 assert.ok(userSentence.tokens[1].role.includes('فاعل'),'unlisted proper name is recognized as a subject candidate after a verb');
 assert.ok(userSentence.tokens[2].role.includes('حرف جر'),'preposition in the submitted sentence is recognized');
+const confidentSentence=engine.analyze('ذهب خالد وأخوه إلى المدرسة');
+assert.equal(confidentSentence.confidence,100,'clear past-verb + coordinated subject + prepositional phrase should reach 100%');
+assert.deepEqual(Array.from(confidentSentence.tokens,t=>t.role),[
+ 'فعل ماضٍ','فاعل ظاهر','اسم معطوف على الفاعل','حرف جر','اسم مجرور'
+]);
+assert.ok(confidentSentence.tokens.every(t=>t.confidence===1),'all roles in this verified pattern have full rule confidence');
+assert.ok(confidentSentence.tokens[2].marker.includes('الأسماء الخمسة'),'coordinated أخوه has the five-noun waw marker');
 const morphology=engine.morphology('يكتب');
 assert.ok(morphology.kind.includes('فعل'));
 assert.ok(engine.analyze('الطالب مجتهد').warnings.some(x=>x.includes('غير مشكول')));
