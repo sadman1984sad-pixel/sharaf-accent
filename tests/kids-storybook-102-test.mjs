@@ -5,6 +5,7 @@ const curriculum = await readFile(new URL('../story-world-curriculum.js', import
 const base = await readFile(new URL('../story-world-expansion-080.js', import.meta.url), 'utf8');
 const expansion = await readFile(new URL('../content-expansion-092.js', import.meta.url), 'utf8');
 const stories = await readFile(new URL('../story-world-expansion-093.js', import.meta.url), 'utf8');
+const moreStories = await readFile(new URL('../story-world-expansion-103.js', import.meta.url), 'utf8');
 const ui = await readFile(new URL('../story-world.js', import.meta.url), 'utf8');
 const css = await readFile(new URL('../story-world.css', import.meta.url), 'utf8');
 const sw = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
@@ -13,6 +14,7 @@ vm.runInNewContext(curriculum, sandbox);
 vm.runInNewContext(base, sandbox);
 vm.runInNewContext(expansion, sandbox);
 vm.runInNewContext(stories, sandbox);
+vm.runInNewContext(moreStories, sandbox);
 const data = sandbox.window.SharafStoryWorldCurriculum;
 for (const id of ['space-garden','grandmas-garden','robot-kindness']) {
   const story = data.stories.find(x => x.id === id);
@@ -24,7 +26,18 @@ for (const id of ['space-garden','grandmas-garden','robot-kindness']) {
     assert.ok(scene.text[language]?.length > 60, id+' scene translation '+language);
   }
 }
-assert.ok(data.stories.length >= 10, 'children story library should be expanded');
+assert.ok(data.stories.length >= 16, 'children story library should include the six new adventures');
+for (const id of ['ocean-rescue','mystery-library','powerless-day','new-school-friend','neighbourhood-inventors','forest-guardians']) {
+  const story = data.stories.find(x => x.id === id);
+  assert.ok(story, 'missing expanded story: '+id);
+  assert.equal(story.length, 'long', id+' must be a long story');
+  assert.ok(story.scenes.length >= 4, id+' must have at least four chapters');
+  assert.ok(story.illustration?.startsWith('assets/'), id+' must have custom artwork');
+  for (const scene of story.scenes) for (const language of ['ar','en','fr','tr','de']) {
+    assert.ok(scene.text[language]?.length > 100, id+' needs substantive '+language+' chapter text');
+    assert.ok(scene.items?.length >= 2, id+' needs interactive vocabulary');
+  }
+}
 assert.ok(ui.includes('sw-story-chapters') && ui.includes('data-story-listen'), 'all story scenes must render in one scrollable story page');
 assert.ok(ui.includes('data-story-rate') && ui.includes('storySlow ? .7 : .92'), 'reader must offer natural and child-slow narration');
 assert.ok(ui.includes('AndroidTTS.speakWithRate'), 'native TTS should support selected narration speed');
@@ -35,4 +48,4 @@ for (const asset of ['story-space-garden.svg','story-grandma-garden.svg','story-
   assert.ok(sw.includes(asset), 'offline cache missing '+asset);
 }
 
-console.log('Kids storybook 1.0.2 tests passed:', data.stories.length, 'stories');
+console.log('Kids storybook 1.0.3 tests passed:', data.stories.length, 'stories');
