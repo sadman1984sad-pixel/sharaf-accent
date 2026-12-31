@@ -59,6 +59,8 @@ jobs:
           mv app/src/main/res/drawable-nodpi/launcher_logo.webp.b64 app/src/main/assets/launcher_logo.webp.b64
           base64 --decode app/src/main/assets/launcher_logo.webp.b64 > app/src/main/res/drawable-nodpi/launcher_logo.webp
           file app/src/main/res/drawable-nodpi/launcher_logo.webp
+          test -s app/src/main/res/drawable-nodpi/launcher_logo.webp
+          grep -a -q 'WEBP' app/src/main/res/drawable-nodpi/launcher_logo.webp
       - name: Assemble Android test APK
         run: gradle --no-daemon assembleDebug
       - name: Verify APK package and debug signature
@@ -73,12 +75,12 @@ jobs:
           grep -F "package: name='com.sharafaccent.app'" /tmp/apk-badging.txt
           grep -F "sdkVersion:'23'" /tmp/apk-badging.txt
           grep -F "targetSdkVersion:'34'" /tmp/apk-badging.txt
-          grep -F "versionCode='21'" /tmp/apk-badging.txt
-          grep -F "versionName='1.0.2'" /tmp/apk-badging.txt
+          grep -F "versionCode='22'" /tmp/apk-badging.txt
+          grep -F "versionName='1.0.3'" /tmp/apk-badging.txt
           stat -c 'APK size: %s bytes' "$APK"
       - uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-Al-Alsun-1.0.2-debug-APK
+          name: Sharaf-Al-Alsun-1.0.3-debug-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
