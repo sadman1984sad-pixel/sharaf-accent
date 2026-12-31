@@ -434,7 +434,8 @@ function analyzeText(text,options){
   units.push(parsed);
  }
  const tokens=units.flatMap(x=>x.tokens||[]);
- const confidence=units.length===1?units[0].confidence:Math.min(...units.map(x=>x.confidence));
+ const rawConfidence=units.length===1?units[0].confidence:Math.min(...units.map(x=>x.confidence));
+ const confidence=Math.max(0,Math.min(100,rawConfidence-(quranMatch.status==='near'?8:0)));
  const warnings=[...new Set(units.flatMap(x=>x.warnings||[]))];
  if(genre.type==='quran-unverified')warnings.unshift('العلامات القرآنية وحدها لا تثبت أن النص آية. لم يُعثر على تطابق نصي في قاعدة Tanzil.');
  if(genre.type==='poetry')warnings.unshift('الضرورة الشعرية والتقديم والتأخير قد يغيران أوجه الإعراب. هذا المسار لا يدّعي حسم البحر أو الرواية بمجرد تعدد الأسطر.');
