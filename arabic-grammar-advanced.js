@@ -101,6 +101,7 @@ function findQuranMatch(text,mode){
 function stem(t){return norm(t&&t.m&&t.m.form?t.m.form:(t&&t.word)||'')}
 function isVerb(t){return !!t&&/فعل/.test(String(t.m&&t.m.kind||''))}
 function isNoun(t){return !!t&&(/اسم|صفة|عدد|ضمير/.test(String(t.m&&t.m.kind||''))||String(t.m&&t.m.kind||'')==='كلمة غير محسومة')}
+function canBeNominalComplement(t){const k=String(t&&t.m&&t.m.kind||'');return !!t&&!isVerb(t)&&!isPrep(t)&&!['حرف/أداة','حرف','ضمير'].includes(k)}
 function isPrep(t){return !!t&&['من','الي','عن','علي','في','ب','ك','ل','حتى','رب','مذ','منذ'].includes(stem(t))}
 function setToken(t,role,cas,marker,factor,explain,score,alternatives){
  Object.assign(t,{role,case:cas,marker:marker||'—',factor:factor||'السياق النحوي',explain,confidence:score,alternatives:alternatives||[]});
@@ -154,7 +155,7 @@ function applyGeneralRules(sentence,base){
  }
  // Verbs of the heart: two accusative complements.
  for(let i=0;i<n;i++){
-  if(heartRootOf(ws[i])&&i+2<n&&isNoun(ts[i+1])&&isNoun(ts[i+2])){
+  if(heartRootOf(ws[i])&&i+2<n&&canBeNominalComplement(ts[i+1])&&canBeNominalComplement(ts[i+2])){
    add('أفعال القلوب','قد تنصب مفعولين أصلهما مبتدأ وخبر، مع اختلاف دلالة الفعل والسياق.');
    set(i,'فعل ماضٍ من أفعال القلوب','مبني على الفتح أو بحسب الضمير','—','الفعل القلبي','من أفعال القلوب التي تنصب مفعولين في استعمالها القلبي.',.92);
    set(i+1,'مفعول به أول','منصوب','الفتحة أو علامة فرعية','الفعل القلبي '+raw[i],'المفعول الأول هو الاسم الذي وقع عليه فعل الظن أو العلم ونحوه.',.87);
