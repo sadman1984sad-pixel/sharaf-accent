@@ -13,7 +13,7 @@ const sandbox = { window: {}, document, console };
 vm.runInNewContext(base, sandbox);
 vm.runInNewContext(extra, sandbox);
 const lessons = sandbox.window.SharafAudioReadingLessons;
-assert.equal(lessons.length, 18, 'reading and audio lab should contain 18 lessons');
+assert.equal(lessons.length, 20, 'reading and audio lab should contain 18 lessons');
 const requiredGroups = ['الوعي السمعي','الحروف والأصوات','العربية','الإنجليزية','الفرنسية','التركية','الألمانية','مخارج الأصوات والنطق','المقاطع وبناء الكلمة','تركيب الكلمة والصرف','التنغيم والوقف والتركيب الصوتي','الكلمات غير المنتظمة والقراءة البصرية','خطة القراءة للكبار','خطة القراءة للأطفال'];
 for (const group of requiredGroups) assert.ok(lessons.some(x => x.group === group), 'missing learning group: '+group);
 for (const item of lessons) {
