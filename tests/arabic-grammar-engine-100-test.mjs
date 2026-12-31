@@ -60,4 +60,16 @@ assert.ok(engine.analyze('الطالب مجتهد').warnings.some(x=>x.includes(
 const r=engine.analyze('ذهبت الطالبة إلى الجامعة ثم قرأت الكتاب');
 assert.ok(r.tokens.every(x=>x.word&&x.role&&x.explain));
 assert.ok(r.tokens.some(x=>x.confidence<0.55),'uncertain analysis retained');
+// Text-kind and multi-line coverage: Quran-marked input and verse-by-verse poetry lines.
+const quranText=engine.analyzeText('إِنَّ اللَّهَ غَفُورٌ رَحِيمٌ ۝١');
+assert.equal(quranText.genre.type,'quran','Quranic stop/verse marker should select Quran mode');
+assert.equal(quranText.units.length,1,'single marked verse should remain one unit');
+assert.ok(quranText.warnings.some(x=>x.includes('المصحف المعتمد')),'Quran mode must remind the user to verify the text against a trusted Mushaf');
+const poetryText=engine.analyzeText('قفا نبك من ذكرى حبيب ومنزل\nبسقط اللوى بين الدخول فحومل');
+assert.equal(poetryText.genre.type,'poetry','multiple Arabic lines should select poetry/text-line mode');
+assert.equal(poetryText.units.length,2,'each poetry line should be analyzed separately');
+assert.ok(poetryText.units.every(x=>x.tokens.length>0),'each verse line should receive word-level analysis');
+const proseText=engine.analyzeText('الطالب مجتهد');
+assert.equal(proseText.genre.type,'prose','ordinary single sentence should remain prose mode');
+assert.equal(proseText.units.length,1,'single sentence should be one analysis unit');
 console.log('Arabic Grammar Engine tests passed:',cases.length,'sentence patterns and word-by-word explanation checks.');
