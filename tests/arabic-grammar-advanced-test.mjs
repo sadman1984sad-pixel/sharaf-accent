@@ -29,7 +29,7 @@ const otherQuranSamples=[
  'قُلْ هُوَ ٱللَّهُ أَحَدٌ',
  'إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ',
  'إِنَّ ٱللَّهَ غَفُورٌ رَّحِيمٌ',
- 'خَلَقَ ٱللَّهُ ٱلسَّمَاوَاتِ وَٱلْأَرْضَ'
+ 'ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ'
 ];
 for(const sample of otherQuranSamples){
  const result=engine.analyzeText(sample);
