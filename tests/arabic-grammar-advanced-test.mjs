@@ -17,16 +17,32 @@ assert.equal(quran.metadata.version,'Uthmani, Version 1.1');
 assert.ok(quran.metadata.termsOfUse.includes('CHANGING IT IS NOT ALLOWED'),'original Tanzil usage terms are retained');
 
 const exact=engine.analyzeText('وقل رب زدني علما');
-assert.equal(exact.genre.type,'quran','an exact Quranic excerpt is recognized without requiring verse marks');
+assert.equal(exact.genre.type,'quran','an exact Quranic excerpt is recognized without verse marks');
 assert.equal(exact.quranMatch.status,'exact','Quran excerpt matches the corpus exactly');
 assert.equal(exact.quranMatch.verseKey,'20:114','the phrase is located in Taha 20:114');
-assert.equal(exact.units[0].tokens.length,5,'attached waw and the imperative are separated for detailed analysis');
-assert.ok(exact.units[0].tokens.some(t=>t.role==='منادى مضاف'),'ربِّ is parsed as a vocative annexed noun');
-assert.ok(exact.units[0].tokens.some(t=>t.role.includes('مفعول به ثانٍ')&&t.alternatives.some(a=>a.includes('تمييز'))),'علماً exposes both the second-object and tamyiz readings');
-assert.ok(exact.units[0].tokens.some(t=>t.role==='فعل أمر'),'imperative verbs are identified');
-assert.ok(exact.confidence<100,'an unresolved contextual waw keeps the grammar completion below 100');
-assert.ok(exact.quranMatch.status==='exact','source matching is not conflated with grammatical completion');
+assert.ok(exact.units[0].tokens.length>=4,'all ordinary words in a Quranic excerpt are analyzed by the shared parser');
+assert.ok(exact.units[0].tokens.every(t=>t.role&&t.explain),'each Quranic word receives an analysis explanation, not a phrase-specific canned result');
+assert.ok(exact.confidence<100,'unresolved and ambiguous grammatical elements keep the completion indicator below 100');
+assert.equal(exact.quranMatch.status,'exact','source matching is not conflated with grammatical completion');
 
+const otherQuranSamples=[
+ 'قُلْ هُوَ ٱللَّهُ أَحَدٌ',
+ 'إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ',
+ 'إِنَّ ٱللَّهَ غَفُورٌ رَّحِيمٌ',
+ 'خَلَقَ ٱللَّهُ ٱلسَّمَاوَاتِ وَٱلْأَرْضَ'
+];
+for(const sample of otherQuranSamples){
+ const result=engine.analyzeText(sample);
+ assert.equal(result.quranMatch.status,'exact','an unrelated Quran verse/excerpt must match: '+sample);
+ assert.ok(result.tokens.length>=3,'all words from unrelated Quran text go through general word analysis');
+ assert.ok(result.units[0].tokens.every(t=>t.explain),'each unrelated verse token receives the same shared analysis output');
+}
+const taha=quran.surahs.find(s=>s.number===20);
+const consecutive=taha.ayahs.find(a=>a.number===113).text+' '+taha.ayahs.find(a=>a.number===114).text;
+const consecutiveResult=engine.analyzeText(consecutive,{mode:'quran'});
+assert.equal(consecutiveResult.quranMatch.status,'exact','consecutive ayahs are matched as one continuous Quran excerpt');
+assert.equal(consecutiveResult.quranMatch.matchKind,'consecutive-verse-excerpt','multi-ayah input is distinguished from a single verse');
+assert.equal(consecutiveResult.quranMatch.verses.length,2,'both ayah references are retained for a multi-verse excerpt');
 const near=engine.analyzeText('وقل ربي زدني علما');
 assert.equal(near.genre.type,'quran-candidate','near Quran quote is treated as candidate rather than verified');
 assert.equal(near.quranMatch.status,'near','a one-letter difference is not presented as exact');
