@@ -19,5 +19,5 @@ assert.ok(podcast.includes("d.setAttribute('aria-hidden','true')"), 'closed dock
 assert.ok(podcastCss.includes('.radio-dock[hidden]{display:none!important'), 'hidden dock cannot remain visible from CSS');
 assert.ok(adaptive.includes('@drawable/ic_launcher_foreground'), 'adaptive icon uses vector foreground');
 assert.ok(legacy.includes('@drawable/ic_launcher_foreground'), 'legacy icon uses vector foreground');
-assert.ok(gradle.includes("versionCode 20") && gradle.includes("versionName '1.0.1'"), 'app version is incremented');
-console.log('1.0.1 regression checks passed: grammar input, podcast close, bilingual layout, launcher icon, and version metadata.');
+assert.ok(gradle.includes("versionCode 20") && gradle.includes("versionName '1.0.4'"), 'app version is incremented');
+console.log('1.0.4 regression checks passed: grammar input, podcast close, bilingual layout, launcher icon, and version metadata.');
