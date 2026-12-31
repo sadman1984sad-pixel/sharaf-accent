@@ -83,6 +83,9 @@ public class MainActivity extends Activity {
                         if (utteranceId != null && utteranceId.startsWith("sharaf-radio:") && webView != null) {
                             webView.post(() -> webView.evaluateJavascript(
                                 "window.SharafRadioNativeError && window.SharafRadioNativeError();", null));
+                        } else if (utteranceId != null && utteranceId.startsWith("sharaf-dialog:") && webView != null) {
+                            webView.post(() -> webView.evaluateJavascript(
+                                "window.SharafDialogNativeError && window.SharafDialogNativeError();", null));
                         }
                     }
                 });
