@@ -116,5 +116,25 @@ assert.ok(time.grammarDomains.includes('المفعول فيه (الظرف)'),'ti
 
 const purpose=engine.analyzeText('وقف الطالب احتراماً للمعلم');
 assert.ok(purpose.grammarDomains.includes('المفعول لأجله'),'causal verbal noun is detected');
+const subjunctiveFive=engine.analyzeText('لن يكتبوا الواجب');
+assert.ok(subjunctiveFive.tokens[1].role.includes('فعل مضارع'),'present tense verb is identified after لن');
+assert.ok(subjunctiveFive.tokens[1].case.includes('منصوب'),'present tense after لن is subjunctive');
+assert.ok(subjunctiveFive.tokens[1].marker.includes('حذف النون'),'five-verb subjunctive deletes its nūn');
+
+const jussiveFive=engine.analyzeText('لم يكتبوا الواجب');
+assert.ok(jussiveFive.tokens[1].role.includes('فعل مضارع'),'present tense verb is identified after لم');
+assert.ok(jussiveFive.tokens[1].case.includes('مجزوم'),'present tense after لم is jussive');
+assert.ok(jussiveFive.tokens[1].marker.includes('حذف النون'),'five-verb jussive deletes its nūn');
+
+const indicativeFive=engine.analyzeText('الطلاب يكتبون الدرس');
+assert.ok(indicativeFive.tokens.some(t=>t.role.includes('فعل مضارع')&&t.marker.includes('ثبوت النون')),'five verbs retain nūn in indicative mood');
+
+const broadParagraph=engine.analyzeText('كتب الطالب الدرس. ثم عاد إلى البيت، وقرأ كتاباً جديداً.');
+assert.ok(broadParagraph.units.length>=2,'paragraph is split into multiple syntactic analysis units');
+assert.ok(broadParagraph.units.every(u=>u.tokens.length>0),'each paragraph unit is analyzed');
+
+const poetryWithContext=engine.analyzeText('إذا غامَرْتَ في شرفٍ مرومِ\nفلا تقنعْ بما دونَ النجومِ',{mode:'poetry'});
+assert.equal(poetryWithContext.genre.type,'poetry','explicit poetry mode handles a complete classical couplet');
+assert.equal(poetryWithContext.units.length,2,'poetry couplet is analyzed by hemistich line');
 
 console.log('Advanced Arabic grammar tests passed: Quran reference integrity, source matching, prose/poetry modes, and core grammar constructions.');
