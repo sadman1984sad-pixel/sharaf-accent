@@ -47,6 +47,13 @@ assert.deepEqual(Array.from(confidentSentence.tokens,t=>t.role),[
 ]);
 assert.ok(confidentSentence.tokens.every(t=>t.confidence===1),'all roles in this verified pattern have full rule confidence');
 assert.ok(confidentSentence.tokens[2].marker.includes('الأسماء الخمسة'),'coordinated أخوه has the five-noun waw marker');
+const screenshotSentence=engine.analyze('ذهب خالد هو وأخوه إلى المدرسة');
+assert.equal(screenshotSentence.confidence,100,'the exact six-word screenshot sentence should parse at 100% when every rule is resolved');
+assert.deepEqual(Array.from(screenshotSentence.tokens,t=>t.role),[
+ 'فعل ماضٍ','فاعل ظاهر','ضمير منفصل للتوكيد','اسم معطوف على الفاعل','حرف جر','اسم مجرور'
+]);
+assert.ok(screenshotSentence.tokens.every(t=>t.confidence===1),'every word in the screenshot sentence should have full rule confidence');
+assert.ok(screenshotSentence.tokens[3].marker.includes('الأسماء الخمسة'),'وأخوه should use the five-noun waw marker');
 const morphology=engine.morphology('يكتب');
 assert.ok(morphology.kind.includes('فعل'));
 assert.ok(engine.analyze('الطالب مجتهد').warnings.some(x=>x.includes('غير مشكول')));
