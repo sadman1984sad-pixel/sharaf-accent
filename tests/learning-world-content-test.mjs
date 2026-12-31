@@ -1,20 +1,22 @@
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const [knowledge, tales, index, sw, css] = await Promise.all([
+const [knowledge, tales, taleExpansion, index, sw, css] = await Promise.all([
   readFile(new URL('../knowledge-world.js', import.meta.url), 'utf8'),
   readFile(new URL('../global-tales.js', import.meta.url), 'utf8'),
+  readFile(new URL('../global-tales-expansion-104.js', import.meta.url), 'utf8'),
   readFile(new URL('../index.html', import.meta.url), 'utf8'),
   readFile(new URL('../sw.js', import.meta.url), 'utf8'),
   readFile(new URL('../knowledge-world.css', import.meta.url), 'utf8')
 ]);
-const sandbox = { window: {}, console };
+const sandbox = { window: {}, document: { getElementById:()=>null, addEventListener:()=>{}, querySelectorAll:()=>[] }, console };
 vm.runInNewContext(knowledge, sandbox);
 vm.runInNewContext(tales, sandbox);
+vm.runInNewContext(taleExpansion, sandbox);
 const discovery = sandbox.window.SharafKnowledgeWorld;
 const globalTales = sandbox.window.SharafGlobalTales;
 assert.equal(discovery.length, 6, 'Discovery World should contain six learning journeys');
-assert.equal(globalTales.length, 3, 'Global Tales should contain three original tales');
+assert.equal(globalTales.length, 8, 'Global Tales should contain eight original and expanded tales');
 for (const unit of discovery) {
   assert.ok(unit.scenes.length >= 3, unit.id+' needs at least three scenes');
   for (const scene of unit.scenes) for (const lang of ['ar','en','fr','tr','de']) {
