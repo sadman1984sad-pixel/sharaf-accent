@@ -1,0 +1,29 @@
+name: Sharaf content validation
+on:
+  push:
+    branches: ["review/**"]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate-content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Syntax checks
+        run: |
+          node --check story-world-expansion-103.js
+          node --check story-world.js
+          node --check knowledge-world.js
+          node --check global-tales.js
+          node --check global-tales-expansion-104.js
+          node --check audio-reading-lab.js
+          node --check audio-reading-expansion-104.js
+      - name: Children storybook tests
+        run: node tests/kids-storybook-102-test.mjs
+      - name: Learning worlds content tests
+        run: node tests/learning-world-content-test.mjs

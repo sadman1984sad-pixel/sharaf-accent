@@ -1,7 +1,7 @@
 name: Sharaf Accent Android APK
 on:
   push:
-    branches: [main, "build/**", "feature/**", "fix/**"]
+    branches: [main, "build/**", "feature/**", "fix/**", "review/**"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,6 +28,7 @@ jobs:
           node --check story-world-expansion-080.js
           node --check content-expansion-092.js
           node --check story-world-expansion-093.js
+          node --check story-world-expansion-103.js
           node --check story-world.js
           node --check podcast-radio.js
           node --check academy-090.js
@@ -36,6 +37,11 @@ jobs:
           node --check language-wonders-098.js
           node --check arabic-lab-099.js
           node --check arabic-grammar-engine-100.js
+          node --check knowledge-world.js
+          node --check global-tales.js
+          node --check global-tales-expansion-104.js
+          node --check audio-reading-lab.js
+          node --check audio-reading-expansion-104.js
           node tests/smoke-test.mjs
           node tests/culture-test.mjs
           node tests/story-world-test.mjs
@@ -48,9 +54,12 @@ jobs:
           node tests/language-wonders-098-test.mjs
           node tests/arabic-lab-099-test.mjs
           node tests/arabic-grammar-engine-100-test.mjs
+          node tests/kids-storybook-102-test.mjs
+          node tests/learning-world-content-test.mjs
+          node tests/audio-reading-lab-test.mjs
           mkdir -p app/src/main/assets/www/assets
-          cp index.html app.js curriculum-expanded.js curriculum-080.js culture-curriculum.js culture.js story-world-curriculum.js story-world-expansion-080.js content-expansion-092.js story-world-expansion-093.js story-world.js podcast-radio.js academy-090.js smart-teacher-095.js reference-library-097.js language-wonders-098.js arabic-lab-099.js arabic-grammar-engine-100.js arabic-grammar-engine-100.css styles.css mobile-polish-090.css culture.css story-world.css academy-090.css smart-teacher-095.css podcast-radio.css reference-library-097.css language-wonders-098.css arabic-lab-099.css manifest.webmanifest app/src/main/assets/www/
-          cp assets/icon.svg assets/sharaf-al-alsun-icon.webp assets/story-library.svg assets/story-cloud.svg assets/story-garden.svg assets/story-science.svg app/src/main/assets/www/assets/
+          cp index.html app.js curriculum-expanded.js curriculum-080.js culture-curriculum.js culture.js story-world-curriculum.js story-world-expansion-080.js content-expansion-092.js story-world-expansion-093.js story-world-expansion-103.js story-world.js knowledge-world.js global-tales.js global-tales-expansion-104.js audio-reading-lab.js audio-reading-expansion-104.js podcast-radio.js academy-090.js smart-teacher-095.js reference-library-097.js language-wonders-098.js arabic-lab-099.js arabic-grammar-engine-100.js arabic-grammar-engine-100.css knowledge-world.css audio-reading-lab.css styles.css mobile-polish-090.css culture.css story-world.css academy-090.css smart-teacher-095.css podcast-radio.css reference-library-097.css language-wonders-098.css arabic-lab-099.css manifest.webmanifest app/src/main/assets/www/
+          cp assets/icon.svg assets/sharaf-al-alsun-icon.webp assets/story-library.svg assets/story-cloud.svg assets/story-garden.svg assets/story-science.svg assets/story-space-garden.svg assets/story-grandma-garden.svg assets/story-kind-robot.svg assets/story-ocean-rescue.svg assets/story-mystery-library.svg assets/story-powerless-day.svg assets/story-new-friend.svg assets/story-neighbourhood-inventors.svg assets/story-forest-guardians.svg assets/tale-island.svg assets/tale-red-cloak.svg assets/tale-seven-friends.svg assets/tale-mountain-dog.svg assets/tale-winter-light.svg app/src/main/assets/www/assets/
       - name: Prepare approved Android launcher artwork
         run: |
           mkdir -p app/src/main/assets app/src/main/res/drawable-nodpi
@@ -71,12 +80,12 @@ jobs:
           grep -F "package: name='com.sharafaccent.app'" /tmp/apk-badging.txt
           grep -F "sdkVersion:'23'" /tmp/apk-badging.txt
           grep -F "targetSdkVersion:'34'" /tmp/apk-badging.txt
-          grep -F "versionCode='20'" /tmp/apk-badging.txt
-          grep -F "versionName='1.0.1'" /tmp/apk-badging.txt
+          grep -F "versionCode='22'" /tmp/apk-badging.txt
+          grep -F "versionName='1.0.4'" /tmp/apk-badging.txt
           stat -c 'APK size: %s bytes' "$APK"
       - uses: actions/upload-artifact@v4
         with:
-          name: Sharaf-Al-Alsun-1.0.1-debug-APK
+          name: Sharaf-Al-Alsun-1.0.4-debug-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
