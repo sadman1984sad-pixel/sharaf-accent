@@ -18,6 +18,7 @@ for (const id of ['space-garden','grandmas-garden','robot-kindness']) {
   const story = data.stories.find(x => x.id === id);
   assert.ok(story, 'missing story: '+id);
   assert.ok(story.illustration, 'story must have an illustration: '+id);
+  assert.ok(story.illustration.endsWith('.svg'), 'story artwork should use lightweight vector illustration: '+id);
   assert.ok(story.scenes.length >= 3, 'story must have multiple scenes: '+id);
   for (const scene of story.scenes) for (const language of ['ar','en','fr','tr','de']) {
     assert.ok(scene.text[language]?.length > 60, id+' scene translation '+language);
@@ -30,4 +31,8 @@ assert.ok(ui.includes('AndroidTTS.speakWithRate'), 'native TTS should support se
 assert.ok(ui.includes('data-story-complete'), 'reader should save completed stories');
 assert.ok(css.includes('.sw-storybook') && css.includes('.sw-story-chapters') && css.includes('.sw-story-audio-bar'), 'storybook layout styles missing');
 assert.ok(sw.includes('sharaf-al-alsun-v1.0.2'), 'offline cache must refresh for storybook release');
+for (const asset of ['story-space-garden.svg','story-grandma-garden.svg','story-kind-robot.svg']) {
+  assert.ok(sw.includes(asset), 'offline cache missing '+asset);
+}
+
 console.log('Kids storybook 1.0.2 tests passed:', data.stories.length, 'stories');
