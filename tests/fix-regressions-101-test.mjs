@@ -10,7 +10,7 @@ const legacy = read('app/src/main/res/mipmap-anydpi/ic_launcher.xml');
 const gradle = read('app/build.gradle');
 assert.ok(lab.includes("window.SharafGrammarEngineUI&&typeof window.SharafGrammarEngineUI.render==='function'"), 'Arabic Lab delegates to the real grammar engine');
 assert.ok(lab.includes("$('sentence').oninput"), 'editing the sentence clears stale output');
-assert.ok(grammar.includes('root.SharafGrammarEngine.analyze(input.value)'), 'engine receives the live user input');
+assert.ok(grammar.includes('root.SharafGrammarEngine.analyzeText(input.value)'), 'engine receives the live user input');
 assert.ok(grammar.includes('result.sentence'), 'analysis prints the exact analyzed sentence');
 assert.ok(podcast.includes('function dismissDock()'), 'podcast has a single close action');
 assert.ok(podcast.includes("document.addEventListener('pointerup',handleDockClose,true)"), 'dock closes on touch pointer-up');
@@ -19,5 +19,6 @@ assert.ok(podcast.includes("d.setAttribute('aria-hidden','true')"), 'closed dock
 assert.ok(podcastCss.includes('.radio-dock[hidden]{display:none!important'), 'hidden dock cannot remain visible from CSS');
 assert.ok(adaptive.includes('@drawable/ic_launcher_foreground'), 'adaptive icon uses vector foreground');
 assert.ok(legacy.includes('@drawable/ic_launcher_foreground'), 'legacy icon uses vector foreground');
-assert.ok(gradle.includes("versionCode 20") && gradle.includes("versionName '1.0.1'"), 'app version is incremented');
-console.log('1.0.1 regression checks passed: grammar input, podcast close, bilingual layout, launcher icon, and version metadata.');
+assert.ok(read('app/src/main/res/drawable/ic_launcher_foreground.xml').includes('@drawable/launcher_logo'), 'launcher foreground uses the included official artwork');
+assert.ok(gradle.includes("versionCode 21") && gradle.includes("versionName '1.0.2'"), 'app version is incremented');
+console.log('1.0.2 regression checks passed: grammar input, podcast close, bilingual layout, launcher icon, and version metadata.');
