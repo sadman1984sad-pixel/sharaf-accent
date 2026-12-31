@@ -20,6 +20,9 @@ jobs:
           node --check story-world.js
           node --check knowledge-world.js
           node --check global-tales.js
+          node --check global-tales-expansion-104.js
+          node --check audio-reading-lab.js
+          node --check audio-reading-expansion-104.js
       - name: Children storybook tests
         run: node tests/kids-storybook-102-test.mjs
       - name: Learning worlds content tests
