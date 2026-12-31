@@ -1,0 +1,11 @@
+import { readFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const source = await readFile(new URL('../podcast-radio.js', import.meta.url), 'utf8');
+assert.ok(source.includes("d.querySelector('#radioDockClose')"), 'close button must be bound directly');
+assert.ok(source.includes("closeButton.addEventListener('click'"), 'close must respond to click/tap on the button');
+assert.ok(source.includes('e.preventDefault();e.stopPropagation();dismissDock()'), 'close must stop propagation and dismiss the dock');
+assert.ok(source.includes('function dismissDock(){stop();dockDismissed=true;'), 'dismissal must stop playback before hiding');
+assert.ok(source.includes("d.hidden=true;d.setAttribute('aria-hidden','true')"), 'dismissal must hide the dock accessibly');
+assert.ok(!source.includes('document.addEventListener(\'click\',handleDockClose,true)'), 'remove competing document capture click handler');
+assert.ok(!source.includes('document.addEventListener(\'pointerup\',handleDockClose,true)'), 'remove competing document capture pointer handler');
+console.log('Floating podcast close button checks passed');
