@@ -175,3 +175,14 @@ The Android workflow runs the previous curriculum checks plus the new Academy in
 - تغطية تعليمية لأنماط الجملة الاسمية والفعلية، والنواسخ، وحروف الجر، والنفي والنصب والجزم، والنداء والشرط، والضمائر وأسماء الإشارة والموصولات، والإضافة والنعت والعطف، وبعض صيغ المثنى والجمع والأسماء الخمسة.
 - إظهار درجة ثقة تقريبية واحتمالات بديلة وتنبيهات عند غياب التشكيل أو عدم حسم الكلمة. المحرك قاعدة قواعدية ومعجم صرفي مصغر، وليس محللاً شاملاً لكل تركيب أو بديلاً عن المراجعة المتخصصة.
 - يستمر قسم مهارات الإعراب وميدان الألغاز والمسابقات ومحيط البحور الستة عشر، مع الاختبارات الآلية.
+
+
+## 1.1.0 — Quran-aware Arabic parsing for Quran, poetry and prose
+
+- Expanded **أعرب لي** with automatic text classification and explicit modes for Quranic text, poetry, and prose/ordinary sentences.
+- Accepts Arabic input with or without tashkeel and punctuation. Known Quranic phrases can be recognized without verse-end markers; unrecognized verses can be analyzed by selecting Quran mode manually.
+- Analyzes each detected verse/line/text segment word by word and presents grammatical role, case, case marker, governing factor, explanation, alternatives, and a cautious educational confidence indicator.
+- Poetry mode analyzes each line separately and warns about poetic inversion, ellipsis, and poetic license.
+- Quranic mode explicitly warns that automatic recognition does not authenticate a text or verify Uthmani orthography; users must compare the input with a trusted Mushaf and consult specialized Quranic parsing references.
+- Offline-first: no cloud service or large language model is required for this rules-based educational pass. The parser is not a complete Quranic corpus matcher and does not claim a definitive parse for every ambiguous or unvowelled construction.
+- Android metadata: versionCode 23 / versionName 1.1.0. CI builds a test-signed Debug APK.
